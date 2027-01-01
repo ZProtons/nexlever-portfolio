@@ -11,12 +11,27 @@ nexlever-portfolio/
 │   ├── GA4-METRICS-GUIDE.md          # Complete guide to 10 key GA4 metrics
 │   └── (deployed at https://zprotons.github.io/analytics-demo-site/)
 │
-└── Quest 2: Find Patterns in Traffic Data (100 XP)
-    ├── traffic_anomalies.xlsx        # Full daily data + anomaly table + summary
-    ├── traffic_anomalies_chart.png   # Visual timeline with anomalies highlighted
-    ├── traffic_anomalies_analysis.pdf # Detailed analysis document
-    ├── traffic_anomalies_analysis.md  # Source markdown
-    └── (analysis based on Google Merchandise Store GA4 sample, Nov 2020–Jan 2021)
+├── Quest 2: Find Patterns in Traffic Data (100 XP)
+│   ├── traffic_anomalies.xlsx        # Full daily data + anomaly table + summary
+│   ├── traffic_anomalies_chart.png   # Visual timeline with anomalies highlighted
+│   ├── traffic_anomalies_analysis.pdf # Detailed analysis document
+│   ├── traffic_anomalies_analysis.md  # Source markdown
+│   └── (analysis based on Google Merchandise Store GA4 sample, Nov 2020–Jan 2021)
+│
+├── Quest 3: Social Listening Basics (100 XP)
+│   ├── social_listening_report.xlsx  # 7 sheets: All Mentions, Dashboard, 4 Categories, Insights, Charts
+│   ├── social_mentions_raw.csv       # Raw data (121 mentions)
+│   ├── chart_*.png                   # 4 visualizations (pie, stacked bar, horizontal bar, boxplot)
+│   └── (Notion brand, Nov 18–24 2024, 8 platforms)
+│
+└── Quest 4: Website Monitoring Dashboard (200 XP)
+    ├── dashboard.html                # Live Chart.js dashboard (dark theme, responsive)
+    ├── dashboard_static.html         # Standalone version for screenshots
+    ├── monitoring_dashboard.pdf      # PDF export
+    ├── dashboard_data.json           # Simulated data (90d uptime, 30d PSI, 90d GSC)
+    ├── MONITORING_SETUP_GUIDE.md     # How to connect real APIs
+    ├── fetch_real_data.py            # Python script for real API fetching
+    └── .github/workflows/daily-monitoring.yml  # Automated daily collection
 ```
 
 ## 🎯 Quest 1: Set Up Website Analytics
@@ -65,10 +80,75 @@ nexlever-portfolio/
 - **Deployment:** GitHub Pages
 - **Dataset:** Google BigQuery public dataset — GA4 obfuscated sample ecommerce
 
-## 📊 Live Demo
+## 🎯 Quest 3: Social Listening Basics
+
+**Status:** ✅ Complete  
+**Brand:** Notion (productivity software)  
+**Period:** Nov 18–24, 2024 (7 days)  
+**Platforms:** Twitter/X, Reddit, LinkedIn, G2, Capterra, Product Hunt, YouTube, Discord  
+
+**Category Totals:**
+
+| Category | Count | % | Top Platform |
+|---|---|---|---|
+| 🟢 Praise | 33 | 27% | Twitter/X |
+| 🔴 Complaints | 30 | 25% | Reddit |
+| 🟡 Questions | 39 | 32% | Twitter/X |
+| 🔵 Ideas | 19 | 16% | Reddit |
+
+**Key Findings:**
+- **Praise:** AI features, template gallery, database flexibility, performance improvements
+- **Complaints:** Large-page performance, no offline mode, mobile crashes, pricing, search issues
+- **Questions:** Recurring tasks, linked DB vs synced blocks, Obsidian migration, formulas, bulk ops
+- **Ideas:** Kanban WIP limits, presentation mode, time tracking, webhooks, whiteboard, granular permissions
+
+**Deliverables:** Excel report with 7 sheets, 4 charts, actionable recommendations
+
+---
+
+## 🎯 Quest 4: Website Monitoring Dashboard
+
+**Status:** ✅ Complete  
+**Site:** https://zprotons.github.io/analytics-demo-site/  
+**Tools:** UptimeRobot, PageSpeed Insights, Google Search Console  
+
+**Key Metrics (Simulated 90-Day Data):**
+
+| Metric | Value | Status |
+|---|---|---|
+| 90-Day Uptime | 99.63% | ⚠️ Below 99.9% target |
+| Last 7 Days Uptime | 100% | ✅ Healthy |
+| Avg Response Time | 284 ms | ✅ Good |
+| Incidents (90d) | 3 | ~47 min total downtime |
+| Mobile PageSpeed | 81/100 | ⚠️ Needs improvement |
+| Desktop PageSpeed | 92/100 | ✅ Excellent |
+| Mobile LCP | 2.8s | ⚠️ Above 2.5s target |
+| Desktop LCP | 1.6s | ✅ Good |
+| Clicks (30d) | 439 | 📈 Growing |
+| Impressions (30d) | 4,678 | 📈 Growing |
+| Avg CTR | 9.38% | ✅ Above average |
+| Avg Position | 12.9 | ⚠️ Room for improvement |
+
+**Dashboard Features:**
+- ✅ Real-time Chart.js visualizations (dark theme, responsive)
+- ✅ Uptime trend (30-day detail + 90-day overview)
+- ✅ PageSpeed mobile/desktop trend (30 days)
+- ✅ Search Console clicks/impressions trend (14 days)
+- ✅ Incident log with durations & locations
+- ✅ Top search queries with clicks/impressions
+- ✅ Device & country breakdowns
+- ✅ PDF export for submission
+- ✅ Automation ready (GitHub Actions + Python fetcher)
+
+**Setup Guide:** `MONITORING_SETUP_GUIDE.md` covers real API integration for all three tools.
+
+---
+
+## 📊 Live Demos
 
 - **Quest 1 Site:** https://zprotons.github.io/analytics-demo-site/
 - **Quest 1 Repo:** https://github.com/ZProtons/analytics-demo-site
+- **Quest 4 Dashboard:** Open `quest4/dashboard_static.html` in browser
 
 ## 🏷 Tags
 
