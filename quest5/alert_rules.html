@@ -1,0 +1,670 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:900px;margin:2rem auto;padding:0 1rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#2F5496;color:#fff}
+tr:nth-child(even){background:#f9f9f9}h1,h2,h3{color:#333}code{background:#f4f4f4;padding:2px 4px;border-radius:3px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:1rem;border-radius:6px;overflow-x:auto}
+</style></head><body><h1 id="website-social-channel-alert-rules">Website &amp; Social Channel Alert Rules</h1>
+<p><strong>Business:</strong> Analytics Demo Site (https://zprotons.github.io/analytics-demo-site/)<br />
+<strong>Context:</strong> Content/education site with GA4 tracking, GitHub Pages hosting, social presence on LinkedIn/Twitter<br />
+<strong>Quest:</strong> Intermediate Quest 2 — Alert Rules (200 XP)<br />
+<strong>Date:</strong> January 2025  </p>
+<hr />
+<h2 id="alert-rule-1-traffic-drop-alert">Alert Rule 1: Traffic Drop Alert</h2>
+<h3 id="trigger-definition">Trigger Definition</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metric</strong></td>
+<td>GA4 Sessions (daily)</td>
+</tr>
+<tr>
+<td><strong>Condition</strong></td>
+<td>Current day sessions &lt; 70% of 7-day rolling average</td>
+</tr>
+<tr>
+<td><strong>Evaluation Window</strong></td>
+<td>Daily at 06:00 UTC (covers previous full day)</td>
+</tr>
+<tr>
+<td><strong>Minimum Baseline</strong></td>
+<td>7-day average ≥ 20 sessions/day (avoids noise on new/low-traffic sites)</td>
+</tr>
+<tr>
+<td><strong>Severity</strong></td>
+<td>⚠️ Warning (single day) → 🔴 Critical (2+ consecutive days)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation-ga4-looker-studio-bigquery">Implementation (GA4 + Looker Studio / BigQuery)</h3>
+<p><code>sql
+-- Daily scheduled query
+WITH daily AS (
+  SELECT 
+    PARSE_DATE('%Y%m%d', event_date) AS date,
+    COUNT(DISTINCT session_id) AS sessions
+  FROM `project.analytics_XXXXXX.events_*`
+  WHERE _TABLE_SUFFIX BETWEEN FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 8 DAY))
+                        AND FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY))
+  GROUP BY date
+),
+baseline AS (
+  SELECT 
+    date,
+    sessions,
+    AVG(sessions) OVER (ORDER BY date ROWS BETWEEN 6 PRECEDING AND 1 PRECEDING) AS avg_7d
+  FROM daily
+)
+SELECT date, sessions, avg_7d, 
+       ROUND(sessions / NULLIF(avg_7d, 0) * 100, 1) AS pct_of_avg
+FROM baseline
+WHERE date = DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY)
+  AND avg_7d &gt;= 20
+  AND sessions &lt; avg_7d * 0.7</code></p>
+<h3 id="false-alarm-analysis">False Alarm Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Likelihood</th>
+<th>Why It Happens</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Weekend/weekday mismatch</strong></td>
+<td>HIGH (weekly)</td>
+<td>Comparing Saturday to Mon-Fri average</td>
+<td>Use day-of-week baseline (compare this Saturday to last 4 Saturdays)</td>
+</tr>
+<tr>
+<td><strong>Holiday/seasonal dip</strong></td>
+<td>MEDIUM (monthly)</td>
+<td>Thanksgiving, Christmas, New Year</td>
+<td>Maintain holiday calendar; suppress alerts on known dates</td>
+</tr>
+<tr>
+<td><strong>Tracking outage</strong></td>
+<td>LOW (quarterly)</td>
+<td>GA4 tag fails, consent banner blocks</td>
+<td>Cross-check with server logs / UptimeRobot</td>
+</tr>
+<tr>
+<td><strong>Campaign pause</strong></td>
+<td>MEDIUM (as needed)</td>
+<td>Paid ads turned off intentionally</td>
+<td>Tag campaign periods in annotation layer</td>
+</tr>
+<tr>
+<td><strong>Bot traffic spike in baseline</strong></td>
+<td>LOW</td>
+<td>Baseline inflated by spam bots</td>
+<td>Filter known bots in GA4; use "Engaged Sessions" instead</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimated False Positive Rate:</strong> <strong>~40% without day-of-week baseline</strong> → <strong>~10% with day-of-week + holiday calendar</strong></p>
+<hr />
+<h2 id="alert-rule-2-site-performance-degradation">Alert Rule 2: Site Performance Degradation</h2>
+<h3 id="trigger-definition_1">Trigger Definition</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metric</strong></td>
+<td>PageSpeed Insights: Mobile LCP (Lab) + Field LCP (CrUX)</td>
+</tr>
+<tr>
+<td><strong>Condition</strong></td>
+<td>Lab LCP &gt; 3.0s <strong>OR</strong> Field LCP (75th pct) &gt; 4.0s</td>
+</tr>
+<tr>
+<td><strong>Evaluation Window</strong></td>
+<td>Daily via PageSpeed API (mobile strategy)</td>
+</tr>
+<tr>
+<td><strong>Secondary Check</strong></td>
+<td>CLS &gt; 0.15 <strong>OR</strong> INP &gt; 500ms</td>
+</tr>
+<tr>
+<td><strong>Severity</strong></td>
+<td>⚠️ Warning (lab only) → 🔴 Critical (field data confirms)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation">Implementation</h3>
+<p>```python</p>
+<h1 id="daily-pagespeed-api-check">Daily PageSpeed API check</h1>
+<p>def check_performance():
+    lab = fetch_pagespeed(strategy="mobile")  # Lab data
+    field = fetch_crux(domain="zprotons.github.io")  # Field data (75th pct)</p>
+<pre><code>alerts = []
+if lab.metrics.lcp &gt; 3.0:
+    alerts.append(f"⚠️ Lab LCP: {lab.metrics.lcp:.1f}s (&gt;3.0s)")
+if field.lcp_75 &gt; 4.0:
+    alerts.append(f"🔴 Field LCP (p75): {field.lcp_75:.1f}s (&gt;4.0s)")
+if lab.metrics.cls &gt; 0.15:
+    alerts.append(f"⚠️ CLS: {lab.metrics.cls:.2f} (&gt;0.15)")
+if lab.metrics.inp &gt; 500:
+    alerts.append(f"⚠️ INP: {lab.metrics.inp}ms (&gt;500ms)")
+return alerts
+</code></pre>
+<p>```</p>
+<h3 id="false-alarm-analysis_1">False Alarm Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Likelihood</th>
+<th>Why It Happens</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Lab variance (Lighthouse flakiness)</strong></td>
+<td>HIGH (daily)</td>
+<td>Lighthouse scores vary ±15-20% run-to-run</td>
+<td>Require 2 consecutive failures; use median of 3 runs</td>
+</tr>
+<tr>
+<td><strong>New content/page type</strong></td>
+<td>MEDIUM (weekly)</td>
+<td>New blog post with large hero image</td>
+<td>Exclude new URLs (&lt;7 days) from alert; track per-template</td>
+</tr>
+<tr>
+<td><strong>Third-party script delay</strong></td>
+<td>MEDIUM (as needed)</td>
+<td>Ads, chat widget, analytics slow</td>
+<td>Budget third-party impact; alert on <em>total</em> not individual</td>
+</tr>
+<tr>
+<td><strong>CrUX data delay (28-day rolling)</strong></td>
+<td>LOW</td>
+<td>Field data lags; reflects old state</td>
+<td>Prioritize lab data for immediate alerts; field for trends</td>
+</tr>
+<tr>
+<td><strong>Mobile network variance</strong></td>
+<td>LOW</td>
+<td>Simulated throttling vs real users</td>
+<td>Use consistent test profile; document baseline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimated False Positive Rate:</strong> <strong>~30% (single run)</strong> → <strong>~8% (2 consecutive + median-of-3)</strong></p>
+<hr />
+<h2 id="alert-rule-3-uptime-availability-incident">Alert Rule 3: Uptime / Availability Incident</h2>
+<h3 id="trigger-definition_2">Trigger Definition</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metric</strong></td>
+<td>UptimeRobot: HTTP 200 OK + response time</td>
+</tr>
+<tr>
+<td><strong>Condition</strong></td>
+<td><strong>Down:</strong> 2 consecutive failed checks from 2+ locations <strong>OR</strong> Response time &gt; 10s</td>
+</tr>
+<tr>
+<td><strong>Evaluation Window</strong></td>
+<td>Real-time (5-min checks)</td>
+</tr>
+<tr>
+<td><strong>Notification</strong></td>
+<td>Immediate (email + Slack + SMS for critical)</td>
+</tr>
+<tr>
+<td><strong>Severity</strong></td>
+<td>🔴 Critical (immediate)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation-uptimerobot-webhook-slackemail">Implementation (UptimeRobot Webhook → Slack/Email)</h3>
+<p><code>json
+// UptimeRobot alert contact: Webhook to your handler
+{
+  "monitorID": 123456789,
+  "monitorFriendlyName": "Analytics Demo Site",
+  "monitorURL": "https://zprotons.github.io/analytics-demo-site/",
+  "alertType": 1,  // 1=down, 2=up, 99=paused
+  "alertDateTime": "2025-01-15 14:32:10",
+  "alertDetails": "HTTP timeout after 30s from US-East, EU-London",
+  "monitorAlertContacts": ["email", "slack", "sms"]
+}</code></p>
+<h3 id="false-alarm-analysis_2">False Alarm Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Likelihood</th>
+<th>Why It Happens</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single-location network blip</strong></td>
+<td>MEDIUM (weekly)</td>
+<td>One PoP has routing issue</td>
+<td>Require 2+ locations (UptimeRobot default: 3 of 6)</td>
+</tr>
+<tr>
+<td><strong>GitHub Pages deploy delay</strong></td>
+<td>MEDIUM (per deploy)</td>
+<td>2-5 min propagation after push</td>
+<td>Suppress alerts for 5 min after known deploy webhook</td>
+</tr>
+<tr>
+<td><strong>CDN edge cache miss / cold start</strong></td>
+<td>LOW (daily)</td>
+<td>First request after cache expiry</td>
+<td>Increase timeout to 30s; ignore single slow response</td>
+</tr>
+<tr>
+<td><strong>DNS propagation (custom domain)</strong></td>
+<td>LOW (rare)</td>
+<td>DNS change not fully propagated</td>
+<td>Use longer TTL; monitor DNS separately</td>
+</tr>
+<tr>
+<td><strong>Rate limiting / WAF false positive</strong></td>
+<td>LOW (monthly)</td>
+<td>Security service blocks monitoring IPs</td>
+<td>Whitelist UptimeRobot IPs (published list)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimated False Positive Rate:</strong> <strong>~5% (with 2-location requirement)</strong> → <strong>~1% (with deploy suppression)</strong></p>
+<hr />
+<h2 id="alert-rule-4-negative-sentiment-spike-socialreviews">Alert Rule 4: Negative Sentiment Spike (Social/Reviews)</h2>
+<h3 id="trigger-definition_3">Trigger Definition</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metric</strong></td>
+<td>Brand mentions sentiment (Twitter/X, LinkedIn, G2, Capterra, Reddit)</td>
+</tr>
+<tr>
+<td><strong>Condition</strong></td>
+<td><strong>1-star review appears</strong> OR <strong>Negative mentions &gt; 3x daily average</strong> OR <strong>Single mention with &gt;500 engagement + negative</strong></td>
+</tr>
+<tr>
+<td><strong>Evaluation Window</strong></td>
+<td>Every 4 hours (covers review platforms + social APIs)</td>
+</tr>
+<tr>
+<td><strong>Sources</strong></td>
+<td>G2, Capterra, TrustRadius (reviews); Twitter/X, LinkedIn, Reddit (social)</td>
+</tr>
+<tr>
+<td><strong>Severity</strong></td>
+<td>🔴 Critical (1-star review) → ⚠️ Warning (volume spike)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation-hybrid-review-api-social-listening">Implementation (Hybrid: Review API + Social Listening)</h3>
+<p>```python</p>
+<h1 id="review-platforms-check-every-4h">Review platforms (check every 4h)</h1>
+<p>def check_reviews():
+    alerts = []
+    for platform in ["g2", "capterra"]:
+        new_reviews = fetch_new_reviews(platform, since_hours=4)
+        for r in new_reviews:
+            if r.rating &lt;= 2:  # 1 or 2 stars
+                alerts.append(f"🔴 {platform}: {r.rating}-star review — \"{r.title}\"")</p>
+<pre><code># Social sentiment (Twitter/X, Reddit, LinkedIn)
+negative_mentions = fetch_negative_mentions(since_hours=4)
+baseline = get_daily_negative_baseline()  # 7-day avg
+if len(negative_mentions) &gt; baseline * 3:
+    alerts.append(f"⚠️ Negative mention spike: {len(negative_mentions)} vs {baseline} avg")
+
+# High-engagement negative
+for m in negative_mentions:
+    if m.engagement &gt; 500:
+        alerts.append(f"🔴 Viral negative: {m.platform} ({m.engagement} engagement) — {m.text[:100]}")
+return alerts
+</code></pre>
+<p>```</p>
+<h3 id="false-alarm-analysis_3">False Alarm Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Likelihood</th>
+<th>Why It Happens</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Competitor comparison post</strong></td>
+<td>MEDIUM (weekly)</td>
+<td>"X vs Y" posts mention brand negatively</td>
+<td>Filter comparative language; require direct complaint</td>
+</tr>
+<tr>
+<td><strong>Sarcasm / meme misclassification</strong></td>
+<td>HIGH (daily)</td>
+<td>"Notion is so fast 😭" (positive sarcasm flagged negative)</td>
+<td>Use context-aware sentiment (LLM) not keyword-based</td>
+</tr>
+<tr>
+<td><strong>Support ticket posted publicly</strong></td>
+<td>MEDIUM (weekly)</td>
+<td>User posts error screenshot asking for help</td>
+<td>Tag as "support request" not "complaint"; route to support</td>
+</tr>
+<tr>
+<td><strong>Coordinated brigade / spam</strong></td>
+<td>LOW (monthly)</td>
+<td>Mass negative reviews from bots</td>
+<td>Detect duplicate IPs/text; require verified purchase</td>
+</tr>
+<tr>
+<td><strong>Platform API delay/backfill</strong></td>
+<td>LOW</td>
+<td>Reviews appear in batch after delay</td>
+<td>Deduplicate by review ID; track "first seen" timestamp</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimated False Positive Rate:</strong> <strong>~50% (keyword sentiment)</strong> → <strong>~15% (LLM + support-tag filtering)</strong></p>
+<hr />
+<h2 id="alert-rule-5-conversion-goal-drop">Alert Rule 5: Conversion / Goal Drop</h2>
+<h3 id="trigger-definition_4">Trigger Definition</h3>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Metric</strong></td>
+<td>GA4 Key Events (conversions): <code>sign_up</code>, <code>contact</code>, <code>file_download</code></td>
+</tr>
+<tr>
+<td><strong>Condition</strong></td>
+<td>Daily conversions &lt; 50% of 7-day rolling average <strong>AND</strong> sessions &gt; 80% of baseline (traffic didn't drop)</td>
+</tr>
+<tr>
+<td><strong>Evaluation Window</strong></td>
+<td>Daily at 06:00 UTC</td>
+</tr>
+<tr>
+<td><strong>Segmentation</strong></td>
+<td>By source/medium (organic, direct, referral)</td>
+</tr>
+<tr>
+<td><strong>Severity</strong></td>
+<td>⚠️ Warning (single channel) → 🔴 Critical (all channels)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementation_1">Implementation</h3>
+<p><code>sql
+-- Detect conversion rate drop (not just volume)
+WITH daily AS (
+  SELECT 
+    date,
+    traffic_source,
+    COUNT(DISTINCT session_id) AS sessions,
+    COUNTIF(event_name IN ('sign_up','contact','file_download')) AS conversions
+  FROM `project.analytics_XXXXXX.events_*`
+  WHERE _TABLE_SUFFIX BETWEEN FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 8 DAY))
+                        AND FORMAT_DATE('%Y%m%d', DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY))
+  GROUP BY date, traffic_source
+),
+with_baseline AS (
+  SELECT 
+    date,
+    traffic_source,
+    sessions,
+    conversions,
+    SAFE_DIVIDE(conversions, sessions) AS cvr,
+    AVG(SAFE_DIVIDE(conversions, sessions)) OVER (
+      PARTITION BY traffic_source 
+      ORDER BY date ROWS BETWEEN 6 PRECEDING AND 1 PRECEDING
+    ) AS avg_cvr_7d,
+    AVG(sessions) OVER (
+      PARTITION BY traffic_source 
+      ORDER BY date ROWS BETWEEN 6 PRECEDING AND 1 PRECEDING
+    ) AS avg_sessions_7d
+  FROM daily
+)
+SELECT date, traffic_source, sessions, conversions, cvr, avg_cvr_7d, avg_sessions_7d
+FROM with_baseline
+WHERE date = DATE_SUB(CURRENT_DATE(), INTERVAL 1 DAY)
+  AND avg_sessions_7d &gt;= 10
+  AND sessions &gt; avg_sessions_7d * 0.8
+  AND cvr &lt; avg_cvr_7d * 0.5</code></p>
+<h3 id="false-alarm-analysis_4">False Alarm Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Likelihood</th>
+<th>Why It Happens</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Weekend vs weekday CVR difference</strong></td>
+<td>HIGH (weekly)</td>
+<td>B2B signups drop on weekends</td>
+<td>Day-of-week baseline per channel</td>
+</tr>
+<tr>
+<td><strong>Form/Tracking breakage</strong></td>
+<td>LOW (quarterly)</td>
+<td>GA4 event not firing (real issue, not false!)</td>
+<td>This is a TRUE positive — investigate immediately</td>
+</tr>
+<tr>
+<td><strong>Campaign landing page change</strong></td>
+<td>MEDIUM (as needed)</td>
+<td>New page has different conversion flow</td>
+<td>Annotate changes; compare to pre-change baseline</td>
+</tr>
+<tr>
+<td><strong>Bot/spam traffic inflates sessions</strong></td>
+<td>MEDIUM (monthly)</td>
+<td>Sessions up, conversions flat → CVR drops</td>
+<td>Filter bots in GA4; use "Engaged Sessions" denominator</td>
+</tr>
+<tr>
+<td><strong>Seasonal intent shift</strong></td>
+<td>LOW (quarterly)</td>
+<td>"Analytics tutorial" traffic converts less in Dec</td>
+<td>Year-over-year comparison; seasonal baseline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Estimated False Positive Rate:</strong> <strong>~35% (naive)</strong> → <strong>~12% (day-of-week + bot filter + engaged sessions)</strong></p>
+<hr />
+<h2 id="summary-false-alarm-rates-tuning">Summary: False Alarm Rates &amp; Tuning</h2>
+<table>
+<thead>
+<tr>
+<th>Alert Rule</th>
+<th>Raw False Positive Rate</th>
+<th>Tuned Rate</th>
+<th>Key Tuning Levers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Traffic Drop</td>
+<td>~40%</td>
+<td>~10%</td>
+<td>Day-of-week baseline, holiday calendar, engaged sessions</td>
+</tr>
+<tr>
+<td>2. Performance</td>
+<td>~30%</td>
+<td>~8%</td>
+<td>Median-of-3 runs, 2 consecutive failures, per-template baselines</td>
+</tr>
+<tr>
+<td>3. Uptime</td>
+<td>~5%</td>
+<td>~1%</td>
+<td>Multi-location (2+), deploy suppression, whitelist monitoring IPs</td>
+</tr>
+<tr>
+<td>4. Sentiment</td>
+<td>~50%</td>
+<td>~15%</td>
+<td>LLM sentiment, support-request tagging, comparative filter</td>
+</tr>
+<tr>
+<td>5. Conversion Drop</td>
+<td>~35%</td>
+<td>~12%</td>
+<td>Day-of-week CVR, bot filter, engaged sessions denominator</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="recommended-alert-stack-free-tier-friendly">Recommended Alert Stack (Free Tier Friendly)</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Tool</th>
+<th>Cost</th>
+<th>Use For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Collection</strong></td>
+<td>GA4 + BigQuery (free tier)</td>
+<td>Free*</td>
+<td>Traffic, conversions, events</td>
+</tr>
+<tr>
+<td></td>
+<td>UptimeRobot</td>
+<td>Free (50 monitors)</td>
+<td>Uptime, response time</td>
+</tr>
+<tr>
+<td></td>
+<td>PageSpeed API</td>
+<td>Free (25k/day)</td>
+<td>Lab Core Web Vitals</td>
+</tr>
+<tr>
+<td></td>
+<td>CrUX API</td>
+<td>Free</td>
+<td>Field Core Web Vitals</td>
+</tr>
+<tr>
+<td></td>
+<td>Twitter/Reddit API</td>
+<td>Free (basic)</td>
+<td>Social mentions</td>
+</tr>
+<tr>
+<td></td>
+<td>G2/Capterra RSS/Email</td>
+<td>Free</td>
+<td>Review monitoring</td>
+</tr>
+<tr>
+<td><strong>Processing</strong></td>
+<td>GitHub Actions / Cloudflare Workers</td>
+<td>Free tier</td>
+<td>Scheduled queries, API calls</td>
+</tr>
+<tr>
+<td><strong>Alerting</strong></td>
+<td>Slack Webhook / Email / Discord</td>
+<td>Free</td>
+<td>Notification delivery</td>
+</tr>
+<tr>
+<td><strong>Visualization</strong></td>
+<td>Looker Studio / Grafana</td>
+<td>Free</td>
+<td>Dashboards, historical context</td>
+</tr>
+</tbody>
+</table>
+<p>*BigQuery: 1 TB query/month free; GA4 export ~1-5 GB/day for small sites</p>
+<hr />
+<h2 id="escalation-policy">Escalation Policy</h2>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Response Time</th>
+<th>Channel</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🔴 Critical (downtime, 1-star review, all-channel CVR drop)</td>
+<td>15 min</td>
+<td>SMS + Slack + Call</td>
+<td>Dev/Marketing Lead</td>
+</tr>
+<tr>
+<td>⚠️ Warning (traffic dip, perf regression, sentiment spike)</td>
+<td>2 hours</td>
+<td>Slack + Email</td>
+<td>Analyst</td>
+</tr>
+<tr>
+<td>ℹ️ Info (single-channel CVR dip, lab perf only)</td>
+<td>Next business day</td>
+<td>Slack</td>
+<td>Analyst</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="maintenance-checklist-monthly">Maintenance Checklist (Monthly)</h2>
+<ul>
+<li>[ ] Review fired alerts → classify true/false positive</li>
+<li>[ ] Update holiday calendar for next month</li>
+<li>[ ] Adjust baselines if traffic grew &gt;20%</li>
+<li>[ ] Verify UptimeRobot locations still optimal</li>
+<li>[ ] Check PageSpeed API quota usage</li>
+<li>[ ] Review sentiment classifier accuracy (sample 20 mentions)</li>
+<li>[ ] Update escalation contacts</li>
+</ul>
+<hr />
+<p><em>Document created for NexLever Intermediate Quest 2 — Alert Rules (200 XP)</em><br />
+<em>All rules designed for the Analytics Demo Site (https://zprotons.github.io/analytics-demo-site/)</em><br />
+<em>Adapt thresholds and sources for your specific business context</em></p></body></html>
