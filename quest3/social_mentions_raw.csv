@@ -1,0 +1,122 @@
+ID,Date,Day,Timestamp,Category,Platform,Mention Text,Engagement (Likes/Upvotes),Engagement (Replies/Comments),Engagement (Shares),Sentiment Score,URL
+1,2024-11-18,Mon,2024-11-18 10:47,Praise,G2 Reviews,Notion.app has completely transformed how our team organizes projects. The database views are a game-changer.,30,0,0,0.73,https://g2reviews.com/example/1
+2,2024-11-18,Mon,2024-11-18 12:14,Praise,Twitter/X,Notion's block-based approach just clicks with how my brain works. Can't imagine going back to linear docs.,8,0,2,0.85,https://twitterx.com/example/2
+3,2024-11-18,Mon,2024-11-18 19:14,Praise,LinkedIn,Notion has completely transformed how our team organizes projects. The database views are a game-changer.,166,22,17,0.83,https://linkedin.com/example/3
+4,2024-11-18,Mon,2024-11-18 19:21,Praise,Capterra,Been using Notion for 3 years and it keeps getting better. The recent performance updates are noticeable.,30,0,0,0.78,https://capterra.com/example/4
+5,2024-11-19,Tue,2024-11-19 14:51,Praise,Twitter/X,Love how flexible Notion is - use it for everything from meeting notes to habit tracking.,24,11,11,0.71,https://twitterx.com/example/5
+6,2024-11-19,Tue,2024-11-19 15:53,Praise,Reddit,The mobile app finally feels fast. Huge improvement over 6 months ago.,20,35,0,0.89,https://reddit.com/example/6
+7,2024-11-19,Tue,2024-11-19 13:49,Praise,LinkedIn,Love how flexible Notion is - use it for everything from meeting notes to habit tracking.,17,1,21,0.79,https://linkedin.com/example/7
+8,2024-11-19,Tue,2024-11-19 17:10,Praise,Product Hunt,Just migrated our entire wiki to Notion. So much cleaner than Confluence ever was.,24,4,3,0.81,https://producthunt.com/example/8
+9,2024-11-19,Tue,2024-11-19 08:38,Praise,G2 Reviews,Notion's template gallery is incredible. Found the perfect project tracker in 2 minutes.,50,0,0,0.89,https://g2reviews.com/example/9
+10,2024-11-20,Wed,2024-11-20 16:53,Praise,Reddit,The new AI features in Notion are genuinely useful - not just a gimmick. Writing summaries saves me hours/week. 🙌,142,14,0,0.93,https://reddit.com/example/10
+11,2024-11-20,Wed,2024-11-20 08:13,Praise,Twitter/X,Notion has completely transformed how our team organizes projects. The database views are a game-changer.,80,12,8,0.97,https://twitterx.com/example/11
+12,2024-11-20,Wed,2024-11-20 18:56,Praise,Product Hunt,Shoutout to Notion support - resolved our workspace issue in under an hour. 🙌,13,10,3,0.97,https://producthunt.com/example/12
+13,2024-11-20,Wed,2024-11-20 23:16,Praise,Twitter/X,The mobile app finally feels fast. Huge improvement over 6 months ago.,63,23,17,0.92,https://twitterx.com/example/13
+14,2024-11-20,Wed,2024-11-20 22:31,Praise,YouTube Comments,Notion + sync databases = best feature combo for cross-team visibility.,23,3,1,0.73,https://youtubecomments.com/example/14
+15,2024-11-21,Thu,2024-11-21 08:24,Praise,Twitter/X,Just migrated our entire wiki to Notion.app. So much cleaner than Confluence ever was.,174,13,19,0.81,https://twitterx.com/example/15
+16,2024-11-21,Thu,2024-11-21 23:48,Praise,Reddit,The mobile app finally feels fast. Huge improvement over 6 months ago.,2,7,0,0.78,https://reddit.com/example/16
+17,2024-11-21,Thu,2024-11-21 14:32,Praise,Twitter/X,Love how flexible Notion is - use it for everything from meeting notes to habit tracking.,40,14,0,0.93,https://twitterx.com/example/17
+18,2024-11-21,Thu,2024-11-21 12:09,Praise,YouTube Comments,Notion's block-based approach just clicks with how my brain works. Can't imagine going back to linear docs.,19,10,4,0.81,https://youtubecomments.com/example/18
+19,2024-11-22,Fri,2024-11-22 21:01,Praise,Discord/Community,Notion's block-based approach just clicks with how my brain works. Can't imagine going back to linear docs.,0,9,2,0.73,https://discordcommunity.com/example/19
+20,2024-11-22,Fri,2024-11-22 08:05,Praise,Product Hunt,Love how flexible Notion is - use it for everything from meeting notes to habit tracking. 🙌,15,0,1,0.92,https://producthunt.com/example/20
+21,2024-11-22,Fri,2024-11-22 21:35,Praise,Discord/Community,Just migrated our entire wiki to Notion. So much cleaner than Confluence ever was.,49,2,1,0.75,https://discordcommunity.com/example/21
+22,2024-11-22,Fri,2024-11-22 12:45,Praise,Product Hunt,Notion's block-based approach just clicks with how my brain works. Can't imagine going back to linear docs.,13,8,5,0.79,https://producthunt.com/example/22
+23,2024-11-22,Fri,2024-11-22 13:14,Praise,Reddit,Love how flexible Notion is - use it for everything from meeting notes to habit tracking.,115,7,0,0.72,https://reddit.com/example/23
+24,2024-11-23,Sat,2024-11-23 07:14,Praise,LinkedIn,Shoutout to Notion support - resolved our workspace issue in under an hour.,56,0,2,0.72,https://linkedin.com/example/24
+25,2024-11-23,Sat,2024-11-23 21:13,Praise,Product Hunt,Notion has completely transformed how our team organizes projects. The database views are a game-changer.,32,3,2,0.86,https://producthunt.com/example/25
+26,2024-11-23,Sat,2024-11-23 19:12,Praise,LinkedIn,Shoutout to Notion.app support - resolved our workspace issue in under an hour.,200,15,25,0.73,https://linkedin.com/example/26
+27,2024-11-23,Sat,2024-11-23 09:03,Praise,Reddit,Notion + sync databases = best feature combo for cross-team visibility.,119,3,0,0.82,https://reddit.com/example/27
+28,2024-11-24,Sun,2024-11-24 19:11,Praise,Twitter/X,Just migrated our entire wiki to Notion.app. So much cleaner than Confluence ever was.,137,14,4,0.78,https://twitterx.com/example/28
+29,2024-11-24,Sun,2024-11-24 07:41,Praise,Product Hunt,Notion's template gallery is incredible. Found the perfect project tracker in 2 minutes.,28,8,0,1.0,https://producthunt.com/example/29
+30,2024-11-24,Sun,2024-11-24 21:13,Praise,Discord/Community,Notion.app has completely transformed how our team organizes projects. The database views are a game-changer.,10,6,3,0.96,https://discordcommunity.com/example/30
+31,2024-11-24,Sun,2024-11-24 20:18,Praise,Twitter/X,Notion has completely transformed how our team organizes projects. The database views are a game-changer.,99,8,25,0.83,https://twitterx.com/example/31
+32,2024-11-24,Sun,2024-11-24 12:18,Praise,G2 Reviews,Notion's block-based approach just clicks with how my brain works. Can't imagine going back to linear docs.,30,0,0,0.77,https://g2reviews.com/example/32
+33,2024-11-24,Sun,2024-11-24 07:03,Praise,LinkedIn,Notion has completely transformed how our team organizes projects. The database views are a game-changer.,15,23,10,0.88,https://linkedin.com/example/33
+34,2024-11-18,Mon,2024-11-18 08:43,Complaint,Discord/Community,Notion is SO slow on large pages. Our 5000-block wiki takes 10+ seconds to load.,11,1,4,-0.4,https://discordcommunity.com/example/34
+35,2024-11-18,Mon,2024-11-18 07:39,Complaint,Twitter/X,Sync conflicts between desktop and mobile are a nightmare. Lost work twice this month.,63,18,19,-0.94,https://twitterx.com/example/35
+36,2024-11-18,Mon,2024-11-18 16:15,Complaint,LinkedIn,Dark mode still has contrast issues in database views. Hard to read on external monitors.,66,6,21,-0.81,https://linkedin.com/example/36
+37,2024-11-18,Mon,2024-11-18 16:59,Complaint,G2 Reviews,"The mobile app keeps crashing when I try to edit tables. iOS 18.1, latest Notion version.",20,0,0,-0.47,https://g2reviews.com/example/37
+38,2024-11-19,Tue,2024-11-19 23:13,Complaint,Reddit,Notion is SO slow on large pages. Our 5000-block wiki takes 10+ seconds to load.,25,4,0,-0.65,https://reddit.com/example/38
+39,2024-11-19,Tue,2024-11-19 11:28,Complaint,YouTube Comments,"The mobile app keeps crashing when I try to edit tables. iOS 18.1, latest Notion version.",15,5,2,-0.42,https://youtubecomments.com/example/39
+40,2024-11-19,Tue,2024-11-19 23:19,Complaint,LinkedIn,Search is broken - can't find pages I created yesterday. Indexing seems way behind.,135,0,21,-0.35,https://linkedin.com/example/40
+41,2024-11-20,Wed,2024-11-20 14:18,Complaint,Twitter/X,"The mobile app keeps crashing when I try to edit tables. iOS 18.1, latest Notion version.",190,17,4,-0.58,https://twitterx.com/example/41
+42,2024-11-20,Wed,2024-11-20 14:57,Complaint,Twitter/X,Notion AI hallucinates in our workspace docs. Can't trust it for client-facing content.,67,16,15,-0.36,https://twitterx.com/example/42
+43,2024-11-20,Wed,2024-11-20 16:49,Complaint,Twitter/X,Notion is SO slow on large pages. Our 5000-block wiki takes 10+ seconds to load. 😤,70,1,0,-0.91,https://twitterx.com/example/43
+44,2024-11-21,Thu,2024-11-21 19:35,Complaint,G2 Reviews,"The mobile app keeps crashing when I try to edit tables. iOS 18.1, latest Notion version.",30,0,0,-0.99,https://g2reviews.com/example/44
+45,2024-11-21,Thu,2024-11-21 17:37,Complaint,YouTube Comments,Why is there still no native offline mode? Dealbreaker for travel.,9,8,0,-0.61,https://youtubecomments.com/example/45
+46,2024-11-21,Thu,2024-11-21 07:57,Complaint,Twitter/X,Sync conflicts between desktop and mobile are a nightmare. Lost work twice this month.,93,28,25,-0.75,https://twitterx.com/example/46
+47,2024-11-21,Thu,2024-11-21 19:39,Complaint,G2 Reviews,Pricing jump from Personal to Team is steep for small startups. $8→$10/user but need 5 min seats.,30,0,0,-0.48,https://g2reviews.com/example/47
+48,2024-11-21,Thu,2024-11-21 16:50,Complaint,Product Hunt,Pricing jump from Personal to Team is steep for small startups. $8→$10/user but need 5 min seats.,26,0,1,-0.35,https://producthunt.com/example/48
+49,2024-11-22,Fri,2024-11-22 21:14,Complaint,Twitter/X,Search is broken - can't find pages I created yesterday. Indexing seems way behind.,27,12,1,-0.86,https://twitterx.com/example/49
+50,2024-11-22,Fri,2024-11-22 12:25,Complaint,Twitter/X,Why can't I password-protect individual pages? Basic security feature missing for years.,57,0,21,-0.77,https://twitterx.com/example/50
+51,2024-11-22,Fri,2024-11-22 18:43,Complaint,Discord/Community,Why is there still no native offline mode? Dealbreaker for travel.,22,10,4,-0.31,https://discordcommunity.com/example/51
+52,2024-11-22,Fri,2024-11-22 11:37,Complaint,Twitter/X,The API rate limits are too restrictive for building real integrations. 3 req/sec is nothing.,29,28,8,-0.33,https://twitterx.com/example/52
+53,2024-11-23,Sat,2024-11-23 16:27,Complaint,Twitter/X,Notion is SO slow on large pages. Our 5000-block wiki takes 10+ seconds to load. 😤,88,23,25,-0.58,https://twitterx.com/example/53
+54,2024-11-23,Sat,2024-11-23 19:00,Complaint,Twitter/X,The API rate limits are too restrictive for building real integrations. 3 req/sec is nothing.,48,8,1,-0.64,https://twitterx.com/example/54
+55,2024-11-23,Sat,2024-11-23 12:23,Complaint,G2 Reviews,The API rate limits are too restrictive for building real integrations. 3 req/sec is nothing.,30,0,0,-0.7,https://g2reviews.com/example/55
+56,2024-11-23,Sat,2024-11-23 22:19,Complaint,LinkedIn,Notion AI hallucinates in our workspace docs. Can't trust it for client-facing content.,31,23,9,-0.53,https://linkedin.com/example/56
+57,2024-11-23,Sat,2024-11-23 12:26,Complaint,Reddit,Notion AI hallucinates in our workspace docs. Can't trust it for client-facing content.,141,8,0,-0.53,https://reddit.com/example/57
+58,2024-11-24,Sun,2024-11-24 15:18,Complaint,LinkedIn,"The mobile app keeps crashing when I try to edit tables. iOS 18.1, latest Notion version.",103,17,0,-0.85,https://linkedin.com/example/58
+59,2024-11-24,Sun,2024-11-24 12:32,Complaint,LinkedIn,Dark mode still has contrast issues in database views. Hard to read on external monitors.,119,14,14,-0.67,https://linkedin.com/example/59
+60,2024-11-24,Sun,2024-11-24 16:05,Complaint,G2 Reviews,"The mobile app keeps crashing when I try to edit tables. iOS 18.1, latest Notion version.",30,0,0,-0.43,https://g2reviews.com/example/60
+61,2024-11-24,Sun,2024-11-24 10:01,Complaint,G2 Reviews,Pricing jump from Personal to Team is steep for small startups. $8→$10/user but need 5 min seats.,10,0,0,-0.97,https://g2reviews.com/example/61
+62,2024-11-24,Sun,2024-11-24 12:45,Complaint,LinkedIn,Why can't I password-protect individual pages? Basic security feature missing for years.,116,13,20,-0.51,https://linkedin.com/example/62
+63,2024-11-24,Sun,2024-11-24 19:14,Complaint,Reddit,Why can't I password-protect individual pages? Basic security feature missing for years.,1,6,0,-0.88,https://reddit.com/example/63
+64,2024-11-18,Mon,2024-11-18 20:42,Question,LinkedIn,How do you set up a recurring task database with Notion? Tried templates but can't get repeat dates working.,116,4,25,0.01,https://linkedin.com/example/64
+65,2024-11-18,Mon,2024-11-18 22:27,Question,LinkedIn,What's the best workflow for meeting notes → action items → project tasks in Notion?,156,26,23,0.13,https://linkedin.com/example/65
+66,2024-11-18,Mon,2024-11-18 14:48,Question,Reddit,What's the best workflow for meeting notes → action items → project tasks in Notion.app?,121,28,0,-0.1,https://reddit.com/example/66
+67,2024-11-18,Mon,2024-11-18 13:17,Question,Capterra,How do you handle version control in Notion for collaborative docs? Page history isn't enough. 🤔,20,0,0,-0.02,https://capterra.com/example/67
+68,2024-11-18,Mon,2024-11-18 08:08,Question,Twitter/X,How do you handle version control in Notion for collaborative docs? Page history isn't enough.,81,28,17,-0.14,https://twitterx.com/example/68
+69,2024-11-18,Mon,2024-11-18 08:26,Question,G2 Reviews,Formula help: trying to calculate days between two date properties but getting 'NaN' errors.,10,0,0,-0.04,https://g2reviews.com/example/69
+70,2024-11-19,Tue,2024-11-19 06:54,Question,Twitter/X,Formula help: trying to calculate days between two date properties but getting 'NaN' errors.,99,28,24,0.15,https://twitterx.com/example/70
+71,2024-11-19,Tue,2024-11-19 18:54,Question,Reddit,How to bulk-update a select property across 200+ database entries? Manual is impossible.,90,19,0,0.16,https://reddit.com/example/71
+72,2024-11-19,Tue,2024-11-19 13:31,Question,Reddit,Formula help: trying to calculate days between two date properties but getting 'NaN' errors.,139,38,0,-0.11,https://reddit.com/example/72
+73,2024-11-19,Tue,2024-11-19 11:53,Question,Reddit,Formula help: trying to calculate days between two date properties but getting 'NaN' errors.,86,25,0,-0.01,https://reddit.com/example/73
+74,2024-11-19,Tue,2024-11-19 06:05,Question,Discord/Community,Best way to migrate from Obsidian to Notion? Have 2000+ markdown files with internal links. 🤔,1,6,4,0.06,https://discordcommunity.com/example/74
+75,2024-11-19,Tue,2024-11-19 16:13,Question,Product Hunt,Best way to migrate from Obsidian to Notion.app? Have 2000+ markdown files with internal links.,3,4,3,-0.02,https://producthunt.com/example/75
+76,2024-11-20,Wed,2024-11-20 21:01,Question,Twitter/X,Formula help: trying to calculate days between two date properties but getting 'NaN' errors.,64,26,2,0.1,https://twitterx.com/example/76
+77,2024-11-20,Wed,2024-11-20 07:48,Question,Discord/Community,How do you set up a recurring task database with Notion? Tried templates but can't get repeat dates working.,14,10,0,-0.19,https://discordcommunity.com/example/77
+78,2024-11-20,Wed,2024-11-20 10:30,Question,Twitter/X,Is there a way to create a dashboard that pulls from multiple teamspaces?,159,4,7,0.07,https://twitterx.com/example/78
+79,2024-11-20,Wed,2024-11-20 11:38,Question,YouTube Comments,How to bulk-update a select property across 200+ database entries? Manual is impossible.,44,4,2,0.04,https://youtubecomments.com/example/79
+80,2024-11-20,Wed,2024-11-20 09:37,Question,Capterra,Can someone explain the difference between linked databases and synced blocks? Always confused.,20,0,0,-0.19,https://capterra.com/example/80
+81,2024-11-21,Thu,2024-11-21 12:04,Question,G2 Reviews,How to bulk-update a select property across 200+ database entries? Manual is impossible.,20,0,0,0.04,https://g2reviews.com/example/81
+82,2024-11-21,Thu,2024-11-21 09:50,Question,Twitter/X,Is there a way to create a dashboard that pulls from multiple teamspaces?,175,19,25,0.19,https://twitterx.com/example/82
+83,2024-11-21,Thu,2024-11-21 22:41,Question,Twitter/X,How do you set up a recurring task database with Notion? Tried templates but can't get repeat dates working.,169,11,2,-0.06,https://twitterx.com/example/83
+84,2024-11-21,Thu,2024-11-21 17:40,Question,Capterra,Formula help: trying to calculate days between two date properties but getting 'NaN' errors.,20,0,0,0.16,https://capterra.com/example/84
+85,2024-11-21,Thu,2024-11-21 22:41,Question,G2 Reviews,Can you embed a Notion page in a website without the sidebar/header? Need clean client view.,10,0,0,-0.09,https://g2reviews.com/example/85
+86,2024-11-22,Fri,2024-11-22 13:53,Question,Reddit,Can you embed a Notion page in a website without the sidebar/header? Need clean client view.,68,20,0,0.17,https://reddit.com/example/86
+87,2024-11-22,Fri,2024-11-22 18:21,Question,YouTube Comments,How do you handle version control in Notion.app for collaborative docs? Page history isn't enough.,48,7,4,-0.19,https://youtubecomments.com/example/87
+88,2024-11-22,Fri,2024-11-22 16:17,Question,Twitter/X,Anyone using Notion.app as a CRM? What properties/views work best for sales pipeline?,90,25,8,0.15,https://twitterx.com/example/88
+89,2024-11-22,Fri,2024-11-22 19:31,Question,LinkedIn,How do you handle version control in Notion for collaborative docs? Page history isn't enough. 🤔,48,2,7,0.02,https://linkedin.com/example/89
+90,2024-11-22,Fri,2024-11-22 21:28,Question,G2 Reviews,Is there a way to create a dashboard that pulls from multiple teamspaces?,30,0,0,0.12,https://g2reviews.com/example/90
+91,2024-11-22,Fri,2024-11-22 17:30,Question,Twitter/X,Can someone explain the difference between linked databases and synced blocks? Always confused.,177,7,9,0.02,https://twitterx.com/example/91
+92,2024-11-23,Sat,2024-11-23 20:17,Question,Discord/Community,Formula help: trying to calculate days between two date properties but getting 'NaN' errors. 🤔,21,5,5,-0.08,https://discordcommunity.com/example/92
+93,2024-11-23,Sat,2024-11-23 23:48,Question,Twitter/X,Is there a way to create a dashboard that pulls from multiple teamspaces?,80,3,23,0.08,https://twitterx.com/example/93
+94,2024-11-23,Sat,2024-11-23 22:38,Question,Twitter/X,Is there a way to create a dashboard that pulls from multiple teamspaces?,70,23,18,-0.09,https://twitterx.com/example/94
+95,2024-11-23,Sat,2024-11-23 15:00,Question,Product Hunt,Can someone explain the difference between linked databases and synced blocks? Always confused.,14,5,1,0.08,https://producthunt.com/example/95
+96,2024-11-23,Sat,2024-11-23 10:40,Question,Twitter/X,Best way to migrate from Obsidian to Notion? Have 2000+ markdown files with internal links.,141,9,22,0.15,https://twitterx.com/example/96
+97,2024-11-24,Sun,2024-11-24 20:21,Question,Product Hunt,Can someone explain the difference between linked databases and synced blocks? Always confused. 🤔,18,7,3,-0.13,https://producthunt.com/example/97
+98,2024-11-24,Sun,2024-11-24 18:31,Question,Twitter/X,How do you set up a recurring task database with Notion? Tried templates but can't get repeat dates working.,29,26,2,-0.17,https://twitterx.com/example/98
+99,2024-11-24,Sun,2024-11-24 09:35,Question,Twitter/X,How do you set up a recurring task database with Notion? Tried templates but can't get repeat dates working. 🤔,77,2,7,0.11,https://twitterx.com/example/99
+100,2024-11-24,Sun,2024-11-24 18:28,Question,LinkedIn,How to bulk-update a select property across 200+ database entries? Manual is impossible. 🤔,57,24,16,0.16,https://linkedin.com/example/100
+101,2024-11-24,Sun,2024-11-24 07:39,Question,Product Hunt,How do you handle version control in Notion for collaborative docs? Page history isn't enough.,19,9,4,0.18,https://producthunt.com/example/101
+102,2024-11-24,Sun,2024-11-24 08:10,Question,YouTube Comments,Can someone explain the difference between linked databases and synced blocks? Always confused.,40,3,2,-0.1,https://youtubecomments.com/example/102
+103,2024-11-18,Mon,2024-11-18 15:02,Idea,Twitter/X,Feature request: native time tracking blocks with start/stop timer and reports.,176,19,15,0.22,https://twitterx.com/example/103
+104,2024-11-19,Tue,2024-11-19 12:27,Idea,Twitter/X,Notion.app should acquire or build a native whiteboard tool. Miro embeds are clunky.,67,25,25,0.16,https://twitterx.com/example/104
+105,2024-11-19,Tue,2024-11-19 11:50,Idea,LinkedIn,"Notion needs a 'focus mode' that hides all UI chrome - just the content, distraction-free.",36,2,1,0.25,https://linkedin.com/example/105
+106,2024-11-19,Tue,2024-11-19 15:44,Idea,YouTube Comments,"Would pay extra for advanced permissions: view-only specific databases, not whole pages.",7,7,5,0.3,https://youtubecomments.com/example/106
+107,2024-11-20,Wed,2024-11-20 07:56,Idea,Reddit,Feature idea: 'smart templates' that auto-populate from calendar/email/Slack context.,20,38,0,0.32,https://reddit.com/example/107
+108,2024-11-20,Wed,2024-11-20 06:48,Idea,LinkedIn,"Idea: 'Workspace analytics' dashboard showing page views, active users, search trends.",23,7,21,0.44,https://linkedin.com/example/108
+109,2024-11-20,Wed,2024-11-20 20:58,Idea,LinkedIn,Would love a built-in diagram/flowchart tool. Mermaid is okay but not visual enough.,120,16,20,0.24,https://linkedin.com/example/109
+110,2024-11-21,Thu,2024-11-21 16:42,Idea,Discord/Community,Notion should acquire or build a native whiteboard tool. Miro embeds are clunky.,22,6,2,0.15,https://discordcommunity.com/example/110
+111,2024-11-21,Thu,2024-11-21 18:52,Idea,Twitter/X,Feature request: native time tracking blocks with start/stop timer and reports. 💡,126,9,21,0.48,https://twitterx.com/example/111
+112,2024-11-21,Thu,2024-11-21 09:49,Idea,Reddit,Notion should add a native kanban WIP limit feature. Column limits would prevent bottleneck overload.,64,20,0,0.3,https://reddit.com/example/112
+113,2024-11-21,Thu,2024-11-21 23:29,Idea,Capterra,Feature idea: 'smart templates' that auto-populate from calendar/email/Slack context.,30,0,0,0.31,https://capterra.com/example/113
+114,2024-11-22,Fri,2024-11-22 12:17,Idea,Reddit,Feature idea: 'smart templates' that auto-populate from calendar/email/Slack context.,113,3,0,0.37,https://reddit.com/example/114
+115,2024-11-22,Fri,2024-11-22 06:40,Idea,Reddit,Would love a built-in diagram/flowchart tool. Mermaid is okay but not visual enough. 💡,124,7,0,0.4,https://reddit.com/example/115
+116,2024-11-23,Sat,2024-11-23 13:53,Idea,Twitter/X,Feature request: native time tracking blocks with start/stop timer and reports.,141,13,2,0.56,https://twitterx.com/example/116
+117,2024-11-23,Sat,2024-11-23 15:32,Idea,YouTube Comments,Notion should acquire or build a native whiteboard tool. Miro embeds are clunky. 💡,9,7,5,0.45,https://youtubecomments.com/example/117
+118,2024-11-24,Sun,2024-11-24 18:12,Idea,Discord/Community,Notion.app should acquire or build a native whiteboard tool. Miro embeds are clunky.,29,8,1,0.56,https://discordcommunity.com/example/118
+119,2024-11-24,Sun,2024-11-24 14:49,Idea,G2 Reviews,Feature idea: 'smart templates' that auto-populate from calendar/email/Slack context.,10,0,0,0.5,https://g2reviews.com/example/119
+120,2024-11-24,Sun,2024-11-24 15:46,Idea,Twitter/X,Please add webhook support for database changes. Would enable so many automation workflows.,68,26,0,0.25,https://twitterx.com/example/120
+121,2024-11-24,Sun,2024-11-24 20:34,Idea,LinkedIn,"Would pay extra for advanced permissions: view-only specific databases, not whole pages. 💡",125,27,4,0.34,https://linkedin.com/example/121
