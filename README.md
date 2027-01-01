@@ -33,11 +33,20 @@ nexlever-portfolio/
 │   ├── fetch_real_data.py            # Python script for real API fetching
 │   └── .github/workflows/daily-monitoring.yml  # Automated daily collection
 │
-└── Quest 5: Alert Rules (200 XP)
-    ├── alert_rules.md                # 5 rules with triggers, code, false alarm analysis
-    ├── alert_rules.pdf               # PDF export
-    ├── alert_rules.xlsx              # Excel with rules, false alarms, implementations, checklist
-    └── alert_rules.html              # HTML version
+├── Quest 5: Alert Rules (200 XP)
+│   ├── alert_rules.md                # 5 rules with triggers, code, false alarm analysis
+│   ├── alert_rules.pdf               # PDF export
+│   ├── alert_rules.xlsx              # Excel with rules, false alarms, implementations, checklist
+│   └── alert_rules.html              # HTML version
+│
+└── Quest 6: AI-Assisted Review Triage (200 XP)
+    ├── review_triage_comparison.xlsx # 5 sheets: Comparison, Full Reviews, Error Analysis, Case Studies, Recommendations
+    ├── review_triage_comparison.pdf  # Full analysis report
+    ├── review_triage_report.md       # Markdown source
+    ├── reviews_raw.json              # 30 source reviews from 5 platforms
+    ├── human_sorting.json            # Human expert classifications
+    ├── ai_sorting.json               # Simulated AI classifications (with flaws)
+    └── comparison.json               # Detailed comparison with issues
 ```
 
 ## 🎯 Quest 1: Set Up Website Analytics
@@ -180,6 +189,77 @@ nexlever-portfolio/
 - `alert_rules.pdf` — Formatted PDF for submission
 - `alert_rules.xlsx` — 4 sheets: Rules, False Alarms, Code Snippets, Monthly Checklist
 - Implementation code for BigQuery, PageSpeed API, UptimeRobot webhooks, Social APIs
+
+---
+
+## 🎯 Quest 6: AI-Assisted Review Triage (Intermediate)
+
+**Status:** ✅ Complete  
+**Context:** Productivity SaaS (Notion-like) customer reviews from 5 sources  
+**Dataset:** 30 reviews from G2, Twitter/X, Capterra, Support Email, Reddit  
+
+### Human vs AI Comparison Results
+
+| Metric | Result |
+|---|---|
+| **Total Reviews** | 30 |
+| **Fully Correct (urgency + topic)** | 3 (10%) |
+| **Wrong Urgency Only** | 3 (10%) |
+| **Wrong Topic Only** | 13 (43%) |
+| **Wrong Both** | 11 (37%) |
+| **Overconfident Errors** | 22/30 (73%) |
+
+### Urgency Accuracy by Human Label
+
+| Human Urgency | Count | AI Correct | Accuracy |
+|---|---|---|---|
+| Critical | 5 | 1 | 20% |
+| High | 5 | 2 | 40% |
+| Medium | 9 | 4 | 44% |
+| Low | 11 | 10 | 91% |
+
+**Critical insight:** AI performs well on Low urgency (feature requests/questions) but **fails catastrophically on Critical** (only 20% correct) — dangerous for production use.
+
+### Common AI Failure Patterns
+
+| Pattern | Description |
+|---|---|
+| **Overweights star ratings** | 1-star → Critical, 5-star → Low, ignoring context |
+| **Treats all questions as Low** | Misses "stuck for 2 days", "blocking work" signals |
+| **Ignores enterprise context** | Misses "50+ employees", "Enterprise plan", "Enterprise prices" |
+| **Confuses feature requests with bugs** | "Would love X" = same urgency as "X is broken" |
+| **Keyword-based topics** | "mobile" in any context → Mobile topic |
+| **Misses escalation signals** | "support hasn't responded in 6 hours", "blocking all work" |
+| **Overconfident on clear cases** | High confidence when rating exists or keywords match |
+| **Misses business impact language** | "revenue impact", "client-facing", "blocker for us" |
+
+### Key Case Studies
+
+| Review | Human | AI | Failure |
+|---|---|---|---|
+| #1: Data loss + no support 6h | Critical/Data Loss | Critical/Data Loss ✅ | Missed escalation factor |
+| #4: SSO outage, 50+ blocked | Critical/Auth | Medium/Auth ❌ | **Ignored enterprise scale** |
+| #9: API limits, Enterprise | High/API | Low/API ❌ | **Missed "Enterprise customer"** |
+| #17: 5000+ blocks, 12s load | High/Performance | High/Mobile ❌ | **Keyword over-match** |
+| #18: Password reset broken | Critical/Auth | Medium/Support ❌ | **Missed "users can't log in"** |
+| #27: Sync conflicts lose data | Critical/Data Loss | Medium/Mobile ❌ | **Missed "lost 2 hours edits"** |
+
+### Recommendations for Production AI Triage
+
+1. **Add Business Context Layer** — Feed account tier, employee count, MRR, ticket history
+2. **Separate Urgency from Sentiment** — Urgency = business impact, not anger level
+3. **Escalation Signal Detection** — Explicit patterns for "blocking all work", "data loss", etc.
+4. **Question Urgency Scoring** — Not all questions are Low; score by time stuck, business function
+5. **Topic Hierarchy** — Product → Mobile → Crashes, not flat labels
+6. **Confidence Calibration** — Low confidence → human review queue
+7. **Human-in-the-Loop** — Route Critical/High to human review before alerting
+8. **Continuous Evaluation Loop** — Log decisions + corrections, retrain monthly
+
+### Deliverables
+- `review_triage_comparison.xlsx` — 5 sheets with full comparison, error analysis, case studies
+- `review_triage_comparison.pdf` — Complete analysis report
+- `review_triage_report.md` — Markdown source
+- Source data: `reviews_raw.json`, `human_sorting.json`, `ai_sorting.json`, `comparison.json`
 
 ---
 
