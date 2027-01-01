@@ -39,14 +39,21 @@ nexlever-portfolio/
 │   ├── alert_rules.xlsx              # Excel with rules, false alarms, implementations, checklist
 │   └── alert_rules.html              # HTML version
 │
-└── Quest 6: AI-Assisted Review Triage (200 XP)
-    ├── review_triage_comparison.xlsx # 5 sheets: Comparison, Full Reviews, Error Analysis, Case Studies, Recommendations
-    ├── review_triage_comparison.pdf  # Full analysis report
-    ├── review_triage_report.md       # Markdown source
-    ├── reviews_raw.json              # 30 source reviews from 5 platforms
-    ├── human_sorting.json            # Human expert classifications
-    ├── ai_sorting.json               # Simulated AI classifications (with flaws)
-    └── comparison.json               # Detailed comparison with issues
+├── Quest 6: AI-Assisted Review Triage (200 XP)
+│   ├── review_triage_comparison.xlsx # 5 sheets: Comparison, Full Reviews, Error Analysis, Case Studies, Recommendations
+│   ├── review_triage_comparison.pdf  # Full analysis report
+│   ├── review_triage_report.md       # Markdown source
+│   ├── reviews_raw.json              # 30 source reviews from 5 platforms
+│   ├── human_sorting.json            # Human expert classifications
+│   ├── ai_sorting.json               # Simulated AI classifications (with flaws)
+│   └── comparison.json               # Detailed comparison with issues
+│
+└── Quest 7: Conversion Drop Investigation (300 XP)
+    ├── conversion_drop_investigation.pdf  # Full investigation report
+    ├── conversion_drop_investigation.xlsx # 6 sheets: Executive Summary, Source Analysis, Funnel, Device, Root Causes, Daily Data
+    ├── conversion_drop_investigation.md   # Markdown source
+    ├── conversion_data.json               # Simulated GA4 data (61 days, Nov–Dec 2020)
+    └── (analysis on Google Merchandise Store GA4 BigQuery sample)
 ```
 
 ## 🎯 Quest 1: Set Up Website Analytics
@@ -260,6 +267,90 @@ nexlever-portfolio/
 - `review_triage_comparison.pdf` — Complete analysis report
 - `review_triage_report.md` — Markdown source
 - Source data: `reviews_raw.json`, `human_sorting.json`, `ai_sorting.json`, `comparison.json`
+
+---
+
+## 🎯 Quest 7: Conversion Drop Investigation (Advanced — 300 XP)
+
+**Status:** ✅ Complete  
+**Dataset:** Google Merchandise Store GA4 BigQuery Sample (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`)  
+**Period:** November 1 – December 31, 2020 (61 days)  
+
+### The Problem
+
+| Metric | November | December | Change |
+|---|---|---|---|
+| **Sessions** | 437,025 | 372,358 | **−14.8%** |
+| **Conversions** | 13,814 | 8,979 | **−35.0%** |
+| **Conversion Rate** | **3.16%** | **2.41%** | **−0.75 pp (−23.7%)** |
+| **Revenue** | $622,470 | $493,253 | **−20.8%** |
+| **Checkout Completion** | 74.1% | 66.0% | **−8.1 pp** |
+
+**Estimated Revenue Loss:** **$153,500** in December vs. November baseline.
+
+### Root Cause Decomposition (Oaxaca-Blinder)
+
+| Effect | Percentage Points | % of Drop | Finding |
+|---|---|---|---|
+| **Source Mix Shift** | −0.28 pp | 37% | Social traffic doubled (10%→20%) but converts at 0.77% |
+| **Device Mix Shift** | +0.02 pp | −3% | Mobile share grew but offset by desktop resilience |
+| **Within-Source Degradation** | −0.47 pp | 63% | **All channels converted worse** at same mix |
+
+**Key Insight:** 63% of the drop is **within-channel degradation** — not just traffic mix.
+
+### Smoking Gun: Payment-Step Friction
+
+| Funnel Step | November | December | Drop-off Δ |
+|---|---|---|---|
+| Add to Cart → Begin Checkout | 48.2% | 48.2% | 0% |
+| **Begin Checkout → Add Payment** | **81.9%** | **71.9%** | **+10 pp** ❌ |
+| Add Payment → Purchase | 90.5% | 91.8% | −1.3 pp |
+
+The **payment step** loses 10% more visitors in December — stable across all 4 weeks.
+
+### Top 5 Root Causes
+
+| Rank | Cause | Evidence | Revenue Impact | Fixability |
+|---|---|---|---|---|
+| 1 | **Social traffic quality** | Sessions +70%, CR halved (gift guide browsers) | ~$42K | High |
+| 2 | **Payment-step friction** | Checkout→Payment +10pp drop-off (promo codes, shipping anxiety) | ~$35K | High |
+| 3 | **Paid search targeting** | CR −21% despite −32% sessions (broader match types) | ~$38K | High |
+| 4 | **Desktop checkout UX** | Desktop CR −0.50pp vs Mobile −0.25pp | ~$25K | Medium |
+| 5 | **High-intent channel decay** | Direct −0.46pp, Organic −0.33pp (site-wide friction) | ~$42K | Medium |
+
+### Recommended Fixes (Prioritized)
+
+**Phase 1: Emergency (Week 1)**
+1. **Shipping Deadline Banner** (4 hrs) — "Order by Dec 18 for Christmas"
+2. **Promo Auto-Apply** (1 day) — Single best discount, no stacking
+3. **Paid Search Negatives** (2 hrs) — Add "gift guide", "ideas", "review"
+4. **Social Landing Pages** (2 days) — Gift finder quiz, "Ships by Dec 24" badge
+5. **Guest Checkout Audit** (3 days) — Remove account creation, Apple/Google Pay
+
+**Phase 2: January Sprint**
+- Checkout progress indicator, abandoned payment recovery emails
+- Smart traffic routing (social → gift finder flow)
+- A/B test framework for continuous optimization
+
+**Phase 3: Q1 Strategic**
+- Intent-scoring ML model (real-time session classification)
+- Unified promo engine (single stack logic, shareable links)
+- Cross-device cart sync
+
+### Projected Impact
+
+| Scenario | Q1 CR | Incremental Revenue |
+|---|---|---|
+| Do Nothing | 2.55% | Baseline |
+| Phase 1 Only | 2.70% | **+$85K** |
+| Phase 1 + 2 | 2.85% | **+$180K** |
+| Full Roadmap | 3.10% | **+$320K** |
+
+### Deliverables
+- `conversion_drop_investigation.pdf` — Full report with hypothesis, analysis, findings, fixes
+- `conversion_drop_investigation.xlsx` — 6 sheets: Executive Summary, Source Analysis, Funnel, Device, Root Causes & Fixes, Daily Data
+- `conversion_drop_investigation.md` — Markdown source with reproducible BigQuery SQL
+- `conversion_data.json` — Simulated daily data for reproduction
 
 ---
 
