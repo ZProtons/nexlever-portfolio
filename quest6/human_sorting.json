@@ -1,0 +1,152 @@
+{
+  "1": {
+    "urgency": "Critical",
+    "topic": "Data Loss/Integrity",
+    "reasoning": "Keywords matched: data loss"
+  },
+  "2": {
+    "urgency": "High",
+    "topic": "Mobile App",
+    "reasoning": "Keywords matched: crashes"
+  },
+  "3": {
+    "urgency": "Medium",
+    "topic": "General Feedback",
+    "reasoning": "Keywords matched: "
+  },
+  "4": {
+    "urgency": "Critical",
+    "topic": "Access/Auth/Billing",
+    "reasoning": "Keywords matched: locked out"
+  },
+  "5": {
+    "urgency": "Low",
+    "topic": "Question/How-to",
+    "reasoning": "Keywords matched: how to"
+  },
+  "6": {
+    "urgency": "Low",
+    "topic": "General Feedback",
+    "reasoning": "Keywords matched: "
+  },
+  "7": {
+    "urgency": "Medium",
+    "topic": "Features/Usability",
+    "reasoning": "Keywords matched: dark mode"
+  },
+  "8": {
+    "urgency": "Medium",
+    "topic": "Search",
+    "reasoning": "Keywords matched: "
+  },
+  "9": {
+    "urgency": "High",
+    "topic": "API/Integrations",
+    "reasoning": "Keywords matched: api"
+  },
+  "10": {
+    "urgency": "Low",
+    "topic": "Features/Usability",
+    "reasoning": "Keywords matched: "
+  },
+  "11": {
+    "urgency": "Critical",
+    "topic": "Access/Auth/Billing",
+    "reasoning": "Keywords matched: "
+  },
+  "12": {
+    "urgency": "Medium",
+    "topic": "Features/Usability",
+    "reasoning": "Keywords matched: "
+  },
+  "13": {
+    "urgency": "Medium",
+    "topic": "Mobile App",
+    "reasoning": "Keywords matched: crashes, offline"
+  },
+  "14": {
+    "urgency": "High",
+    "topic": "API/Integrations",
+    "reasoning": "Keywords matched: "
+  },
+  "15": {
+    "urgency": "Low",
+    "topic": "Features/Usability",
+    "reasoning": "Keywords matched: "
+  },
+  "16": {
+    "urgency": "Low",
+    "topic": "General Feedback",
+    "reasoning": "Keywords matched: "
+  },
+  "17": {
+    "urgency": "High",
+    "topic": "Performance/Scaling",
+    "reasoning": "Keywords matched: "
+  },
+  "18": {
+    "urgency": "Critical",
+    "topic": "Access/Auth/Billing",
+    "reasoning": "Keywords matched: "
+  },
+  "19": {
+    "urgency": "Medium",
+    "topic": "Mobile App",
+    "reasoning": "Keywords matched: offline"
+  },
+  "20": {
+    "urgency": "Low",
+    "topic": "Features/Usability",
+    "reasoning": "Keywords matched: "
+  },
+  "21": {
+    "urgency": "Low",
+    "topic": "Search",
+    "reasoning": "Keywords matched: "
+  },
+  "22": {
+    "urgency": "Medium",
+    "topic": "API/Integrations",
+    "reasoning": "Keywords matched: "
+  },
+  "23": {
+    "urgency": "High",
+    "topic": "API/Integrations",
+    "reasoning": "Keywords matched: "
+  },
+  "24": {
+    "urgency": "Low",
+    "topic": "Feature Request",
+    "reasoning": "Keywords matched: feature request"
+  },
+  "25": {
+    "urgency": "Medium",
+    "topic": "Features/Usability",
+    "reasoning": "Keywords matched: "
+  },
+  "26": {
+    "urgency": "Low",
+    "topic": "Feature Request",
+    "reasoning": "Keywords matched: feature request"
+  },
+  "27": {
+    "urgency": "Critical",
+    "topic": "Data Loss/Integrity",
+    "reasoning": "Keywords matched: offline"
+  },
+  "28": {
+    "urgency": "Low",
+    "topic": "Feature Request",
+    "reasoning": "Keywords matched: "
+  },
+  "29": {
+    "urgency": "Medium",
+    "topic": "Features/Usability",
+    "reasoning": "Keywords matched: "
+  },
+  "30": {
+    "urgency": "Low",
+    "topic": "Support Experience",
+    "reasoning": "Keywords matched: "
+  }
+}

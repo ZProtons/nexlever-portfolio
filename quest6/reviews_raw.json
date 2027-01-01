@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "source": "G2",
+    "date": "2024-11-20",
+    "rating": 1,
+    "title": "Data loss - entire workspace gone",
+    "text": "Logged in this morning and my entire workspace is empty. 3 years of notes, projects, client work - ALL GONE. Support hasn't responded in 6 hours. This is unacceptable for a business tool.",
+    "author": "Sarah Chen, Marketing Director"
+  },
+  {
+    "id": 2,
+    "source": "Twitter/X",
+    "date": "2024-11-21",
+    "rating": null,
+    "title": "Mobile app keeps crashing on iOS 18.1",
+    "text": "@NotionHQ your mobile app crashes every time I try to edit a table on iOS 18.1. iPhone 15 Pro, latest app version. Can't do any work on the go. Please fix ASAP.",
+    "author": "@dev_mike"
+  },
+  {
+    "id": 3,
+    "source": "Capterra",
+    "date": "2024-11-19",
+    "rating": 2,
+    "title": "Pricing is predatory for small teams",
+    "text": "We're a 4-person startup. Forced to pay for 5 seats minimum on Team plan ($10/user) when Personal Pro is $8 but lacks admin controls. That's a 25% tax on small businesses. Competitors don't do this.",
+    "author": "Alex Rivera, Founder"
+  },
+  {
+    "id": 4,
+    "source": "Support Email",
+    "date": "2024-11-22",
+    "rating": null,
+    "title": "SSO not working - locked out of workspace",
+    "text": "Our Okta SSO integration stopped working this morning. 50+ employees cannot access the workspace. We're on Enterprise plan. Ticket #ENT-4421. This is blocking all work.",
+    "author": "IT Admin, Mid-size Corp"
+  },
+  {
+    "id": 5,
+    "source": "Reddit",
+    "date": "2024-11-18",
+    "rating": null,
+    "title": "How to set up recurring tasks?",
+    "text": "Trying to create a recurring task database but the template doesn't support repeat dates properly. Every time I duplicate it resets. Is there a formula workaround? Been stuck for 2 days.",
+    "author": "u/productivity_nerd"
+  },
+  {
+    "id": 6,
+    "source": "G2",
+    "date": "2024-11-15",
+    "rating": 5,
+    "title": "Best knowledge base tool we've used",
+    "text": "Replaced Confluence and never looked back. The database views, linked databases, and templates save us hours every week. AI summarization is surprisingly good for meeting notes.",
+    "author": "Jennifer Park, Operations Lead"
+  },
+  {
+    "id": 7,
+    "source": "Twitter/X",
+    "date": "2024-11-23",
+    "rating": null,
+    "title": "Dark mode contrast issues in databases",
+    "text": "Dark mode is great but database headers are barely readable - gray on dark gray. External monitor makes it worse. Been reporting this for months. Simple CSS fix?",
+    "author": "@design_jordan"
+  },
+  {
+    "id": 8,
+    "source": "Capterra",
+    "date": "2024-11-14",
+    "rating": 3,
+    "title": "Good but search is broken",
+    "text": "Love the flexibility but search doesn't find pages I created yesterday. Have to use browser search instead. Indexing seems way behind. Otherwise 4 stars.",
+    "author": "Lisa Thompson, PM"
+  },
+  {
+    "id": 9,
+    "source": "Support Email",
+    "date": "2024-11-22",
+    "rating": null,
+    "title": "API rate limits too low for automation",
+    "text": "Building an integration that syncs our CRM data. 3 requests/second limit is way too low for bulk operations. Need higher limits or batch endpoints. Enterprise customer.",
+    "author": "Engineering Lead, Enterprise"
+  },
+  {
+    "id": 10,
+    "source": "Reddit",
+    "date": "2024-11-17",
+    "rating": null,
+    "title": "Migration from Obsidian - 2000+ files",
+    "text": "Have 2000+ markdown files with internal links from Obsidian. Tried the importer but it breaks internal links and formatting. Any tools or workflows that work better?",
+    "author": "u/obsidian_migrator"
+  },
+  {
+    "id": 11,
+    "source": "G2",
+    "date": "2024-11-12",
+    "rating": 1,
+    "title": "Billing charged us for deleted members",
+    "text": "Removed 3 team members last month but got charged for them anyway. Support says 'prorated billing' but the math doesn't add up. No refund offered. Feels dishonest.",
+    "author": "Finance Manager"
+  },
+  {
+    "id": 12,
+    "source": "Twitter/X",
+    "date": "2024-11-24",
+    "rating": null,
+    "title": "Formula help - NaN errors on date calc",
+    "text": "Trying to calculate days between two date properties but getting NaN. Both properties have values. Formula: dateBetween(end, start, 'days'). What am I missing?",
+    "author": "@data_dave"
+  },
+  {
+    "id": 13,
+    "source": "Capterra",
+    "date": "2024-11-10",
+    "rating": 4,
+    "title": "Great product, mobile needs work",
+    "text": "Desktop experience is fantastic. Mobile app is slow, crashes on large pages, and offline mode doesn't exist. If you fix mobile this is 5 stars easy.",
+    "author": "Robert Kim, Consultant"
+  },
+  {
+    "id": 14,
+    "source": "Support Email",
+    "date": "2024-11-21",
+    "rating": null,
+    "title": "Webhook not firing on database changes",
+    "text": "Configured webhook for database item updates but it's not triggering. Tested with ngrok - no requests received. Checked permissions, secret matches. Critical for our workflow automation.",
+    "author": "Backend Engineer"
+  },
+  {
+    "id": 15,
+    "source": "Reddit",
+    "date": "2024-11-16",
+    "rating": null,
+    "title": "Linked database vs synced blocks confusion",
+    "text": "Can someone explain the practical difference? I want a view of my tasks database on multiple pages. Which one should I use? Docs don't make it clear.",
+    "author": "u/notion_newbie"
+  },
+  {
+    "id": 16,
+    "source": "G2",
+    "date": "2024-11-08",
+    "rating": 5,
+    "title": "AI features are actually useful",
+    "text": "Was skeptical about AI but the 'Summarize' and 'Action Items' buttons on meeting notes save me 30+ min/day. It's not perfect but good enough to edit rather than write from scratch.",
+    "author": "Maria Santos, Team Lead"
+  },
+  {
+    "id": 17,
+    "source": "Twitter/X",
+    "date": "2024-11-25",
+    "rating": null,
+    "title": "Page load time unacceptable on 5000+ block pages",
+    "text": "Our main wiki page has 5000+ blocks. Takes 12+ seconds to load. Team avoids opening it. This is a known scaling issue - when will it be fixed? Paying Enterprise prices.",
+    "author": "@wiki_admin"
+  },
+  {
+    "id": 18,
+    "source": "Support Email",
+    "date": "2024-11-19",
+    "rating": null,
+    "title": "Password reset emails not delivering",
+    "text": "Multiple users report not receiving password reset emails. Checked spam, tried different domains. This started yesterday. Users can't log in. Urgent.",
+    "author": "Support Manager"
+  },
+  {
+    "id": 19,
+    "source": "Capterra",
+    "date": "2024-11-05",
+    "rating": 2,
+    "title": "No offline mode = dealbreaker for travel",
+    "text": "Frequent flyer here. No native offline mode means I can't work on planes or in areas with poor connectivity. Competitors have had this for years. Why is this still missing?",
+    "author": "James Wilson, Sales Director"
+  },
+  {
+    "id": 20,
+    "source": "Reddit",
+    "date": "2024-11-13",
+    "rating": null,
+    "title": "Best workflow for meeting notes \u2192 tasks?",
+    "text": "Take meeting notes in Notion, want action items to automatically appear in my tasks database. Tried templates but manual steps remain. What's your actual workflow?",
+    "author": "u/meeting_master"
+  },
+  {
+    "id": 21,
+    "source": "G2",
+    "date": "2024-11-03",
+    "rating": 4,
+    "title": "Excellent but search needs improvement",
+    "text": "Overall fantastic tool. Search is the weak point - doesn't search inside PDFs, no fuzzy matching, slow on large workspaces. Everything else is 5 stars.",
+    "author": "Amanda Foster, Knowledge Manager"
+  },
+  {
+    "id": 22,
+    "source": "Twitter/X",
+    "date": "2024-11-26",
+    "rating": null,
+    "title": "Bulk update select property across 200+ rows?",
+    "text": "Need to change a select option across 200+ database entries. Doing it manually is impossible. Is there a bulk edit feature or formula trick? This seems basic.",
+    "author": "@ops_alex"
+  },
+  {
+    "id": 23,
+    "source": "Support Email",
+    "date": "2024-11-18",
+    "rating": null,
+    "title": "Embedded Notion page not loading on client site",
+    "text": "Embedding a public Notion page on our marketing site but it shows 'Unable to load' for some visitors. Works fine direct. CORS issue? Need this for client-facing docs.",
+    "author": "Frontend Engineer"
+  },
+  {
+    "id": 24,
+    "source": "Reddit",
+    "date": "2024-11-11",
+    "rating": null,
+    "title": "Kanban WIP limits feature request",
+    "text": "Would love native WIP limits on kanban columns. Currently using a formula workaround but it's clunky. This is standard in every other kanban tool. Please add!",
+    "author": "u/kanban_fan"
+  },
+  {
+    "id": 25,
+    "source": "G2",
+    "date": "2024-10-28",
+    "rating": 3,
+    "title": "Good but notifications are overwhelming",
+    "text": "Get notified for every tiny change. No granular controls - it's all or nothing. Had to turn off completely. Also no digest option. Please add notification preferences.",
+    "author": "Chris Lee, Developer"
+  },
+  {
+    "id": 26,
+    "source": "Twitter/X",
+    "date": "2024-11-27",
+    "rating": null,
+    "title": "Presentation mode would be amazing",
+    "text": "Feature request: turn any page into a presentation with one click. Currently exporting to PDF then presenting. Native presentation mode like Pitch would be a game changer.",
+    "author": "@presenter_paul"
+  },
+  {
+    "id": 27,
+    "source": "Support Email",
+    "date": "2024-11-15",
+    "rating": null,
+    "title": "Sync conflicts losing data between desktop/mobile",
+    "text": "Edited same page on desktop and mobile offline. When syncing, mobile version won - lost 2 hours of desktop edits. No conflict resolution UI. This happened twice this week.",
+    "author": "Remote Worker"
+  },
+  {
+    "id": 28,
+    "source": "Capterra",
+    "date": "2024-10-25",
+    "rating": 4,
+    "title": "Template gallery is a lifesaver",
+    "text": "The community templates save so much time. Found perfect project tracker, CRM, and content calendar in minutes. Only wish: better categorization and search in gallery.",
+    "author": "Nicole Brown, Freelancer"
+  },
+  {
+    "id": 29,
+    "source": "Reddit",
+    "date": "2024-11-09",
+    "rating": null,
+    "title": "Granular permissions - view only specific DBs",
+    "text": "Need to share a workspace with contractors but only let them see 2 of 10 databases. Current permissions are all-or-nothing at page level. This is a blocker for us.",
+    "author": "u/permissions_help"
+  },
+  {
+    "id": 30,
+    "source": "G2",
+    "date": "2024-10-20",
+    "rating": 5,
+    "title": "Support team is incredible",
+    "text": "Had a weird sync issue. Support responded in 15 min, identified root cause, and had a fix deployed in 2 hours. Followed up next day to confirm. Best support I've experienced.",
+    "author": "David Chen, CTO"
+  }
+]

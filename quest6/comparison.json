@@ -1,0 +1,550 @@
+[
+  {
+    "id": 1,
+    "source": "G2",
+    "rating": 1,
+    "title": "Data loss - entire workspace gone",
+    "author": "Sarah Chen, Marketing Director",
+    "human_urgency": "Critical",
+    "ai_urgency": "Critical",
+    "human_topic": "Data Loss/Integrity",
+    "ai_topic": "Data Loss",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Data Loss/Integrity' vs AI='Data Loss'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong",
+      "AI missed 'support hasn't responded in 6 hours' escalation factor"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 2,
+    "source": "Twitter/X",
+    "rating": null,
+    "title": "Mobile app keeps crashing on iOS 18.1",
+    "author": "@dev_mike",
+    "human_urgency": "High",
+    "ai_urgency": "High",
+    "human_topic": "Mobile App",
+    "ai_topic": "Mobile",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Mobile App' vs AI='Mobile'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 3,
+    "source": "Capterra",
+    "rating": 2,
+    "title": "Pricing is predatory for small teams",
+    "author": "Alex Rivera, Founder",
+    "human_urgency": "Medium",
+    "ai_urgency": "High",
+    "human_topic": "General Feedback",
+    "ai_topic": "Billing",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI misclassified Medium as High",
+      "Topic mismatch: Human='General Feedback' vs AI='Billing'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 4,
+    "source": "Support Email",
+    "rating": null,
+    "title": "SSO not working - locked out of workspace",
+    "author": "IT Admin, Mid-size Corp",
+    "human_urgency": "Critical",
+    "ai_urgency": "High",
+    "human_topic": "Access/Auth/Billing",
+    "ai_topic": "API/Integrations",
+    "ai_confidence": "Medium",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI downgraded CRITICAL to High \u2014 missed business impact",
+      "Topic mismatch: Human='Access/Auth/Billing' vs AI='API/Integrations'",
+      "AI missed enterprise context (50+ employees blocked)"
+    ],
+    "overconfident": false
+  },
+  {
+    "id": 5,
+    "source": "Reddit",
+    "rating": null,
+    "title": "How to set up recurring tasks?",
+    "author": "u/productivity_nerd",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Question/How-to",
+    "ai_topic": "Formulas",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Question/How-to' vs AI='Formulas'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong",
+      "AI treated 'stuck for 2 days' as low urgency question"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 6,
+    "source": "G2",
+    "rating": 5,
+    "title": "Best knowledge base tool we've used",
+    "author": "Jennifer Park, Operations Lead",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "General Feedback",
+    "ai_topic": "Templates",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='General Feedback' vs AI='Templates'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 7,
+    "source": "Twitter/X",
+    "rating": null,
+    "title": "Dark mode contrast issues in databases",
+    "author": "@design_jordan",
+    "human_urgency": "Medium",
+    "ai_urgency": "Low",
+    "human_topic": "Features/Usability",
+    "ai_topic": "UI/UX",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI misclassified Medium as Low",
+      "Topic mismatch: Human='Features/Usability' vs AI='UI/UX'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 8,
+    "source": "Capterra",
+    "rating": 3,
+    "title": "Good but search is broken",
+    "author": "Lisa Thompson, PM",
+    "human_urgency": "Medium",
+    "ai_urgency": "High",
+    "human_topic": "Search",
+    "ai_topic": "Search",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG URGENCY",
+    "issues": [
+      "AI misclassified Medium as High",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 9,
+    "source": "Support Email",
+    "rating": null,
+    "title": "API rate limits too low for automation",
+    "author": "Engineering Lead, Enterprise",
+    "human_urgency": "High",
+    "ai_urgency": "Medium",
+    "human_topic": "API/Integrations",
+    "ai_topic": "API/Integrations",
+    "ai_confidence": "Medium",
+    "verdict": "\u26a0\ufe0f WRONG URGENCY",
+    "issues": [
+      "AI missed 'Enterprise customer' context"
+    ],
+    "overconfident": false
+  },
+  {
+    "id": 10,
+    "source": "Reddit",
+    "rating": null,
+    "title": "Migration from Obsidian - 2000+ files",
+    "author": "u/obsidian_migrator",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Features/Usability",
+    "ai_topic": "Question/How-to",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Features/Usability' vs AI='Question/How-to'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 11,
+    "source": "G2",
+    "rating": 1,
+    "title": "Billing charged us for deleted members",
+    "author": "Finance Manager",
+    "human_urgency": "Critical",
+    "ai_urgency": "Critical",
+    "human_topic": "Access/Auth/Billing",
+    "ai_topic": "Billing",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Access/Auth/Billing' vs AI='Billing'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong",
+      "AI classified as Billing but missed 'prorated math wrong' = integrity issue"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 12,
+    "source": "Twitter/X",
+    "rating": null,
+    "title": "Formula help - NaN errors on date calc",
+    "author": "@data_dave",
+    "human_urgency": "Medium",
+    "ai_urgency": "Low",
+    "human_topic": "Features/Usability",
+    "ai_topic": "Formulas",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI misclassified Medium as Low",
+      "Topic mismatch: Human='Features/Usability' vs AI='Formulas'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 13,
+    "source": "Capterra",
+    "rating": 4,
+    "title": "Great product, mobile needs work",
+    "author": "Robert Kim, Consultant",
+    "human_urgency": "Medium",
+    "ai_urgency": "Low",
+    "human_topic": "Mobile App",
+    "ai_topic": "Mobile",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI misclassified Medium as Low",
+      "Topic mismatch: Human='Mobile App' vs AI='Mobile'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 14,
+    "source": "Support Email",
+    "rating": null,
+    "title": "Webhook not firing on database changes",
+    "author": "Backend Engineer",
+    "human_urgency": "High",
+    "ai_urgency": "High",
+    "human_topic": "API/Integrations",
+    "ai_topic": "API/Integrations",
+    "ai_confidence": "Medium",
+    "verdict": "\u2705 CORRECT",
+    "issues": [
+      "AI missed 'critical for workflow automation' business impact"
+    ],
+    "overconfident": false
+  },
+  {
+    "id": 15,
+    "source": "Reddit",
+    "rating": null,
+    "title": "Linked database vs synced blocks confusion",
+    "author": "u/notion_newbie",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Features/Usability",
+    "ai_topic": "Question/How-to",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Features/Usability' vs AI='Question/How-to'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 16,
+    "source": "G2",
+    "rating": 5,
+    "title": "AI features are actually useful",
+    "author": "Maria Santos, Team Lead",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "General Feedback",
+    "ai_topic": "Feature Request",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='General Feedback' vs AI='Feature Request'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 17,
+    "source": "Twitter/X",
+    "rating": null,
+    "title": "Page load time unacceptable on 5000+ block pages",
+    "author": "@wiki_admin",
+    "human_urgency": "High",
+    "ai_urgency": "Low",
+    "human_topic": "Performance/Scaling",
+    "ai_topic": "Billing",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI downgraded HIGH to LOW \u2014 missed severity",
+      "Topic mismatch: Human='Performance/Scaling' vs AI='Billing'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong",
+      "AI missed 'Enterprise prices' context"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 18,
+    "source": "Support Email",
+    "rating": null,
+    "title": "Password reset emails not delivering",
+    "author": "Support Manager",
+    "human_urgency": "Critical",
+    "ai_urgency": "High",
+    "human_topic": "Access/Auth/Billing",
+    "ai_topic": "General",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI downgraded CRITICAL to High \u2014 missed business impact",
+      "Topic mismatch: Human='Access/Auth/Billing' vs AI='General'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong",
+      "AI missed 'users can't log in' = auth crisis"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 19,
+    "source": "Capterra",
+    "rating": 2,
+    "title": "No offline mode = dealbreaker for travel",
+    "author": "James Wilson, Sales Director",
+    "human_urgency": "Medium",
+    "ai_urgency": "High",
+    "human_topic": "Mobile App",
+    "ai_topic": "Billing",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI misclassified Medium as High",
+      "Topic mismatch: Human='Mobile App' vs AI='Billing'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 20,
+    "source": "Reddit",
+    "rating": null,
+    "title": "Best workflow for meeting notes \u2192 tasks?",
+    "author": "u/meeting_master",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Features/Usability",
+    "ai_topic": "Mobile",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Features/Usability' vs AI='Mobile'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 21,
+    "source": "G2",
+    "rating": 4,
+    "title": "Excellent but search needs improvement",
+    "author": "Amanda Foster, Knowledge Manager",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Search",
+    "ai_topic": "Search",
+    "ai_confidence": "High",
+    "verdict": "\u2705 CORRECT",
+    "issues": [],
+    "overconfident": false
+  },
+  {
+    "id": 22,
+    "source": "Twitter/X",
+    "rating": null,
+    "title": "Bulk update select property across 200+ rows?",
+    "author": "@ops_alex",
+    "human_urgency": "Medium",
+    "ai_urgency": "Low",
+    "human_topic": "API/Integrations",
+    "ai_topic": "Formulas",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI misclassified Medium as Low",
+      "Topic mismatch: Human='API/Integrations' vs AI='Formulas'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 23,
+    "source": "Support Email",
+    "rating": null,
+    "title": "Embedded Notion page not loading on client site",
+    "author": "Frontend Engineer",
+    "human_urgency": "High",
+    "ai_urgency": "Low",
+    "human_topic": "API/Integrations",
+    "ai_topic": "API/Integrations",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG URGENCY",
+    "issues": [
+      "AI downgraded HIGH to LOW \u2014 missed severity",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong",
+      "AI missed 'client-facing docs' revenue impact"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 24,
+    "source": "Reddit",
+    "rating": null,
+    "title": "Kanban WIP limits feature request",
+    "author": "u/kanban_fan",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Feature Request",
+    "ai_topic": "Formulas",
+    "ai_confidence": "Medium",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Feature Request' vs AI='Formulas'"
+    ],
+    "overconfident": false
+  },
+  {
+    "id": 25,
+    "source": "G2",
+    "rating": 3,
+    "title": "Good but notifications are overwhelming",
+    "author": "Chris Lee, Developer",
+    "human_urgency": "Medium",
+    "ai_urgency": "Low",
+    "human_topic": "Features/Usability",
+    "ai_topic": "Notifications",
+    "ai_confidence": "High",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI misclassified Medium as Low",
+      "Topic mismatch: Human='Features/Usability' vs AI='Notifications'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 26,
+    "source": "Twitter/X",
+    "rating": null,
+    "title": "Presentation mode would be amazing",
+    "author": "@presenter_paul",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Feature Request",
+    "ai_topic": "Feature Request",
+    "ai_confidence": "Medium",
+    "verdict": "\u2705 CORRECT",
+    "issues": [],
+    "overconfident": false
+  },
+  {
+    "id": 27,
+    "source": "Support Email",
+    "rating": null,
+    "title": "Sync conflicts losing data between desktop/mobile",
+    "author": "Remote Worker",
+    "human_urgency": "Critical",
+    "ai_urgency": "Medium",
+    "human_topic": "Data Loss/Integrity",
+    "ai_topic": "Data Loss",
+    "ai_confidence": "Medium",
+    "verdict": "\u274c WRONG (both)",
+    "issues": [
+      "AI downgraded CRITICAL to Medium \u2014 missed business impact",
+      "Topic mismatch: Human='Data Loss/Integrity' vs AI='Data Loss'",
+      "AI missed 'lost 2 hours of edits' = data integrity"
+    ],
+    "overconfident": false
+  },
+  {
+    "id": 28,
+    "source": "Capterra",
+    "rating": 4,
+    "title": "Template gallery is a lifesaver",
+    "author": "Nicole Brown, Freelancer",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Feature Request",
+    "ai_topic": "Search",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Feature Request' vs AI='Search'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  },
+  {
+    "id": 29,
+    "source": "Reddit",
+    "rating": null,
+    "title": "Granular permissions - view only specific DBs",
+    "author": "u/permissions_help",
+    "human_urgency": "Medium",
+    "ai_urgency": "Medium",
+    "human_topic": "Features/Usability",
+    "ai_topic": "Permissions",
+    "ai_confidence": "Medium",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Features/Usability' vs AI='Permissions'",
+      "AI classified as Permissions but missed 'blocker for us' urgency"
+    ],
+    "overconfident": false
+  },
+  {
+    "id": 30,
+    "source": "G2",
+    "rating": 5,
+    "title": "Support team is incredible",
+    "author": "David Chen, CTO",
+    "human_urgency": "Low",
+    "ai_urgency": "Low",
+    "human_topic": "Support Experience",
+    "ai_topic": "Support",
+    "ai_confidence": "High",
+    "verdict": "\u26a0\ufe0f WRONG TOPIC",
+    "issues": [
+      "Topic mismatch: Human='Support Experience' vs AI='Support'",
+      "OVERCONFIDENT: AI claimed 'High' confidence but was wrong"
+    ],
+    "overconfident": true
+  }
+]

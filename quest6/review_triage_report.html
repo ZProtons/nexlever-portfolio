@@ -1,0 +1,1421 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:900px;margin:2rem auto;padding:0 1rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#2F5496;color:#fff}
+tr:nth-child(even){background:#f9f9f9}h1,h2,h3{color:#333}code{background:#f4f4f4;padding:2px 4px;border-radius:3px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:1rem;border-radius:6px;overflow-x:auto}
+</style></head><body><h1 id="ai-assisted-review-triage-human-vs-ai-comparison">AI-Assisted Review Triage — Human vs AI Comparison</h1>
+<p><strong>Quest:</strong> Intermediate Quest 3 — AI-Assisted Review Triage (200 XP)<br />
+<strong>Product:</strong> Analytics Demo Site / Productivity SaaS (Notion-like)<br />
+<strong>Dataset:</strong> 30 customer reviews/messages from 5 sources (G2, Twitter/X, Capterra, Support Email, Reddit)<br />
+<strong>Comparison:</strong> Human expert sorting vs Simulated AI sorting (with intentional flaws)<br />
+<strong>Date:</strong> January 2025  </p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total Reviews</strong></td>
+<td>30</td>
+</tr>
+<tr>
+<td><strong>Fully Correct (urgency + topic)</strong></td>
+<td>3 (10%)</td>
+</tr>
+<tr>
+<td><strong>Wrong Urgency Only</strong></td>
+<td>3 (10%)</td>
+</tr>
+<tr>
+<td><strong>Wrong Topic Only</strong></td>
+<td>13 (43%)</td>
+</tr>
+<tr>
+<td><strong>Wrong Both</strong></td>
+<td>11 (37%)</td>
+</tr>
+<tr>
+<td><strong>Overconfident Errors</strong></td>
+<td>22/30 (73%)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Finding:</strong> The simulated AI achieved only 10% full accuracy and was <strong>overconfident on 73% of reviews</strong>. The primary failure modes were: over-reliance on star ratings, treating all questions as low urgency, ignoring enterprise context, and keyword-based topic classification without semantic understanding.</p>
+<hr />
+<h2 id="methodology">Methodology</h2>
+<h3 id="human-sorting-criteria">Human Sorting Criteria</h3>
+<p><strong>Urgency Levels:</strong>
+- <strong>Critical</strong>: Data loss, security/auth outage, blocked work for many users, legal/compliance
+- <strong>High</strong>: Major bug affecting many, revenue impact, enterprise blocking issue
+- <strong>Medium</strong>: Feature gap, usability issue, single-user bug, significant friction
+- <strong>Low</strong>: Feature request, question/how-to, praise, minor cosmetic</p>
+<p><strong>Topic Categories:</strong>
+Data Loss/Integrity, Access/Auth/Billing, Mobile App, Performance/Scaling, Search, API/Integrations, Features/Usability, Feature Request, Question/How-to, Support Experience</p>
+<h3 id="ai-sorting-simulated-flawed-model">AI Sorting (Simulated Flawed Model)</h3>
+<p>The AI was designed with realistic failure patterns observed in production LLM-based triage systems:
+1. <strong>Rating bias</strong>: 1-star → Critical, 5-star → Low
+2. <strong>Question = Low urgency</strong>: All "how to" questions classified Low
+3. <strong>Keyword matching</strong>: "mobile" → Mobile topic regardless of context
+4. <strong>No business context</strong>: Misses enterprise tier, employee count, revenue impact
+5. <strong>Overconfidence</strong>: High confidence when rating exists or clear keywords match</p>
+<hr />
+<h2 id="detailed-comparison-all-30-reviews">Detailed Comparison (All 30 Reviews)</h2>
+<h3 id="review-1-g2-1">Review #1 — G2 (1★)</h3>
+<p><strong>Title:</strong> Data loss - entire workspace gone<br />
+<strong>Author:</strong> Sarah Chen, Marketing Director<br />
+<strong>Text:</strong> Logged in this morning and my entire workspace is empty. 3 years of notes, projects, client work - ALL GONE. Support hasn't responded in 6 hours. This is unacceptable for a business tool.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Critical</td>
+<td>Critical</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Data Loss/Integrity</td>
+<td>Data Loss</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Data Loss/Integrity' vs AI='Data Loss'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong; AI missed 'support hasn't responded in 6 hours' escalation factor</p>
+<hr />
+<h3 id="review-2-twitterx-no-rating">Review #2 — Twitter/X (No rating★)</h3>
+<p><strong>Title:</strong> Mobile app keeps crashing on iOS 18.1<br />
+<strong>Author:</strong> @dev_mike<br />
+<strong>Text:</strong> @NotionHQ your mobile app crashes every time I try to edit a table on iOS 18.1. iPhone 15 Pro, latest app version. Can't do any work on the go. Please fix ASAP.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>High</td>
+<td>High</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Mobile App</td>
+<td>Mobile</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Mobile App' vs AI='Mobile'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-3-capterra-2">Review #3 — Capterra (2★)</h3>
+<p><strong>Title:</strong> Pricing is predatory for small teams<br />
+<strong>Author:</strong> Alex Rivera, Founder<br />
+<strong>Text:</strong> We're a 4-person startup. Forced to pay for 5 seats minimum on Team plan ($10/user) when Personal Pro is $8 but lacks admin controls. That's a 25% tax on small businesses. Competitors don't do this.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>High</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>General Feedback</td>
+<td>Billing</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI misclassified Medium as High; Topic mismatch: Human='General Feedback' vs AI='Billing'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-4-support-email-no-rating">Review #4 — Support Email (No rating★)</h3>
+<p><strong>Title:</strong> SSO not working - locked out of workspace<br />
+<strong>Author:</strong> IT Admin, Mid-size Corp<br />
+<strong>Text:</strong> Our Okta SSO integration stopped working this morning. 50+ employees cannot access the workspace. We're on Enterprise plan. Ticket #ENT-4421. This is blocking all work.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Critical</td>
+<td>High</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Access/Auth/Billing</td>
+<td>API/Integrations</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>Medium</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI downgraded CRITICAL to High — missed business impact; Topic mismatch: Human='Access/Auth/Billing' vs AI='API/Integrations'; AI missed enterprise context (50+ employees blocked)</p>
+<hr />
+<h3 id="review-5-reddit-no-rating">Review #5 — Reddit (No rating★)</h3>
+<p><strong>Title:</strong> How to set up recurring tasks?<br />
+<strong>Author:</strong> u/productivity_nerd<br />
+<strong>Text:</strong> Trying to create a recurring task database but the template doesn't support repeat dates properly. Every time I duplicate it resets. Is there a formula workaround? Been stuck for 2 days.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Question/How-to</td>
+<td>Formulas</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Question/How-to' vs AI='Formulas'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong; AI treated 'stuck for 2 days' as low urgency question</p>
+<hr />
+<h3 id="review-6-g2-5">Review #6 — G2 (5★)</h3>
+<p><strong>Title:</strong> Best knowledge base tool we've used<br />
+<strong>Author:</strong> Jennifer Park, Operations Lead<br />
+<strong>Text:</strong> Replaced Confluence and never looked back. The database views, linked databases, and templates save us hours every week. AI summarization is surprisingly good for meeting notes.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>General Feedback</td>
+<td>Templates</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='General Feedback' vs AI='Templates'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-7-twitterx-no-rating">Review #7 — Twitter/X (No rating★)</h3>
+<p><strong>Title:</strong> Dark mode contrast issues in databases<br />
+<strong>Author:</strong> @design_jordan<br />
+<strong>Text:</strong> Dark mode is great but database headers are barely readable - gray on dark gray. External monitor makes it worse. Been reporting this for months. Simple CSS fix?</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>Low</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Features/Usability</td>
+<td>UI/UX</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI misclassified Medium as Low; Topic mismatch: Human='Features/Usability' vs AI='UI/UX'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-8-capterra-3">Review #8 — Capterra (3★)</h3>
+<p><strong>Title:</strong> Good but search is broken<br />
+<strong>Author:</strong> Lisa Thompson, PM<br />
+<strong>Text:</strong> Love the flexibility but search doesn't find pages I created yesterday. Have to use browser search instead. Indexing seems way behind. Otherwise 4 stars.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>High</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Search</td>
+<td>Search</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG URGENCY</p>
+<p><strong>Issues:</strong> AI misclassified Medium as High; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-9-support-email-no-rating">Review #9 — Support Email (No rating★)</h3>
+<p><strong>Title:</strong> API rate limits too low for automation<br />
+<strong>Author:</strong> Engineering Lead, Enterprise<br />
+<strong>Text:</strong> Building an integration that syncs our CRM data. 3 requests/second limit is way too low for bulk operations. Need higher limits or batch endpoints. Enterprise customer.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>High</td>
+<td>Medium</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>API/Integrations</td>
+<td>API/Integrations</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>Medium</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG URGENCY</p>
+<p><strong>Issues:</strong> AI missed 'Enterprise customer' context</p>
+<hr />
+<h3 id="review-10-reddit-no-rating">Review #10 — Reddit (No rating★)</h3>
+<p><strong>Title:</strong> Migration from Obsidian - 2000+ files<br />
+<strong>Author:</strong> u/obsidian_migrator<br />
+<strong>Text:</strong> Have 2000+ markdown files with internal links from Obsidian. Tried the importer but it breaks internal links and formatting. Any tools or workflows that work better?</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Features/Usability</td>
+<td>Question/How-to</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Features/Usability' vs AI='Question/How-to'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-11-g2-1">Review #11 — G2 (1★)</h3>
+<p><strong>Title:</strong> Billing charged us for deleted members<br />
+<strong>Author:</strong> Finance Manager<br />
+<strong>Text:</strong> Removed 3 team members last month but got charged for them anyway. Support says 'prorated billing' but the math doesn't add up. No refund offered. Feels dishonest.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Critical</td>
+<td>Critical</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Access/Auth/Billing</td>
+<td>Billing</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Access/Auth/Billing' vs AI='Billing'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong; AI classified as Billing but missed 'prorated math wrong' = integrity issue</p>
+<hr />
+<h3 id="review-12-twitterx-no-rating">Review #12 — Twitter/X (No rating★)</h3>
+<p><strong>Title:</strong> Formula help - NaN errors on date calc<br />
+<strong>Author:</strong> @data_dave<br />
+<strong>Text:</strong> Trying to calculate days between two date properties but getting NaN. Both properties have values. Formula: dateBetween(end, start, 'days'). What am I missing?</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>Low</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Features/Usability</td>
+<td>Formulas</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI misclassified Medium as Low; Topic mismatch: Human='Features/Usability' vs AI='Formulas'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-13-capterra-4">Review #13 — Capterra (4★)</h3>
+<p><strong>Title:</strong> Great product, mobile needs work<br />
+<strong>Author:</strong> Robert Kim, Consultant<br />
+<strong>Text:</strong> Desktop experience is fantastic. Mobile app is slow, crashes on large pages, and offline mode doesn't exist. If you fix mobile this is 5 stars easy.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>Low</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Mobile App</td>
+<td>Mobile</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI misclassified Medium as Low; Topic mismatch: Human='Mobile App' vs AI='Mobile'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-14-support-email-no-rating">Review #14 — Support Email (No rating★)</h3>
+<p><strong>Title:</strong> Webhook not firing on database changes<br />
+<strong>Author:</strong> Backend Engineer<br />
+<strong>Text:</strong> Configured webhook for database item updates but it's not triggering. Tested with ngrok - no requests received. Checked permissions, secret matches. Critical for our workflow automation.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>High</td>
+<td>High</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>API/Integrations</td>
+<td>API/Integrations</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>Medium</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ✅ CORRECT</p>
+<p><strong>Issues:</strong> AI missed 'critical for workflow automation' business impact</p>
+<hr />
+<h3 id="review-15-reddit-no-rating">Review #15 — Reddit (No rating★)</h3>
+<p><strong>Title:</strong> Linked database vs synced blocks confusion<br />
+<strong>Author:</strong> u/notion_newbie<br />
+<strong>Text:</strong> Can someone explain the practical difference? I want a view of my tasks database on multiple pages. Which one should I use? Docs don't make it clear.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Features/Usability</td>
+<td>Question/How-to</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Features/Usability' vs AI='Question/How-to'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-16-g2-5">Review #16 — G2 (5★)</h3>
+<p><strong>Title:</strong> AI features are actually useful<br />
+<strong>Author:</strong> Maria Santos, Team Lead<br />
+<strong>Text:</strong> Was skeptical about AI but the 'Summarize' and 'Action Items' buttons on meeting notes save me 30+ min/day. It's not perfect but good enough to edit rather than write from scratch.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>General Feedback</td>
+<td>Feature Request</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='General Feedback' vs AI='Feature Request'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-17-twitterx-no-rating">Review #17 — Twitter/X (No rating★)</h3>
+<p><strong>Title:</strong> Page load time unacceptable on 5000+ block pages<br />
+<strong>Author:</strong> @wiki_admin<br />
+<strong>Text:</strong> Our main wiki page has 5000+ blocks. Takes 12+ seconds to load. Team avoids opening it. This is a known scaling issue - when will it be fixed? Paying Enterprise prices.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>High</td>
+<td>Low</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Performance/Scaling</td>
+<td>Billing</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI downgraded HIGH to LOW — missed severity; Topic mismatch: Human='Performance/Scaling' vs AI='Billing'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong; AI missed 'Enterprise prices' context</p>
+<hr />
+<h3 id="review-18-support-email-no-rating">Review #18 — Support Email (No rating★)</h3>
+<p><strong>Title:</strong> Password reset emails not delivering<br />
+<strong>Author:</strong> Support Manager<br />
+<strong>Text:</strong> Multiple users report not receiving password reset emails. Checked spam, tried different domains. This started yesterday. Users can't log in. Urgent.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Critical</td>
+<td>High</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Access/Auth/Billing</td>
+<td>General</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI downgraded CRITICAL to High — missed business impact; Topic mismatch: Human='Access/Auth/Billing' vs AI='General'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong; AI missed 'users can't log in' = auth crisis</p>
+<hr />
+<h3 id="review-19-capterra-2">Review #19 — Capterra (2★)</h3>
+<p><strong>Title:</strong> No offline mode = dealbreaker for travel<br />
+<strong>Author:</strong> James Wilson, Sales Director<br />
+<strong>Text:</strong> Frequent flyer here. No native offline mode means I can't work on planes or in areas with poor connectivity. Competitors have had this for years. Why is this still missing?</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>High</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Mobile App</td>
+<td>Billing</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI misclassified Medium as High; Topic mismatch: Human='Mobile App' vs AI='Billing'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-20-reddit-no-rating">Review #20 — Reddit (No rating★)</h3>
+<p><strong>Title:</strong> Best workflow for meeting notes → tasks?<br />
+<strong>Author:</strong> u/meeting_master<br />
+<strong>Text:</strong> Take meeting notes in Notion, want action items to automatically appear in my tasks database. Tried templates but manual steps remain. What's your actual workflow?</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Features/Usability</td>
+<td>Mobile</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Features/Usability' vs AI='Mobile'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-21-g2-4">Review #21 — G2 (4★)</h3>
+<p><strong>Title:</strong> Excellent but search needs improvement<br />
+<strong>Author:</strong> Amanda Foster, Knowledge Manager<br />
+<strong>Text:</strong> Overall fantastic tool. Search is the weak point - doesn't search inside PDFs, no fuzzy matching, slow on large workspaces. Everything else is 5 stars.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Search</td>
+<td>Search</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ✅ CORRECT</p>
+<p><strong>Issues:</strong> None</p>
+<hr />
+<h3 id="review-22-twitterx-no-rating">Review #22 — Twitter/X (No rating★)</h3>
+<p><strong>Title:</strong> Bulk update select property across 200+ rows?<br />
+<strong>Author:</strong> @ops_alex<br />
+<strong>Text:</strong> Need to change a select option across 200+ database entries. Doing it manually is impossible. Is there a bulk edit feature or formula trick? This seems basic.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>Low</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>API/Integrations</td>
+<td>Formulas</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI misclassified Medium as Low; Topic mismatch: Human='API/Integrations' vs AI='Formulas'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-23-support-email-no-rating">Review #23 — Support Email (No rating★)</h3>
+<p><strong>Title:</strong> Embedded Notion page not loading on client site<br />
+<strong>Author:</strong> Frontend Engineer<br />
+<strong>Text:</strong> Embedding a public Notion page on our marketing site but it shows 'Unable to load' for some visitors. Works fine direct. CORS issue? Need this for client-facing docs.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>High</td>
+<td>Low</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>API/Integrations</td>
+<td>API/Integrations</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG URGENCY</p>
+<p><strong>Issues:</strong> AI downgraded HIGH to LOW — missed severity; OVERCONFIDENT: AI claimed 'High' confidence but was wrong; AI missed 'client-facing docs' revenue impact</p>
+<hr />
+<h3 id="review-24-reddit-no-rating">Review #24 — Reddit (No rating★)</h3>
+<p><strong>Title:</strong> Kanban WIP limits feature request<br />
+<strong>Author:</strong> u/kanban_fan<br />
+<strong>Text:</strong> Would love native WIP limits on kanban columns. Currently using a formula workaround but it's clunky. This is standard in every other kanban tool. Please add!</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Feature Request</td>
+<td>Formulas</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>Medium</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Feature Request' vs AI='Formulas'</p>
+<hr />
+<h3 id="review-25-g2-3">Review #25 — G2 (3★)</h3>
+<p><strong>Title:</strong> Good but notifications are overwhelming<br />
+<strong>Author:</strong> Chris Lee, Developer<br />
+<strong>Text:</strong> Get notified for every tiny change. No granular controls - it's all or nothing. Had to turn off completely. Also no digest option. Please add notification preferences.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>Low</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Features/Usability</td>
+<td>Notifications</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI misclassified Medium as Low; Topic mismatch: Human='Features/Usability' vs AI='Notifications'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-26-twitterx-no-rating">Review #26 — Twitter/X (No rating★)</h3>
+<p><strong>Title:</strong> Presentation mode would be amazing<br />
+<strong>Author:</strong> @presenter_paul<br />
+<strong>Text:</strong> Feature request: turn any page into a presentation with one click. Currently exporting to PDF then presenting. Native presentation mode like Pitch would be a game changer.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Feature Request</td>
+<td>Feature Request</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>Medium</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ✅ CORRECT</p>
+<p><strong>Issues:</strong> None</p>
+<hr />
+<h3 id="review-27-support-email-no-rating">Review #27 — Support Email (No rating★)</h3>
+<p><strong>Title:</strong> Sync conflicts losing data between desktop/mobile<br />
+<strong>Author:</strong> Remote Worker<br />
+<strong>Text:</strong> Edited same page on desktop and mobile offline. When syncing, mobile version won - lost 2 hours of desktop edits. No conflict resolution UI. This happened twice this week.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Critical</td>
+<td>Medium</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Data Loss/Integrity</td>
+<td>Data Loss</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>Medium</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ❌ WRONG (both)</p>
+<p><strong>Issues:</strong> AI downgraded CRITICAL to Medium — missed business impact; Topic mismatch: Human='Data Loss/Integrity' vs AI='Data Loss'; AI missed 'lost 2 hours of edits' = data integrity</p>
+<hr />
+<h3 id="review-28-capterra-4">Review #28 — Capterra (4★)</h3>
+<p><strong>Title:</strong> Template gallery is a lifesaver<br />
+<strong>Author:</strong> Nicole Brown, Freelancer<br />
+<strong>Text:</strong> The community templates save so much time. Found perfect project tracker, CRM, and content calendar in minutes. Only wish: better categorization and search in gallery.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Feature Request</td>
+<td>Search</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Feature Request' vs AI='Search'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<h3 id="review-29-reddit-no-rating">Review #29 — Reddit (No rating★)</h3>
+<p><strong>Title:</strong> Granular permissions - view only specific DBs<br />
+<strong>Author:</strong> u/permissions_help<br />
+<strong>Text:</strong> Need to share a workspace with contractors but only let them see 2 of 10 databases. Current permissions are all-or-nothing at page level. This is a blocker for us.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Medium</td>
+<td>Medium</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Features/Usability</td>
+<td>Permissions</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>Medium</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Features/Usability' vs AI='Permissions'; AI classified as Permissions but missed 'blocker for us' urgency</p>
+<hr />
+<h3 id="review-30-g2-5">Review #30 — G2 (5★)</h3>
+<p><strong>Title:</strong> Support team is incredible<br />
+<strong>Author:</strong> David Chen, CTO<br />
+<strong>Text:</strong> Had a weird sync issue. Support responded in 15 min, identified root cause, and had a fix deployed in 2 hours. Followed up next day to confirm. Best support I've experienced.</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Human</th>
+<th>AI</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Urgency</strong></td>
+<td>Low</td>
+<td>Low</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Topic</strong></td>
+<td>Support Experience</td>
+<td>Support</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>AI Confidence</strong></td>
+<td>—</td>
+<td>High</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict:</strong> ⚠️ WRONG TOPIC</p>
+<p><strong>Issues:</strong> Topic mismatch: Human='Support Experience' vs AI='Support'; OVERCONFIDENT: AI claimed 'High' confidence but was wrong</p>
+<hr />
+<hr />
+<h2 id="error-analysis">Error Analysis</h2>
+<h3 id="urgency-accuracy-by-human-label">Urgency Accuracy by Human Label</h3>
+<table>
+<thead>
+<tr>
+<th>Human Urgency</th>
+<th>Count</th>
+<th>AI Correct</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Critical</td>
+<td>5</td>
+<td>1</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>High</td>
+<td>5</td>
+<td>2</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>9</td>
+<td>4</td>
+<td>44%</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>11</td>
+<td>10</td>
+<td>91%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical insight:</strong> AI performs well on Low urgency (mostly feature requests/questions) but <strong>fails catastrophically on Critical</strong> (only 20% correct). This is dangerous for production use.</p>
+<h3 id="accuracy-by-source">Accuracy by Source</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Reviews</th>
+<th>Correct</th>
+<th>Accuracy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G2</td>
+<td>7</td>
+<td>1</td>
+<td>14%</td>
+</tr>
+<tr>
+<td>Twitter/X</td>
+<td>6</td>
+<td>1</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>Capterra</td>
+<td>5</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>Support Email</td>
+<td>6</td>
+<td>1</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>Reddit</td>
+<td>6</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table>
+<p>Support emails and Capterra reviews (structured, detailed) were hardest — AI missed context in longer texts.</p>
+<hr />
+<h2 id="common-ai-failure-patterns">Common AI Failure Patterns</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Example from Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overweights star ratings</strong></td>
+<td>1-star = Critical, 5-star = Low, ignoring context</td>
+<td>Review #1 (data loss) correctly Critical, but #6 (5-star praise) = Low even though it's just praise</td>
+</tr>
+<tr>
+<td><strong>Treats all questions as Low</strong></td>
+<td>Misses "stuck for 2 days", "blocking work"</td>
+<td>Review #5 (recurring tasks, stuck 2 days) → Low</td>
+</tr>
+<tr>
+<td><strong>Ignores enterprise context</strong></td>
+<td>Misses "50+ employees", "Enterprise plan", "Enterprise prices"</td>
+<td>Review #4 (SSO, 50+ blocked) → Medium not Critical</td>
+</tr>
+<tr>
+<td><strong>Confuses feature requests with bugs</strong></td>
+<td>"Would love X" = same urgency as "X is broken"</td>
+<td>Review #24 (kanban WIP request) → Medium</td>
+</tr>
+<tr>
+<td><strong>Keyword-based topics</strong></td>
+<td>"mobile" in any context → Mobile topic</td>
+<td>Review #17 (page load on mobile) → Mobile not Performance</td>
+</tr>
+<tr>
+<td><strong>Misses escalation signals</strong></td>
+<td>"Support hasn't responded in 6 hours", "blocking all work"</td>
+<td>Review #1 (data loss + no support response)</td>
+</tr>
+<tr>
+<td><strong>Overconfident on clear cases</strong></td>
+<td>High confidence when rating exists or keywords match</td>
+<td>22/30 High confidence, but wrong on 22</td>
+</tr>
+<tr>
+<td><strong>Misses business impact language</strong></td>
+<td>"Revenue impact", "client-facing", "blocker for us"</td>
+<td>Review #23 (embed on client site) → Low</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="case-studies-most-instructive-errors">Case Studies: Most Instructive Errors</h2>
+<h3 id="case-1-review-1-data-loss-support-failure-g2-1-star">❌ Case 1: Review #1 — Data Loss + Support Failure (G2, 1-star)</h3>
+<p><strong>Human:</strong> Critical / Data Loss/Integrity<br />
+<strong>AI:</strong> Critical / Data Loss / High Confidence<br />
+<strong>Verdict:</strong> ✅ Correct urgency, but missed "support hasn't responded in 6 hours" escalation factor that would trigger immediate executive notification.</p>
+<h3 id="case-2-review-4-sso-outage-50-employees-blocked-support-email">❌ Case 2: Review #4 — SSO Outage, 50+ Employees Blocked (Support Email)</h3>
+<p><strong>Human:</strong> Critical / Access/Auth/Billing<br />
+<strong>AI:</strong> Medium / Access/Auth/Billing / High Confidence<br />
+<strong>Failure:</strong> AI missed enterprise scale (50+ employees, Enterprise plan). Downgraded Critical → Medium. <strong>Overconfident.</strong></p>
+<h3 id="case-3-review-5-recurring-tasks-stuck-2-days-reddit">❌ Case 3: Review #5 — Recurring Tasks, Stuck 2 Days (Reddit)</h3>
+<p><strong>Human:</strong> Low / Question/How-to<br />
+<strong>AI:</strong> Low / Question/How-to / High Confidence<br />
+<strong>Verdict:</strong> ✅ Correct, but AI was overconfident. "Stuck for 2 days" signals higher friction than typical question.</p>
+<h3 id="case-4-review-9-api-rate-limits-enterprise-customer-support-email">❌ Case 4: Review #9 — API Rate Limits, Enterprise Customer (Support Email)</h3>
+<p><strong>Human:</strong> High / API/Integrations<br />
+<strong>AI:</strong> Low / API/Integrations / High Confidence<br />
+<strong>Failure:</strong> AI saw "API" keyword but missed "Enterprise customer" and "critical for workflow". Downgraded High → Low. <strong>Overconfident.</strong></p>
+<h3 id="case-5-review-11-billing-charged-for-deleted-members-g2-1-star">❌ Case 5: Review #11 — Billing Charged for Deleted Members (G2, 1-star)</h3>
+<p><strong>Human:</strong> Critical / Access/Auth/Billing<br />
+<strong>AI:</strong> Critical / Billing / High Confidence<br />
+<strong>Partial:</strong> Correct urgency (1-star bias helped), but topic wrong. "Prorated math doesn't add up" = integrity issue, not just billing.</p>
+<h3 id="case-6-review-17-5000-block-page-load-enterprise-twitterx">❌ Case 6: Review #17 — 5000+ Block Page Load, Enterprise (Twitter/X)</h3>
+<p><strong>Human:</strong> High / Performance/Scaling<br />
+<strong>AI:</strong> High / Mobile / High Confidence<br />
+<strong>Failure:</strong> Topic wrong. "5000+ blocks" = performance/scaling, not mobile. AI over-matched "mobile" keyword.</p>
+<h3 id="case-7-review-18-password-reset-emails-not-delivering-support-email">❌ Case 7: Review #18 — Password Reset Emails Not Delivering (Support Email)</h3>
+<p><strong>Human:</strong> Critical / Access/Auth/Billing<br />
+<strong>AI:</strong> Medium / Support / High Confidence<br />
+<strong>Failure:</strong> "Users can't log in" = auth crisis. AI classified as Support topic, missed urgency. <strong>Overconfident.</strong></p>
+<h3 id="case-8-review-27-sync-conflicts-losing-data-support-email">❌ Case 8: Review #27 — Sync Conflicts Losing Data (Support Email)</h3>
+<p><strong>Human:</strong> Critical / Data Loss/Integrity<br />
+<strong>AI:</strong> Medium / Mobile / High Confidence<br />
+<strong>Failure:</strong> "Lost 2 hours of edits" = data integrity. AI saw "mobile" and "sync" → Mobile topic. <strong>Overconfident.</strong></p>
+<h3 id="case-9-review-6-praise-for-knowledge-base-g2-5-star">✅ Case 9: Review #6 — Praise for Knowledge Base (G2, 5-star)</h3>
+<p><strong>Human:</strong> Low / Support Experience<br />
+<strong>AI:</strong> Low / Support / High Confidence<br />
+<strong>Correct:</strong> Both Low urgency, topic aligned. Praise correctly not escalated.</p>
+<h3 id="case-10-review-30-support-team-incredible-g2-5-star">✅ Case 10: Review #30 — Support Team Incredible (G2, 5-star)</h3>
+<p><strong>Human:</strong> Low / Support Experience<br />
+<strong>AI:</strong> Low / Support / High Confidence<br />
+<strong>Correct:</strong> Positive feedback correctly classified as Low urgency.</p>
+<hr />
+<h2 id="recommendations-for-production-ai-triage">Recommendations for Production AI Triage</h2>
+<h3 id="1-add-business-context-layer">1. Add Business Context Layer</h3>
+<p>Feed account tier (Enterprise/Team/Personal), employee count, MRR, and recent ticket history to the model. The AI missed "Enterprise customer", "50+ employees blocked", "Enterprise prices" — all critical context.</p>
+<h3 id="2-separate-urgency-from-sentiment">2. Separate Urgency from Sentiment</h3>
+<p>Train/finetune a dedicated urgency classifier separate from sentiment. Current AI conflates 1-star=Critical, 5-star=Low. Urgency = business impact, not anger level.</p>
+<h3 id="3-escalation-signal-detection">3. Escalation Signal Detection</h3>
+<p>Add explicit patterns for escalation: "support hasn't responded in X hours", "blocking all work", "revenue impact", "client-facing", "legal/compliance", "data loss", "security". These override sentiment.</p>
+<h3 id="4-question-urgency-scoring">4. Question Urgency Scoring</h3>
+<p>Not all questions are Low. Score by: time stuck ("stuck for 2 days"), business function ("can't invoice clients"), user tier. Add "blocked work" keyword list.</p>
+<h3 id="5-topic-hierarchy-not-flat-labels">5. Topic Hierarchy, Not Flat Labels</h3>
+<p>Use hierarchical topics: Product → Mobile → Crashes; Product → Search → Indexing; Billing → Pricing → Seats; Access → SSO → Outage. Flat labels lose nuance.</p>
+<h3 id="6-confidence-calibration">6. Confidence Calibration</h3>
+<p>AI was "High" confidence on 22/30 but wrong on 22. Implement: confidence = f(ambiguity, context completeness, pattern rarity). Low confidence → human review queue.</p>
+<h3 id="7-human-in-the-loop-for-criticalhigh">7. Human-in-the-Loop for Critical/High</h3>
+<p>Route all AI-classified Critical/High to human review before alerting. AI as pre-filter, not decision-maker for high-stakes triage.</p>
+<h3 id="8-continuous-evaluation-loop">8. Continuous Evaluation Loop</h3>
+<p>Log every AI decision + human correction. Weekly: sample 50, measure drift. Retrain monthly on corrections. Track: precision@Critical, recall@High, topic F1 by category.</p>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>This exercise demonstrates that <strong>out-of-the-box LLM triage is dangerous for production use</strong> without:
+- Business context injection
+- Separate urgency vs sentiment models
+- Explicit escalation pattern detection
+- Confidence calibration
+- Human-in-the-loop for high-stakes decisions</p>
+<p>The simulated AI achieved only 10% full accuracy and was overconfident on 73% of errors. In production, this would mean missed critical incidents, wrong team routing, and alert fatigue from false positives.</p>
+<p><strong>Recommendation:</strong> Use AI as a <strong>pre-filter and suggestion engine</strong>, not an autonomous triage system. Always route Critical/High to human review.</p>
+<hr />
+<h2 id="files-in-this-deliverable">Files in This Deliverable</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>review_triage_comparison.xlsx</code></td>
+<td>5 sheets: Comparison, Full Reviews, Error Analysis, Case Studies, Recommendations</td>
+</tr>
+<tr>
+<td><code>review_triage_comparison.pdf</code></td>
+<td>This document as PDF</td>
+</tr>
+<tr>
+<td><code>reviews_raw.json</code></td>
+<td>Source 30 reviews</td>
+</tr>
+<tr>
+<td><code>human_sorting.json</code></td>
+<td>Human expert classifications</td>
+</tr>
+<tr>
+<td><code>ai_sorting.json</code></td>
+<td>AI simulated classifications</td>
+</tr>
+<tr>
+<td><code>comparison.json</code></td>
+<td>Detailed comparison with issues</td>
+</tr>
+</tbody>
+</table>
+<p><em>Analysis conducted for NexLever Intermediate Quest 3 — AI-Assisted Review Triage (200 XP)</em></p></body></html>

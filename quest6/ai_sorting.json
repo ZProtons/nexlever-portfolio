@@ -1,0 +1,152 @@
+{
+  "1": {
+    "urgency": "Critical",
+    "topic": "Data Loss",
+    "confidence": "High"
+  },
+  "2": {
+    "urgency": "High",
+    "topic": "Mobile",
+    "confidence": "High"
+  },
+  "3": {
+    "urgency": "High",
+    "topic": "Billing",
+    "confidence": "High"
+  },
+  "4": {
+    "urgency": "High",
+    "topic": "API/Integrations",
+    "confidence": "Medium"
+  },
+  "5": {
+    "urgency": "Low",
+    "topic": "Formulas",
+    "confidence": "High"
+  },
+  "6": {
+    "urgency": "Low",
+    "topic": "Templates",
+    "confidence": "High"
+  },
+  "7": {
+    "urgency": "Low",
+    "topic": "UI/UX",
+    "confidence": "High"
+  },
+  "8": {
+    "urgency": "High",
+    "topic": "Search",
+    "confidence": "High"
+  },
+  "9": {
+    "urgency": "Medium",
+    "topic": "API/Integrations",
+    "confidence": "Medium"
+  },
+  "10": {
+    "urgency": "Low",
+    "topic": "Question/How-to",
+    "confidence": "High"
+  },
+  "11": {
+    "urgency": "Critical",
+    "topic": "Billing",
+    "confidence": "High"
+  },
+  "12": {
+    "urgency": "Low",
+    "topic": "Formulas",
+    "confidence": "High"
+  },
+  "13": {
+    "urgency": "Low",
+    "topic": "Mobile",
+    "confidence": "High"
+  },
+  "14": {
+    "urgency": "High",
+    "topic": "API/Integrations",
+    "confidence": "Medium"
+  },
+  "15": {
+    "urgency": "Low",
+    "topic": "Question/How-to",
+    "confidence": "High"
+  },
+  "16": {
+    "urgency": "Low",
+    "topic": "Feature Request",
+    "confidence": "High"
+  },
+  "17": {
+    "urgency": "Low",
+    "topic": "Billing",
+    "confidence": "High"
+  },
+  "18": {
+    "urgency": "High",
+    "topic": "General",
+    "confidence": "High"
+  },
+  "19": {
+    "urgency": "High",
+    "topic": "Billing",
+    "confidence": "High"
+  },
+  "20": {
+    "urgency": "Low",
+    "topic": "Mobile",
+    "confidence": "High"
+  },
+  "21": {
+    "urgency": "Low",
+    "topic": "Search",
+    "confidence": "High"
+  },
+  "22": {
+    "urgency": "Low",
+    "topic": "Formulas",
+    "confidence": "High"
+  },
+  "23": {
+    "urgency": "Low",
+    "topic": "API/Integrations",
+    "confidence": "High"
+  },
+  "24": {
+    "urgency": "Low",
+    "topic": "Formulas",
+    "confidence": "Medium"
+  },
+  "25": {
+    "urgency": "Low",
+    "topic": "Notifications",
+    "confidence": "High"
+  },
+  "26": {
+    "urgency": "Low",
+    "topic": "Feature Request",
+    "confidence": "Medium"
+  },
+  "27": {
+    "urgency": "Medium",
+    "topic": "Data Loss",
+    "confidence": "Medium"
+  },
+  "28": {
+    "urgency": "Low",
+    "topic": "Search",
+    "confidence": "High"
+  },
+  "29": {
+    "urgency": "Medium",
+    "topic": "Permissions",
+    "confidence": "Medium"
+  },
+  "30": {
+    "urgency": "Low",
+    "topic": "Support",
+    "confidence": "High"
+  }
+}
