@@ -54,6 +54,16 @@ nexlever-portfolio/
     ├── conversion_drop_investigation.md   # Markdown source
     ├── conversion_data.json               # Simulated GA4 data (61 days, Nov–Dec 2020)
     └── (analysis on Google Merchandise Store GA4 BigQuery sample)
+│
+└── Quest 8: AI Monitoring Assistant (300 XP)
+    ├── report_latest.html              # Live daily report (responsive, dark theme)
+    ├── report_latest.pdf               # PDF export of latest report
+    ├── ai_monitoring_workbook.xlsx     # 8 sheets: Summary, Traffic, Reviews, Social, Alerts, Actions, Workflow, Guide
+    ├── workflow_diagram.md             # Mermaid diagram of 7-stage pipeline
+    ├── daily_signals_sample.json       # 7 days simulated raw signals
+    ├── daily_analyses.json             # 7 days AI analysis output
+    ├── report_YYYY-MM-DD.html/.pdf     # Historical daily reports
+    └── report_template.html            # Jinja2 template for report generation
 ```
 
 ## 🎯 Quest 1: Set Up Website Analytics
@@ -354,11 +364,93 @@ The **payment step** loses 10% more visitors in December — stable across all 4
 
 ---
 
+## 🎯 Quest 8: AI Monitoring Assistant (Advanced — 300 XP)
+
+**Status:** ✅ Complete  
+**Brand:** Notion (Productivity SaaS)  
+**Period:** Dec 26, 2026 – Jan 1, 2027 (7-day simulation)
+
+### The Mission
+Build a workflow that collects a brand's daily signals (site traffic, new reviews, social mentions), has AI summarise them, and drafts an action list for a human to approve.
+
+### 7-Stage Pipeline Architecture
+
+```
+Collect → Normalize → AI Analyze → Generate Actions → Deliver → Human Review → Learn
+```
+
+| Stage | Components | Key Technology |
+|-------|------------|----------------|
+| **1. Collect** | GA4, Reviews, Social collectors | GA4 Data API, RSS/API scraping, Twitter/Reddit/LinkedIn APIs |
+| **2. Normalize** | Schema unification, anomaly detection, enrichment | Apache Beam/dbt, z-score, VADER + KeyBERT |
+| **3. AI Analyze** | Traffic, Review, Social analyzers + Alert Engine + Insight Synthesis | Python pandas, Quest 5 alert rules, cross-signal correlation |
+| **4. Generate Actions** | Rule-based (deterministic) + LLM (GPT-4o-mini) + Deduplication | JSON schema output, P0-P3 priority |
+| **5. Deliver** | HTML report, PDF, Excel, Slack/Email notification | Jinja2 + Tailwind, WeasyPrint, openpyxl |
+| **6. Human Review** | React UI: Approve/Defer/Dismiss → Linear/Jira/Asana sync | Human-in-the-loop required |
+| **7. Learn** | Feedback capture, weekly retraining, monthly rule tuning | Audit log → model improvement |
+
+### Sample Output: High-Risk Day (Dec 26, 2026)
+
+| Metric | Value |
+|--------|-------|
+| Sessions | 8,223 (-31.5% vs 7d avg) |
+| Conversion Rate | 1.12% (-60.1% vs 7d avg) |
+| Revenue | $382K |
+| Alerts | 2 Critical (Traffic Drop, CR Drop) |
+| Actions | 4 (2 P0, 1 P0 Crisis, 1 P1 Enterprise) |
+
+**Key Actions Generated:**
+1. **P0 Traffic** — Investigate traffic drop root cause (Analytics/Engineering, Today)
+2. **P0 Conversion** — Diagnose conversion rate collapse (Product/Engineering, Today)  
+3. **P0 Crisis** — Address viral negative tweet (342 engagement) (PR/Support/Eng, 2 hrs)
+4. **P1 Enterprise** — Escalate LinkedIn complaint from IT Director (CS/Enterprise PM, Today)
+
+### Sample Output: Normal Day (Jan 1, 2027)
+
+| Metric | Value |
+|--------|-------|
+| Sessions | 11,863 (+1.2% vs 7d avg) |
+| Conversion Rate | 2.82% (+3.1% vs 7d avg) |
+| Revenue | $559K |
+| Alerts | 0 |
+| Actions | 0 — All clear ✅ |
+
+### Deliverables
+- `report_latest.html` — **Live daily report** (responsive, dark theme, Tailwind CSS)
+- `report_latest.pdf` — **PDF export** (print-optimized)
+- `ai_monitoring_workbook.xlsx` — **8-sheet Excel workbook**: Daily Summary, Traffic Details, Reviews Detail, Social Mentions Detail, Alerts Log, Action Items Log, Workflow Architecture, Implementation Guide
+- `workflow_diagram.md` — **Mermaid diagram** of full 7-stage pipeline
+- `daily_signals_sample.json` — 7 days simulated raw signals
+- `daily_analyses.json` — 7 days AI analysis output
+- `report_template.html` — Jinja2-ready template for production
+
+### Production Architecture
+
+| Component | Technology | Frequency | Cost (Monthly) |
+|-----------|------------|-----------|----------------|
+| GA4 Collector | GA4 Data API v1 | Daily 06:00 UTC | Free |
+| Reviews Collector | G2/Capterra RSS + APIs | Every 4 hours | Free |
+| Social Collector | Twitter API v2, Reddit, LinkedIn | Every 15 min | $100–5,000 |
+| Normalization | dbt → BigQuery | Continuous | ~$50 |
+| AI Analysis | GPT-4o-mini (JSON mode) | Daily | $5–20 |
+| Report Gen + Hosting | Cloud Run / Vercel | Daily 07:00 UTC | $10–50 |
+| **Total** | | | **~$150–5,000/mo** |
+
+### Key Features
+1. **Deterministic + LLM Hybrid** — Rules for P0 alerts (reliable), LLM for nuance
+2. **Structured LLM Output** — JSON schema enforcement, no fragile parsing
+3. **Human-in-the-Loop Required** — No auto-execution; every action requires approval
+4. **Full Audit Trail** — Every decision logged for retraining/compliance
+5. **Observability** — End-to-end latency < 30 min, collector health, AI quality metrics
+
+---
+
 ## 📊 Live Demos
 
 - **Quest 1 Site:** https://zprotons.github.io/analytics-demo-site/
 - **Quest 1 Repo:** https://github.com/ZProtons/analytics-demo-site
 - **Quest 4 Dashboard:** Open `quest4/dashboard_static.html` in browser
+- **Quest 8 Latest Report:** Open `quest8/report_latest.html` in browser
 
 ## 🏷 Tags
 
