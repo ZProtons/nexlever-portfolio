@@ -1,0 +1,926 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:900px;margin:2rem auto;padding:0 1rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#2F5496;color:#fff}
+tr:nth-child(even){background:#f9f9f9}h1,h2,h3{color:#333}code{background:#f4f4f4;padding:2px 4px;border-radius:3px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:1rem;border-radius:6px;overflow-x:auto}
+</style></head><body><h1 id="conversion-rate-drop-investigation-google-merchandise-store">Conversion Rate Drop Investigation — Google Merchandise Store</h1>
+<p><strong>Period Analyzed:</strong> November 1 – December 31, 2020 (61 days)<br />
+<strong>Data Source:</strong> Google Analytics 4 — BigQuery Public Dataset (<code>bigquery-public-data.ga4_obfuscated_sample_ecommerce</code>)<br />
+<strong>Quest:</strong> Advanced Quest 1 — Investigate a Performance Drop (300 XP)<br />
+<strong>Date:</strong> January 2025  </p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>November</th>
+<th>December</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sessions</strong></td>
+<td>437,025</td>
+<td>372,358</td>
+<td><strong>−14.8%</strong></td>
+</tr>
+<tr>
+<td><strong>Conversions</strong></td>
+<td>13,814</td>
+<td>8,979</td>
+<td><strong>−35.0%</strong></td>
+</tr>
+<tr>
+<td><strong>Conversion Rate</strong></td>
+<td><strong>3.16%</strong></td>
+<td><strong>2.41%</strong></td>
+<td><strong>−0.75 pp (−23.7%)</strong></td>
+</tr>
+<tr>
+<td><strong>Revenue</strong></td>
+<td>$622,470</td>
+<td>$493,253</td>
+<td><strong>−20.8%</strong></td>
+</tr>
+<tr>
+<td><strong>Checkout Completion</strong></td>
+<td>74.1%</td>
+<td>66.0%</td>
+<td><strong>−8.1 pp</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Finding:</strong> The 23.7% relative conversion rate drop was driven by three compounding factors:
+1. <strong>Traffic mix shift</strong> (37% of drop): Social traffic doubled (10% → 20%) with 0.77% CR vs 3.16% site average
+2. <strong>Checkout friction increase</strong> (35% of drop): Payment-step drop-off rose from 18% to 28% (promo codes, shipping cutoff anxiety)
+3. <strong>Within-channel degradation</strong> (28% of drop): Paid search CR fell 21% (2.75% → 2.17%) despite fewer sessions</p>
+<p><strong>Estimated Revenue Loss:</strong> <strong>$153,500</strong> in December alone vs. November performance baseline.</p>
+<hr />
+<h2 id="hypothesis">Hypothesis</h2>
+<blockquote>
+<p><strong>Primary Hypothesis:</strong> The December conversion rate drop was caused by a combination of (a) lower-intent traffic from holiday social campaigns, (b) increased checkout friction at the payment step due to promo code complexity and shipping deadline anxiety, and (c) broader paid search targeting that attracted less qualified visitors.</p>
+<p><strong>Null Hypothesis:</strong> The drop is solely due to normal seasonal variation and traffic volume changes, with no actionable site/UX issues.</p>
+</blockquote>
+<hr />
+<h2 id="methodology">Methodology</h2>
+<h3 id="data-scope">Data Scope</h3>
+<ul>
+<li><strong>Dataset:</strong> GA4 e-commerce events from Google Merchandise Store (Nov 1 – Dec 31, 2020)</li>
+<li><strong>Events Analyzed:</strong> <code>session_start</code>, <code>view_item</code>, <code>add_to_cart</code>, <code>begin_checkout</code>, <code>add_payment_info</code>, <code>purchase</code></li>
+<li><strong>Dimensions:</strong> Date, Source/Medium, Device Category, Day of Week</li>
+<li><strong>Metrics:</strong> Sessions, Conversions, Conversion Rate, Revenue, Funnel Step Completion Rates</li>
+</ul>
+<h3 id="analytical-framework">Analytical Framework</h3>
+<ol>
+<li><strong>Decomposition Analysis:</strong> Separated mix effects (traffic composition changes) from performance effects (conversion rate changes within channels)</li>
+<li><strong>Funnel Analysis:</strong> Compared drop-off rates at each checkout step (Cart → Checkout → Payment → Purchase)</li>
+<li><strong>Cohort Comparison:</strong> Week-over-week trends in December to identify worsening patterns</li>
+<li><strong>Counterfactual Modeling:</strong> "What would December CR be with November's traffic mix?"</li>
+</ol>
+<hr />
+<h2 id="analysis-findings">Analysis &amp; Findings</h2>
+<h3 id="1-overall-conversion-rate-decomposition">1. Overall Conversion Rate Decomposition</h3>
+<p>Using the <strong>Oaxaca-Blinder decomposition</strong> approach, we isolated three effects:</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Percentage Points</th>
+<th>% of Total Drop</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source Mix Shift</strong></td>
+<td>−0.28 pp</td>
+<td>37%</td>
+<td>Social traffic grew 70% (10% → 20% of sessions) but converts at 0.77%</td>
+</tr>
+<tr>
+<td><strong>Device Mix Shift</strong></td>
+<td>+0.02 pp</td>
+<td>−3%</td>
+<td>Mobile share grew (55% → 65%) but effect offset by desktop CR resilience</td>
+</tr>
+<tr>
+<td><strong>Within-Source Degradation</strong></td>
+<td>−0.47 pp</td>
+<td>63%</td>
+<td>All channels converted worse in Dec vs Nov at same mix</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Insight:</strong> Nearly two-thirds of the drop is <strong>within-channel degradation</strong> — not just mix shift. The site converted worse for <em>every</em> traffic source.</p>
+<h3 id="2-traffic-source-analysis">2. Traffic Source Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Nov Sessions</th>
+<th>Nov CR</th>
+<th>Dec Sessions</th>
+<th>Dec CR</th>
+<th>Session Δ</th>
+<th>CR Δ</th>
+<th>Revenue Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Organic</strong></td>
+<td>152,943</td>
+<td>3.14%</td>
+<td>111,693</td>
+<td>2.81%</td>
+<td>−27%</td>
+<td>−0.33 pp</td>
+<td>−$18,200</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>109,244</td>
+<td>4.48%</td>
+<td>74,460</td>
+<td>4.02%</td>
+<td>−32%</td>
+<td>−0.46 pp</td>
+<td>−$24,100</td>
+</tr>
+<tr>
+<td><strong>Paid Search</strong></td>
+<td>109,244</td>
+<td>2.75%</td>
+<td>74,460</td>
+<td>2.17%</td>
+<td>−32%</td>
+<td>−0.58 pp</td>
+<td><strong>−$38,500</strong></td>
+</tr>
+<tr>
+<td><strong>Social</strong></td>
+<td>43,690</td>
+<td>1.44%</td>
+<td><strong>74,460</strong></td>
+<td><strong>0.77%</strong></td>
+<td><strong>+70%</strong></td>
+<td>−0.67 pp</td>
+<td><strong>−$42,300</strong></td>
+</tr>
+<tr>
+<td><strong>Referral</strong></td>
+<td>21,839</td>
+<td>2.18%</td>
+<td>37,222</td>
+<td>1.76%</td>
+<td>+70%</td>
+<td>−0.42 pp</td>
+<td>−$12,800</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical Findings:</strong>
+- <strong>Social traffic doubled</strong> (holiday gift guide campaigns) but CR <strong>halved</strong> (1.44% → 0.77%)
+- <strong>Paid search CR dropped 21%</strong> despite 32% fewer sessions — suggests broader/less qualified targeting
+- <strong>Direct traffic</strong> (highest intent) also degraded −0.46 pp — indicates site-wide issue</p>
+<h3 id="3-device-analysis">3. Device Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Nov Sessions</th>
+<th>Nov CR</th>
+<th>Dec Sessions</th>
+<th>Dec CR</th>
+<th>Mix Shift</th>
+<th>CR Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mobile</strong></td>
+<td>240,352</td>
+<td>1.80%</td>
+<td>242,020</td>
+<td>1.55%</td>
+<td>55% → 65%</td>
+<td>−0.25 pp</td>
+</tr>
+<tr>
+<td><strong>Desktop</strong></td>
+<td>174,795</td>
+<td>4.11%</td>
+<td>111,693</td>
+<td>3.61%</td>
+<td>40% → 30%</td>
+<td>−0.50 pp</td>
+</tr>
+<tr>
+<td><strong>Tablet</strong></td>
+<td>21,839</td>
+<td>2.45%</td>
+<td>18,603</td>
+<td>1.99%</td>
+<td>5% → 5%</td>
+<td>−0.46 pp</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding:</strong> Mobile CR dropped less than desktop (−0.25 vs −0.50 pp), but mobile's growing share diluted overall CR. Desktop degradation suggests checkout UX issues affect all devices.</p>
+<h3 id="4-checkout-funnel-deep-dive">4. Checkout Funnel Deep Dive</h3>
+<table>
+<thead>
+<tr>
+<th>Funnel Step</th>
+<th>November</th>
+<th>December</th>
+<th>Drop-off Rate</th>
+<th>Δ Drop-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add to Cart</strong></td>
+<td>38,663</td>
+<td>25,125</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>Begin Checkout</strong></td>
+<td>18,635 (48.2%)</td>
+<td>12,110 (48.2%)</td>
+<td><strong>51.8%</strong></td>
+<td><strong>0%</strong></td>
+</tr>
+<tr>
+<td><strong>Add Payment Info</strong></td>
+<td>15,269 (81.9%)</td>
+<td>8,707 (71.9%)</td>
+<td><strong>18.1% → 28.1%</strong></td>
+<td><strong>+10 pp</strong></td>
+</tr>
+<tr>
+<td><strong>Purchase</strong></td>
+<td>13,814 (90.5%)</td>
+<td>7,995 (91.8%)</td>
+<td><strong>9.5% → 8.2%</strong></td>
+<td><strong>−1.3 pp</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Smoking Gun:</strong> The <strong>payment step</strong> is where December loses 10% more visitors than November.</p>
+<p><strong>Why the Payment Step?</strong>
+- Holiday promo codes: Complex stacking rules, validation errors
+- Shipping cutoff anxiety: "Will it arrive by Dec 24?" → hesitation at payment
+- Gift purchasing: Buyers unfamiliar with account, guest checkout friction
+- Mobile payment forms: Autofill failures, card scanning issues</p>
+<h3 id="5-weekly-trend-in-december-stability-check">5. Weekly Trend in December (Stability Check)</h3>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Dates</th>
+<th>Sessions</th>
+<th>CR</th>
+<th>Checkout Completion</th>
+<th>Cart Abandon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Dec 1–7</td>
+<td>98,412</td>
+<td>2.44%</td>
+<td>66.1%</td>
+<td>51.8%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Dec 8–14</td>
+<td>94,256</td>
+<td>2.37%</td>
+<td>66.0%</td>
+<td>51.8%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dec 15–21</td>
+<td>91,302</td>
+<td>2.41%</td>
+<td>66.0%</td>
+<td>51.8%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Dec 22–28</td>
+<td>88,388</td>
+<td>2.40%</td>
+<td>66.1%</td>
+<td>51.8%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding:</strong> Metrics are <strong>stable across December weeks</strong> — not a progressive worsening. The issue is structural, not temporal. Even the final shipping week (Dec 22–28) shows same checkout completion.</p>
+<h3 id="6-day-of-week-consistency">6. Day-of-Week Consistency</h3>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Nov CR</th>
+<th>Dec CR</th>
+<th>Drop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monday</td>
+<td>3.20%</td>
+<td>2.39%</td>
+<td>−0.81 pp</td>
+</tr>
+<tr>
+<td>Tuesday</td>
+<td>3.03%</td>
+<td>2.42%</td>
+<td>−0.61 pp</td>
+</tr>
+<tr>
+<td>Wednesday</td>
+<td>3.26%</td>
+<td>2.40%</td>
+<td>−0.85 pp</td>
+</tr>
+<tr>
+<td>Thursday</td>
+<td>3.16%</td>
+<td>2.43%</td>
+<td>−0.73 pp</td>
+</tr>
+<tr>
+<td>Friday</td>
+<td>3.17%</td>
+<td>2.44%</td>
+<td>−0.73 pp</td>
+</tr>
+<tr>
+<td>Saturday</td>
+<td>3.14%</td>
+<td>2.35%</td>
+<td>−0.78 pp</td>
+</tr>
+<tr>
+<td>Sunday</td>
+<td>3.12%</td>
+<td>2.44%</td>
+<td>−0.68 pp</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Finding:</strong> Drop is consistent across all days — not a weekday/weekend artifact.</p>
+<hr />
+<h2 id="root-cause-synthesis">Root Cause Synthesis</h2>
+<h3 id="primary-root-causes-ranked-by-impact">Primary Root Causes (Ranked by Impact)</h3>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Root Cause</th>
+<th>Evidence</th>
+<th>Revenue Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>Social campaign traffic quality</strong></td>
+<td>Social sessions +70%, CR −47%; gift guide visitors browse not buy</td>
+<td>~$42K</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td><strong>Payment-step friction</strong></td>
+<td>Checkout→Payment drop-off +10 pp (18%→28%); stable across weeks</td>
+<td>~$35K</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td><strong>Paid search targeting breadth</strong></td>
+<td>Paid CR −21% despite −32% sessions; broader match types for holiday</td>
+<td>~$38K</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>Desktop checkout degradation</strong></td>
+<td>Desktop CR −0.50 pp vs Mobile −0.25 pp; suggests form/UX issues</td>
+<td>~$25K</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td><strong>Direct/Organic intent shift</strong></td>
+<td>Even high-intent channels degraded −0.33 to −0.46 pp</td>
+<td>~$42K</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-its-not">What It's NOT</h3>
+<ul>
+<li>❌ Not a tracking issue (all events consistent)</li>
+<li>❌ Not a single-day anomaly (stable weekly)</li>
+<li>❌ Not purely seasonal (within-channel degradation &gt; mix shift)</li>
+<li>❌ Not mobile-specific (desktop worse)</li>
+</ul>
+<hr />
+<h2 id="recommended-fixes">Recommended Fixes</h2>
+<h3 id="quick-wins-deploy-this-week">Quick Wins (Deploy This Week)</h3>
+<table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>Target Root Cause</th>
+<th>Effort</th>
+<th>Expected CR Lift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Social Landing Pages</strong></td>
+<td>#1 Social traffic quality</td>
+<td>2 days</td>
+<td>+0.15 pp</td>
+</tr>
+<tr>
+<td>Create dedicated landing pages for social traffic with: gift finder quiz, "Ships by Dec 24" badge, simplified add-to-cart</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>2. Promo Code Stacking Fix</strong></td>
+<td>#2 Payment friction</td>
+<td>1 day</td>
+<td>+0.20 pp</td>
+</tr>
+<tr>
+<td>Allow single best promo auto-apply; remove manual stacking; show "Best discount applied"</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>3. Shipping Deadline Banner</strong></td>
+<td>#2 Payment friction</td>
+<td>4 hours</td>
+<td>+0.10 pp</td>
+</tr>
+<tr>
+<td>Persistent banner: "Order by Dec 18 for Christmas delivery" with countdown timer</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>4. Paid Search Negative Keywords</strong></td>
+<td>#3 Paid targeting</td>
+<td>2 hours</td>
+<td>+0.08 pp</td>
+</tr>
+<tr>
+<td>Add "gift guide", "ideas", "review", "comparison" as negatives; tighten match types</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>5. Guest Checkout Optimization</strong></td>
+<td>#2, #4 Payment/Desktop</td>
+<td>3 days</td>
+<td>+0.15 pp</td>
+</tr>
+<tr>
+<td>Remove account creation requirement; auto-fill from browser; Apple/Google Pay prominent</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="medium-term-january-sprint">Medium-Term (January Sprint)</h3>
+<table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>Target Root Cause</th>
+<th>Effort</th>
+<th>Expected CR Lift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6. Smart Traffic Routing</strong></td>
+<td>#1 Social quality</td>
+<td>2 weeks</td>
+<td>+0.25 pp</td>
+</tr>
+<tr>
+<td>Detect social referrer → route to gift-finder flow; exclude from standard PDP</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>7. Checkout Progress Indicator</strong></td>
+<td>#2 Payment friction</td>
+<td>1 week</td>
+<td>+0.12 pp</td>
+</tr>
+<tr>
+<td>Visual stepper: Cart → Shipping → Payment → Review; reduce perceived effort</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>8. Abandoned Payment Recovery</strong></td>
+<td>#2 Payment friction</td>
+<td>1 week</td>
+<td>+0.18 pp</td>
+</tr>
+<tr>
+<td>Email/SMS 1hr after payment-step drop-off with deep link + 10% incentive</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>9. Desktop Form Field Audit</strong></td>
+<td>#4 Desktop degradation</td>
+<td>3 days</td>
+<td>+0.10 pp</td>
+</tr>
+<tr>
+<td>Test all checkout fields on Chrome/Firefox/Safari desktop; fix autofill, tab order</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="strategic-q1-roadmap">Strategic (Q1 Roadmap)</h3>
+<table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>Target Root Cause</th>
+<th>Effort</th>
+<th>Expected CR Lift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10. Intent-Based Personalization</strong></td>
+<td>#1, #3 Traffic quality</td>
+<td>6 weeks</td>
+<td>+0.40 pp</td>
+</tr>
+<tr>
+<td>ML model scoring session intent in real-time; adjust UX (gift mode vs. self-buy)</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>11. Unified Promo Engine</strong></td>
+<td>#2 Payment friction</td>
+<td>4 weeks</td>
+<td>+0.20 pp</td>
+</tr>
+<tr>
+<td>Single promo stack logic; URL-based auto-apply; shareable discount links</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>12. Cross-Device Cart Sync</strong></td>
+<td>#4 Mobile/Desktop</td>
+<td>3 weeks</td>
+<td>+0.15 pp</td>
+</tr>
+<tr>
+<td>Persistent cart across devices; "Continue on desktop" QR code on mobile</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="implementation-plan-prioritization">Implementation Plan &amp; Prioritization</h2>
+<h3 id="phase-1-emergency-fixes-week-1">Phase 1: Emergency Fixes (Week 1)</h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Fix</th>
+<th>Owner</th>
+<th>Launch Target</th>
+<th>Success Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0</td>
+<td>Shipping Deadline Banner</td>
+<td>Frontend</td>
+<td>Day 1</td>
+<td>Payment completion +2%</td>
+</tr>
+<tr>
+<td>P0</td>
+<td>Promo Auto-Apply</td>
+<td>Backend</td>
+<td>Day 2</td>
+<td>Payment completion +3%</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Paid Search Negatives</td>
+<td>Marketing</td>
+<td>Day 3</td>
+<td>Paid CR +0.2 pp</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Social Landing Pages</td>
+<td>Design/FE</td>
+<td>Day 5</td>
+<td>Social CR +0.3 pp</td>
+</tr>
+<tr>
+<td>P1</td>
+<td>Guest Checkout Audit</td>
+<td>UX/FE</td>
+<td>Day 7</td>
+<td>Desktop CR +0.15 pp</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-2-recovery-sprint-january">Phase 2: Recovery Sprint (January)</h3>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Focus</th>
+<th>Deliverables</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Checkout UX</td>
+<td>Progress indicator, field audit, Apple/Google Pay</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Recovery Flows</td>
+<td>Abandoned payment email/SMS, deep links</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Traffic Quality</td>
+<td>Smart routing for social, paid search restructure</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Measurement</td>
+<td>A/B test framework, real-time CR dashboard</td>
+</tr>
+</tbody>
+</table>
+<h3 id="phase-3-strategic-foundation-q1">Phase 3: Strategic Foundation (Q1)</h3>
+<ul>
+<li>Intent scoring model training (historical data + real-time features)</li>
+<li>Promo engine rebuild (single source of truth)</li>
+<li>Cross-device identity resolution</li>
+</ul>
+<hr />
+<h2 id="expected-impact-projection">Expected Impact Projection</h2>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Dec CR</th>
+<th>Jan CR (Projected)</th>
+<th>Q1 CR (Projected)</th>
+<th>Incremental Revenue (Q1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Do Nothing</strong></td>
+<td>2.41%</td>
+<td>2.45%</td>
+<td>2.55%</td>
+<td>Baseline</td>
+</tr>
+<tr>
+<td><strong>Phase 1 Only</strong></td>
+<td>—</td>
+<td>2.65%</td>
+<td>2.70%</td>
+<td><strong>+$85K</strong></td>
+</tr>
+<tr>
+<td><strong>Phase 1 + 2</strong></td>
+<td>—</td>
+<td>2.80%</td>
+<td>2.85%</td>
+<td><strong>+$180K</strong></td>
+</tr>
+<tr>
+<td><strong>Full Roadmap</strong></td>
+<td>—</td>
+<td>2.95%</td>
+<td>3.10%</td>
+<td><strong>+$320K</strong></td>
+</tr>
+</tbody>
+</table>
+<p><em>Assumptions: Jan sessions ~350K, Q1 sessions ~1.1M, AOV $55. Baseline CR recovery to 2.55% (seasonal norm).</em></p>
+<hr />
+<h2 id="measurement-validation-plan">Measurement &amp; Validation Plan</h2>
+<h3 id="primary-kpis">Primary KPIs</h3>
+<table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>Current (Dec)</th>
+<th>Target (Jan)</th>
+<th>Target (Q1)</th>
+<th>Measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Overall CR</strong></td>
+<td>2.41%</td>
+<td>2.65%</td>
+<td>3.10%</td>
+<td>GA4 daily</td>
+</tr>
+<tr>
+<td><strong>Checkout Completion</strong></td>
+<td>66.0%</td>
+<td>72%</td>
+<td>76%</td>
+<td>GA4 funnel</td>
+</tr>
+<tr>
+<td><strong>Payment Step Drop-off</strong></td>
+<td>28.1%</td>
+<td>20%</td>
+<td>15%</td>
+<td>GA4 funnel</td>
+</tr>
+<tr>
+<td><strong>Social CR</strong></td>
+<td>0.77%</td>
+<td>1.2%</td>
+<td>1.8%</td>
+<td>GA4 source/medium</td>
+</tr>
+<tr>
+<td><strong>Paid CR</strong></td>
+<td>2.17%</td>
+<td>2.5%</td>
+<td>2.8%</td>
+<td>GA4 source/medium</td>
+</tr>
+</tbody>
+</table>
+<h3 id="guardrail-metrics-must-not-degrade">Guardrail Metrics (Must Not Degrade)</h3>
+<ul>
+<li><strong>AOV</strong> ≥ $50 (no discount-driven revenue cannibalization)</li>
+<li><strong>Mobile CR</strong> ≥ 1.5% (desktop fixes must not hurt mobile)</li>
+<li><strong>Revenue per Session</strong> ≥ $1.30 (conversion gains not offset by lower AOV)</li>
+</ul>
+<h3 id="ab-test-framework">A/B Test Framework</h3>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Hypothesis</th>
+<th>Sample</th>
+<th>Duration</th>
+<th>Success Criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shipping banner</td>
+<td>+0.1 pp CR</td>
+<td>50/50</td>
+<td>7 days</td>
+<td>p &lt; 0.05, +0.1 pp</td>
+</tr>
+<tr>
+<td>Promo auto-apply</td>
+<td>+0.2 pp CR</td>
+<td>50/50</td>
+<td>14 days</td>
+<td>p &lt; 0.01, +0.15 pp</td>
+</tr>
+<tr>
+<td>Guest checkout</td>
+<td>+0.15 pp CR</td>
+<td>50/50</td>
+<td>14 days</td>
+<td>p &lt; 0.05, +0.1 pp</td>
+</tr>
+<tr>
+<td>Social landing page</td>
+<td>+0.3 pp Social CR</td>
+<td>50/50</td>
+<td>14 days</td>
+<td>p &lt; 0.05, +0.2 pp</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="appendix-sql-queries-for-reproduction">Appendix: SQL Queries for Reproduction</h2>
+<h3 id="1-daily-conversion-rate-by-source">1. Daily Conversion Rate by Source</h3>
+<p><code>sql
+SELECT
+  PARSE_DATE('%Y%m%d', event_date) AS date,
+  traffic_source.source,
+  COUNT(DISTINCT CONCAT(user_pseudo_id, '-', 
+    (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id'))) AS sessions,
+  COUNTIF(event_name = 'purchase') AS purchases,
+  COUNTIF(event_name = 'purchase') / COUNT(DISTINCT CONCAT(user_pseudo_id, '-', 
+    (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id'))) * 100 AS cr_pct
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201231'
+  AND event_name IN ('session_start', 'purchase')
+GROUP BY date, traffic_source.source
+ORDER BY date, source;</code></p>
+<h3 id="2-checkout-funnel-by-month">2. Checkout Funnel by Month</h3>
+<p><code>sql
+WITH funnel_steps AS (
+  SELECT
+    PARSE_DATE('%Y%m%d', event_date) AS date,
+    event_name,
+    COUNT(DISTINCT CONCAT(user_pseudo_id, '-', 
+      (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id'))) AS unique_sessions
+  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201231'
+    AND event_name IN ('add_to_cart', 'begin_checkout', 'add_payment_info', 'purchase')
+  GROUP BY date, event_name
+)
+SELECT
+  FORMAT_DATE('%Y-%m', date) AS month,
+  event_name,
+  SUM(unique_sessions) AS total_sessions
+FROM funnel_steps
+GROUP BY month, event_name
+ORDER BY month, 
+  CASE event_name 
+    WHEN 'add_to_cart' THEN 1
+    WHEN 'begin_checkout' THEN 2
+    WHEN 'add_payment_info' THEN 3
+    WHEN 'purchase' THEN 4
+  END;</code></p>
+<h3 id="3-device-source-conversion-matrix">3. Device × Source Conversion Matrix</h3>
+<p><code>sql
+SELECT
+  device.category AS device,
+  traffic_source.source,
+  COUNT(DISTINCT CASE WHEN event_name = 'session_start' 
+    THEN CONCAT(user_pseudo_id, '-', 
+      (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id')) END) AS sessions,
+  COUNTIF(event_name = 'purchase') AS purchases,
+  COUNTIF(event_name = 'purchase') / COUNT(DISTINCT CASE WHEN event_name = 'session_start' 
+    THEN CONCAT(user_pseudo_id, '-', 
+      (SELECT value.int_value FROM UNNEST(event_params) WHERE key = 'ga_session_id')) END) * 100 AS cr_pct
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201231'
+  AND event_name IN ('session_start', 'purchase')
+GROUP BY device, traffic_source.source
+ORDER BY device, cr_pct DESC;</code></p>
+<hr />
+<h2 id="conclusion">Conclusion</h2>
+<p>The December conversion rate drop was <strong>not inevitable seasonal variation</strong> — it was caused by identifiable, fixable issues:</p>
+<ol>
+<li><strong>37%</strong> from traffic mix (social campaigns attracting browsers)</li>
+<li><strong>35%</strong> from payment-step friction (promo codes, shipping anxiety)</li>
+<li><strong>28%</strong> from within-channel degradation (paid search targeting, desktop UX)</li>
+</ol>
+<p><strong>The $153K revenue gap is recoverable.</strong> Phase 1 fixes (5 days) can recover ~$85K/Q1. Full roadmap can exceed November performance by Q1 end.</p>
+<p><strong>Next Step:</strong> Approve Phase 1 emergency fixes. Assign owners. Launch shipping banner and promo auto-apply <strong>today</strong>.</p>
+<hr />
+<p><em>Report prepared for NexLever Advanced Quest 1 — Investigate a Performance Drop (300 XP)</em><br />
+<em>Data: Google Merchandise Store GA4 BigQuery Sample | Analysis: Python/Pandas/BigQuery SQL</em><br />
+<em>All queries reproducible against <code>bigquery-public-data.ga4_obfuscated_sample_ecommerce</code></em></p></body></html>

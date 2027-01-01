@@ -1,0 +1,2564 @@
+[
+  {
+    "date": "20201101",
+    "date_iso": "2020-11-01",
+    "day_of_week": "Sunday",
+    "sessions": 10619,
+    "conversions": 328,
+    "conversion_rate": 3.09,
+    "revenue": 14068.91,
+    "aov": 42.89,
+    "sessions_by_source": {
+      "organic": 3716,
+      "direct": 2654,
+      "paid": 2654,
+      "social": 1061,
+      "referral": 530
+    },
+    "conversions_by_source": {
+      "organic": 109,
+      "direct": 125,
+      "paid": 70,
+      "social": 14,
+      "referral": 10
+    },
+    "sessions_by_device": {
+      "mobile": 5840,
+      "desktop": 4247,
+      "tablet": 530
+    },
+    "conversions_by_device": {
+      "mobile": 110,
+      "desktop": 179,
+      "tablet": 13
+    },
+    "funnel": {
+      "add_to_cart": 918,
+      "begin_checkout": 442,
+      "add_payment": 362,
+      "purchase": 328
+    },
+    "cart_abandonment_rate": 51.9,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201102",
+    "date_iso": "2020-11-02",
+    "day_of_week": "Monday",
+    "sessions": 10767,
+    "conversions": 329,
+    "conversion_rate": 3.06,
+    "revenue": 15263.11,
+    "aov": 46.39,
+    "sessions_by_source": {
+      "organic": 3768,
+      "direct": 2691,
+      "paid": 2691,
+      "social": 1076,
+      "referral": 538
+    },
+    "conversions_by_source": {
+      "organic": 113,
+      "direct": 121,
+      "paid": 68,
+      "social": 15,
+      "referral": 12
+    },
+    "sessions_by_device": {
+      "mobile": 5921,
+      "desktop": 4306,
+      "tablet": 538
+    },
+    "conversions_by_device": {
+      "mobile": 107,
+      "desktop": 170,
+      "tablet": 13
+    },
+    "funnel": {
+      "add_to_cart": 921,
+      "begin_checkout": 444,
+      "add_payment": 364,
+      "purchase": 329
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201103",
+    "date_iso": "2020-11-03",
+    "day_of_week": "Tuesday",
+    "sessions": 10053,
+    "conversions": 316,
+    "conversion_rate": 3.14,
+    "revenue": 14019.47,
+    "aov": 44.37,
+    "sessions_by_source": {
+      "organic": 3518,
+      "direct": 2513,
+      "paid": 2513,
+      "social": 1005,
+      "referral": 502
+    },
+    "conversions_by_source": {
+      "organic": 118,
+      "direct": 105,
+      "paid": 69,
+      "social": 14,
+      "referral": 10
+    },
+    "sessions_by_device": {
+      "mobile": 5529,
+      "desktop": 4021,
+      "tablet": 502
+    },
+    "conversions_by_device": {
+      "mobile": 104,
+      "desktop": 155,
+      "tablet": 12
+    },
+    "funnel": {
+      "add_to_cart": 884,
+      "begin_checkout": 426,
+      "add_payment": 349,
+      "purchase": 316
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201104",
+    "date_iso": "2020-11-04",
+    "day_of_week": "Wednesday",
+    "sessions": 12817,
+    "conversions": 426,
+    "conversion_rate": 3.32,
+    "revenue": 19397.2,
+    "aov": 45.53,
+    "sessions_by_source": {
+      "organic": 4485,
+      "direct": 3204,
+      "paid": 3204,
+      "social": 1281,
+      "referral": 640
+    },
+    "conversions_by_source": {
+      "organic": 146,
+      "direct": 153,
+      "paid": 93,
+      "social": 19,
+      "referral": 15
+    },
+    "sessions_by_device": {
+      "mobile": 7049,
+      "desktop": 5126,
+      "tablet": 640
+    },
+    "conversions_by_device": {
+      "mobile": 123,
+      "desktop": 217,
+      "tablet": 17
+    },
+    "funnel": {
+      "add_to_cart": 1192,
+      "begin_checkout": 575,
+      "add_payment": 471,
+      "purchase": 426
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201105",
+    "date_iso": "2020-11-05",
+    "day_of_week": "Thursday",
+    "sessions": 12962,
+    "conversions": 411,
+    "conversion_rate": 3.17,
+    "revenue": 18084.36,
+    "aov": 44.0,
+    "sessions_by_source": {
+      "organic": 4536,
+      "direct": 3240,
+      "paid": 3240,
+      "social": 1296,
+      "referral": 648
+    },
+    "conversions_by_source": {
+      "organic": 147,
+      "direct": 151,
+      "paid": 82,
+      "social": 18,
+      "referral": 13
+    },
+    "sessions_by_device": {
+      "mobile": 7129,
+      "desktop": 5184,
+      "tablet": 648
+    },
+    "conversions_by_device": {
+      "mobile": 117,
+      "desktop": 206,
+      "tablet": 14
+    },
+    "funnel": {
+      "add_to_cart": 1150,
+      "begin_checkout": 554,
+      "add_payment": 454,
+      "purchase": 411
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201106",
+    "date_iso": "2020-11-06",
+    "day_of_week": "Friday",
+    "sessions": 15207,
+    "conversions": 483,
+    "conversion_rate": 3.18,
+    "revenue": 21809.2,
+    "aov": 45.15,
+    "sessions_by_source": {
+      "organic": 5322,
+      "direct": 3801,
+      "paid": 3801,
+      "social": 1520,
+      "referral": 760
+    },
+    "conversions_by_source": {
+      "organic": 181,
+      "direct": 159,
+      "paid": 103,
+      "social": 23,
+      "referral": 17
+    },
+    "sessions_by_device": {
+      "mobile": 8363,
+      "desktop": 6082,
+      "tablet": 760
+    },
+    "conversions_by_device": {
+      "mobile": 156,
+      "desktop": 233,
+      "tablet": 19
+    },
+    "funnel": {
+      "add_to_cart": 1352,
+      "begin_checkout": 652,
+      "add_payment": 534,
+      "purchase": 483
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201107",
+    "date_iso": "2020-11-07",
+    "day_of_week": "Saturday",
+    "sessions": 9002,
+    "conversions": 284,
+    "conversion_rate": 3.15,
+    "revenue": 12433.72,
+    "aov": 43.78,
+    "sessions_by_source": {
+      "organic": 3150,
+      "direct": 2250,
+      "paid": 2250,
+      "social": 900,
+      "referral": 450
+    },
+    "conversions_by_source": {
+      "organic": 94,
+      "direct": 98,
+      "paid": 69,
+      "social": 13,
+      "referral": 10
+    },
+    "sessions_by_device": {
+      "mobile": 4951,
+      "desktop": 3600,
+      "tablet": 450
+    },
+    "conversions_by_device": {
+      "mobile": 92,
+      "desktop": 161,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 795,
+      "begin_checkout": 383,
+      "add_payment": 314,
+      "purchase": 284
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201108",
+    "date_iso": "2020-11-08",
+    "day_of_week": "Sunday",
+    "sessions": 8131,
+    "conversions": 258,
+    "conversion_rate": 3.17,
+    "revenue": 12056.62,
+    "aov": 46.73,
+    "sessions_by_source": {
+      "organic": 2845,
+      "direct": 2032,
+      "paid": 2032,
+      "social": 813,
+      "referral": 406
+    },
+    "conversions_by_source": {
+      "organic": 96,
+      "direct": 89,
+      "paid": 51,
+      "social": 13,
+      "referral": 9
+    },
+    "sessions_by_device": {
+      "mobile": 4472,
+      "desktop": 3252,
+      "tablet": 406
+    },
+    "conversions_by_device": {
+      "mobile": 84,
+      "desktop": 128,
+      "tablet": 10
+    },
+    "funnel": {
+      "add_to_cart": 722,
+      "begin_checkout": 348,
+      "add_payment": 285,
+      "purchase": 258
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201109",
+    "date_iso": "2020-11-09",
+    "day_of_week": "Monday",
+    "sessions": 15266,
+    "conversions": 471,
+    "conversion_rate": 3.09,
+    "revenue": 20600.1,
+    "aov": 43.74,
+    "sessions_by_source": {
+      "organic": 5343,
+      "direct": 3816,
+      "paid": 3816,
+      "social": 1526,
+      "referral": 763
+    },
+    "conversions_by_source": {
+      "organic": 169,
+      "direct": 163,
+      "paid": 101,
+      "social": 23,
+      "referral": 15
+    },
+    "sessions_by_device": {
+      "mobile": 8396,
+      "desktop": 6106,
+      "tablet": 763
+    },
+    "conversions_by_device": {
+      "mobile": 153,
+      "desktop": 276,
+      "tablet": 18
+    },
+    "funnel": {
+      "add_to_cart": 1318,
+      "begin_checkout": 635,
+      "add_payment": 520,
+      "purchase": 471
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201110",
+    "date_iso": "2020-11-10",
+    "day_of_week": "Tuesday",
+    "sessions": 11133,
+    "conversions": 335,
+    "conversion_rate": 3.01,
+    "revenue": 14896.54,
+    "aov": 44.47,
+    "sessions_by_source": {
+      "organic": 3896,
+      "direct": 2783,
+      "paid": 2783,
+      "social": 1113,
+      "referral": 556
+    },
+    "conversions_by_source": {
+      "organic": 124,
+      "direct": 114,
+      "paid": 70,
+      "social": 15,
+      "referral": 12
+    },
+    "sessions_by_device": {
+      "mobile": 6123,
+      "desktop": 4453,
+      "tablet": 556
+    },
+    "conversions_by_device": {
+      "mobile": 116,
+      "desktop": 184,
+      "tablet": 12
+    },
+    "funnel": {
+      "add_to_cart": 937,
+      "begin_checkout": 452,
+      "add_payment": 370,
+      "purchase": 335
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201111",
+    "date_iso": "2020-11-11",
+    "day_of_week": "Wednesday",
+    "sessions": 13834,
+    "conversions": 461,
+    "conversion_rate": 3.33,
+    "revenue": 21037.43,
+    "aov": 45.63,
+    "sessions_by_source": {
+      "organic": 4841,
+      "direct": 3458,
+      "paid": 3458,
+      "social": 1383,
+      "referral": 691
+    },
+    "conversions_by_source": {
+      "organic": 155,
+      "direct": 170,
+      "paid": 103,
+      "social": 18,
+      "referral": 15
+    },
+    "sessions_by_device": {
+      "mobile": 7608,
+      "desktop": 5533,
+      "tablet": 691
+    },
+    "conversions_by_device": {
+      "mobile": 141,
+      "desktop": 234,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 1290,
+      "begin_checkout": 622,
+      "add_payment": 510,
+      "purchase": 461
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201112",
+    "date_iso": "2020-11-12",
+    "day_of_week": "Thursday",
+    "sessions": 10913,
+    "conversions": 328,
+    "conversion_rate": 3.01,
+    "revenue": 14179.06,
+    "aov": 43.23,
+    "sessions_by_source": {
+      "organic": 3819,
+      "direct": 2728,
+      "paid": 2728,
+      "social": 1091,
+      "referral": 545
+    },
+    "conversions_by_source": {
+      "organic": 117,
+      "direct": 114,
+      "paid": 68,
+      "social": 17,
+      "referral": 12
+    },
+    "sessions_by_device": {
+      "mobile": 6002,
+      "desktop": 4365,
+      "tablet": 545
+    },
+    "conversions_by_device": {
+      "mobile": 118,
+      "desktop": 192,
+      "tablet": 13
+    },
+    "funnel": {
+      "add_to_cart": 918,
+      "begin_checkout": 442,
+      "add_payment": 362,
+      "purchase": 328
+    },
+    "cart_abandonment_rate": 51.9,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201113",
+    "date_iso": "2020-11-13",
+    "day_of_week": "Friday",
+    "sessions": 15122,
+    "conversions": 482,
+    "conversion_rate": 3.19,
+    "revenue": 20606.74,
+    "aov": 42.75,
+    "sessions_by_source": {
+      "organic": 5292,
+      "direct": 3780,
+      "paid": 3780,
+      "social": 1512,
+      "referral": 756
+    },
+    "conversions_by_source": {
+      "organic": 162,
+      "direct": 174,
+      "paid": 108,
+      "social": 21,
+      "referral": 17
+    },
+    "sessions_by_device": {
+      "mobile": 8317,
+      "desktop": 6048,
+      "tablet": 756
+    },
+    "conversions_by_device": {
+      "mobile": 150,
+      "desktop": 268,
+      "tablet": 19
+    },
+    "funnel": {
+      "add_to_cart": 1349,
+      "begin_checkout": 650,
+      "add_payment": 533,
+      "purchase": 482
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201114",
+    "date_iso": "2020-11-14",
+    "day_of_week": "Saturday",
+    "sessions": 9327,
+    "conversions": 288,
+    "conversion_rate": 3.09,
+    "revenue": 12414.07,
+    "aov": 43.1,
+    "sessions_by_source": {
+      "organic": 3264,
+      "direct": 2331,
+      "paid": 2331,
+      "social": 932,
+      "referral": 466
+    },
+    "conversions_by_source": {
+      "organic": 104,
+      "direct": 96,
+      "paid": 63,
+      "social": 15,
+      "referral": 10
+    },
+    "sessions_by_device": {
+      "mobile": 5129,
+      "desktop": 3730,
+      "tablet": 466
+    },
+    "conversions_by_device": {
+      "mobile": 87,
+      "desktop": 148,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 806,
+      "begin_checkout": 388,
+      "add_payment": 318,
+      "purchase": 288
+    },
+    "cart_abandonment_rate": 51.9,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201115",
+    "date_iso": "2020-11-15",
+    "day_of_week": "Sunday",
+    "sessions": 10997,
+    "conversions": 343,
+    "conversion_rate": 3.12,
+    "revenue": 16009.85,
+    "aov": 46.68,
+    "sessions_by_source": {
+      "organic": 3848,
+      "direct": 2749,
+      "paid": 2749,
+      "social": 1099,
+      "referral": 549
+    },
+    "conversions_by_source": {
+      "organic": 122,
+      "direct": 113,
+      "paid": 80,
+      "social": 17,
+      "referral": 11
+    },
+    "sessions_by_device": {
+      "mobile": 6048,
+      "desktop": 4398,
+      "tablet": 549
+    },
+    "conversions_by_device": {
+      "mobile": 108,
+      "desktop": 186,
+      "tablet": 13
+    },
+    "funnel": {
+      "add_to_cart": 960,
+      "begin_checkout": 463,
+      "add_payment": 379,
+      "purchase": 343
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201116",
+    "date_iso": "2020-11-16",
+    "day_of_week": "Monday",
+    "sessions": 13466,
+    "conversions": 462,
+    "conversion_rate": 3.43,
+    "revenue": 21620.8,
+    "aov": 46.8,
+    "sessions_by_source": {
+      "organic": 4713,
+      "direct": 3366,
+      "paid": 3366,
+      "social": 1346,
+      "referral": 673
+    },
+    "conversions_by_source": {
+      "organic": 164,
+      "direct": 164,
+      "paid": 99,
+      "social": 20,
+      "referral": 15
+    },
+    "sessions_by_device": {
+      "mobile": 7406,
+      "desktop": 5386,
+      "tablet": 673
+    },
+    "conversions_by_device": {
+      "mobile": 130,
+      "desktop": 233,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 1293,
+      "begin_checkout": 623,
+      "add_payment": 510,
+      "purchase": 462
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201117",
+    "date_iso": "2020-11-17",
+    "day_of_week": "Tuesday",
+    "sessions": 13698,
+    "conversions": 412,
+    "conversion_rate": 3.01,
+    "revenue": 18037.46,
+    "aov": 43.78,
+    "sessions_by_source": {
+      "organic": 4794,
+      "direct": 3424,
+      "paid": 3424,
+      "social": 1369,
+      "referral": 684
+    },
+    "conversions_by_source": {
+      "organic": 141,
+      "direct": 145,
+      "paid": 92,
+      "social": 20,
+      "referral": 14
+    },
+    "sessions_by_device": {
+      "mobile": 7533,
+      "desktop": 5479,
+      "tablet": 684
+    },
+    "conversions_by_device": {
+      "mobile": 128,
+      "desktop": 210,
+      "tablet": 17
+    },
+    "funnel": {
+      "add_to_cart": 1153,
+      "begin_checkout": 556,
+      "add_payment": 455,
+      "purchase": 412
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201118",
+    "date_iso": "2020-11-18",
+    "day_of_week": "Wednesday",
+    "sessions": 10257,
+    "conversions": 321,
+    "conversion_rate": 3.13,
+    "revenue": 14405.52,
+    "aov": 44.88,
+    "sessions_by_source": {
+      "organic": 3589,
+      "direct": 2564,
+      "paid": 2564,
+      "social": 1025,
+      "referral": 512
+    },
+    "conversions_by_source": {
+      "organic": 123,
+      "direct": 105,
+      "paid": 68,
+      "social": 15,
+      "referral": 10
+    },
+    "sessions_by_device": {
+      "mobile": 5641,
+      "desktop": 4102,
+      "tablet": 512
+    },
+    "conversions_by_device": {
+      "mobile": 94,
+      "desktop": 187,
+      "tablet": 12
+    },
+    "funnel": {
+      "add_to_cart": 898,
+      "begin_checkout": 433,
+      "add_payment": 355,
+      "purchase": 321
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201119",
+    "date_iso": "2020-11-19",
+    "day_of_week": "Thursday",
+    "sessions": 13874,
+    "conversions": 434,
+    "conversion_rate": 3.13,
+    "revenue": 20475.57,
+    "aov": 47.18,
+    "sessions_by_source": {
+      "organic": 4855,
+      "direct": 3468,
+      "paid": 3468,
+      "social": 1387,
+      "referral": 693
+    },
+    "conversions_by_source": {
+      "organic": 164,
+      "direct": 146,
+      "paid": 89,
+      "social": 20,
+      "referral": 15
+    },
+    "sessions_by_device": {
+      "mobile": 7630,
+      "desktop": 5549,
+      "tablet": 693
+    },
+    "conversions_by_device": {
+      "mobile": 136,
+      "desktop": 243,
+      "tablet": 17
+    },
+    "funnel": {
+      "add_to_cart": 1215,
+      "begin_checkout": 585,
+      "add_payment": 479,
+      "purchase": 434
+    },
+    "cart_abandonment_rate": 51.9,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201120",
+    "date_iso": "2020-11-20",
+    "day_of_week": "Friday",
+    "sessions": 10806,
+    "conversions": 342,
+    "conversion_rate": 3.16,
+    "revenue": 15332.48,
+    "aov": 44.83,
+    "sessions_by_source": {
+      "organic": 3782,
+      "direct": 2701,
+      "paid": 2701,
+      "social": 1080,
+      "referral": 540
+    },
+    "conversions_by_source": {
+      "organic": 110,
+      "direct": 127,
+      "paid": 80,
+      "social": 14,
+      "referral": 11
+    },
+    "sessions_by_device": {
+      "mobile": 5943,
+      "desktop": 4322,
+      "tablet": 540
+    },
+    "conversions_by_device": {
+      "mobile": 107,
+      "desktop": 168,
+      "tablet": 12
+    },
+    "funnel": {
+      "add_to_cart": 957,
+      "begin_checkout": 461,
+      "add_payment": 378,
+      "purchase": 342
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201121",
+    "date_iso": "2020-11-21",
+    "day_of_week": "Saturday",
+    "sessions": 11581,
+    "conversions": 382,
+    "conversion_rate": 3.3,
+    "revenue": 17922.92,
+    "aov": 46.92,
+    "sessions_by_source": {
+      "organic": 4053,
+      "direct": 2895,
+      "paid": 2895,
+      "social": 1158,
+      "referral": 579
+    },
+    "conversions_by_source": {
+      "organic": 140,
+      "direct": 128,
+      "paid": 86,
+      "social": 17,
+      "referral": 11
+    },
+    "sessions_by_device": {
+      "mobile": 6369,
+      "desktop": 4632,
+      "tablet": 579
+    },
+    "conversions_by_device": {
+      "mobile": 126,
+      "desktop": 207,
+      "tablet": 15
+    },
+    "funnel": {
+      "add_to_cart": 1069,
+      "begin_checkout": 515,
+      "add_payment": 422,
+      "purchase": 382
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.2
+  },
+  {
+    "date": "20201122",
+    "date_iso": "2020-11-22",
+    "day_of_week": "Sunday",
+    "sessions": 11476,
+    "conversions": 358,
+    "conversion_rate": 3.12,
+    "revenue": 16797.12,
+    "aov": 46.92,
+    "sessions_by_source": {
+      "organic": 4016,
+      "direct": 2869,
+      "paid": 2869,
+      "social": 1147,
+      "referral": 573
+    },
+    "conversions_by_source": {
+      "organic": 121,
+      "direct": 126,
+      "paid": 80,
+      "social": 18,
+      "referral": 13
+    },
+    "sessions_by_device": {
+      "mobile": 6311,
+      "desktop": 4590,
+      "tablet": 573
+    },
+    "conversions_by_device": {
+      "mobile": 105,
+      "desktop": 173,
+      "tablet": 14
+    },
+    "funnel": {
+      "add_to_cart": 1002,
+      "begin_checkout": 483,
+      "add_payment": 396,
+      "purchase": 358
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201123",
+    "date_iso": "2020-11-23",
+    "day_of_week": "Monday",
+    "sessions": 13727,
+    "conversions": 443,
+    "conversion_rate": 3.23,
+    "revenue": 19054.84,
+    "aov": 43.01,
+    "sessions_by_source": {
+      "organic": 4804,
+      "direct": 3431,
+      "paid": 3431,
+      "social": 1372,
+      "referral": 686
+    },
+    "conversions_by_source": {
+      "organic": 147,
+      "direct": 160,
+      "paid": 100,
+      "social": 21,
+      "referral": 15
+    },
+    "sessions_by_device": {
+      "mobile": 7549,
+      "desktop": 5490,
+      "tablet": 686
+    },
+    "conversions_by_device": {
+      "mobile": 135,
+      "desktop": 216,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 1240,
+      "begin_checkout": 598,
+      "add_payment": 490,
+      "purchase": 443
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201124",
+    "date_iso": "2020-11-24",
+    "day_of_week": "Tuesday",
+    "sessions": 14441,
+    "conversions": 432,
+    "conversion_rate": 2.99,
+    "revenue": 20123.01,
+    "aov": 46.58,
+    "sessions_by_source": {
+      "organic": 5054,
+      "direct": 3610,
+      "paid": 3610,
+      "social": 1444,
+      "referral": 722
+    },
+    "conversions_by_source": {
+      "organic": 147,
+      "direct": 156,
+      "paid": 91,
+      "social": 21,
+      "referral": 17
+    },
+    "sessions_by_device": {
+      "mobile": 7942,
+      "desktop": 5776,
+      "tablet": 722
+    },
+    "conversions_by_device": {
+      "mobile": 143,
+      "desktop": 221,
+      "tablet": 18
+    },
+    "funnel": {
+      "add_to_cart": 1209,
+      "begin_checkout": 583,
+      "add_payment": 478,
+      "purchase": 432
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201125",
+    "date_iso": "2020-11-25",
+    "day_of_week": "Wednesday",
+    "sessions": 10561,
+    "conversions": 338,
+    "conversion_rate": 3.2,
+    "revenue": 15087.14,
+    "aov": 44.64,
+    "sessions_by_source": {
+      "organic": 3696,
+      "direct": 2640,
+      "paid": 2640,
+      "social": 1056,
+      "referral": 528
+    },
+    "conversions_by_source": {
+      "organic": 120,
+      "direct": 122,
+      "paid": 70,
+      "social": 14,
+      "referral": 12
+    },
+    "sessions_by_device": {
+      "mobile": 5808,
+      "desktop": 4224,
+      "tablet": 528
+    },
+    "conversions_by_device": {
+      "mobile": 99,
+      "desktop": 180,
+      "tablet": 13
+    },
+    "funnel": {
+      "add_to_cart": 946,
+      "begin_checkout": 456,
+      "add_payment": 373,
+      "purchase": 338
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201126",
+    "date_iso": "2020-11-26",
+    "day_of_week": "Thursday",
+    "sessions": 18000,
+    "conversions": 588,
+    "conversion_rate": 3.27,
+    "revenue": 25930.79,
+    "aov": 44.1,
+    "sessions_by_source": {
+      "organic": 6300,
+      "direct": 4500,
+      "paid": 4500,
+      "social": 1800,
+      "referral": 900
+    },
+    "conversions_by_source": {
+      "organic": 204,
+      "direct": 203,
+      "paid": 136,
+      "social": 25,
+      "referral": 20
+    },
+    "sessions_by_device": {
+      "mobile": 9900,
+      "desktop": 7200,
+      "tablet": 900
+    },
+    "conversions_by_device": {
+      "mobile": 168,
+      "desktop": 296,
+      "tablet": 23
+    },
+    "funnel": {
+      "add_to_cart": 1646,
+      "begin_checkout": 793,
+      "add_payment": 650,
+      "purchase": 588
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201127",
+    "date_iso": "2020-11-27",
+    "day_of_week": "Friday",
+    "sessions": 45000,
+    "conversions": 1424,
+    "conversion_rate": 3.16,
+    "revenue": 62575.4,
+    "aov": 43.94,
+    "sessions_by_source": {
+      "organic": 15749,
+      "direct": 11250,
+      "paid": 11250,
+      "social": 4500,
+      "referral": 2250
+    },
+    "conversions_by_source": {
+      "organic": 485,
+      "direct": 531,
+      "paid": 288,
+      "social": 66,
+      "referral": 54
+    },
+    "sessions_by_device": {
+      "mobile": 24750,
+      "desktop": 18000,
+      "tablet": 2250
+    },
+    "conversions_by_device": {
+      "mobile": 489,
+      "desktop": 691,
+      "tablet": 53
+    },
+    "funnel": {
+      "add_to_cart": 3987,
+      "begin_checkout": 1922,
+      "add_payment": 1576,
+      "purchase": 1424
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201128",
+    "date_iso": "2020-11-28",
+    "day_of_week": "Saturday",
+    "sessions": 11822,
+    "conversions": 355,
+    "conversion_rate": 3.0,
+    "revenue": 16465.59,
+    "aov": 46.38,
+    "sessions_by_source": {
+      "organic": 4137,
+      "direct": 2955,
+      "paid": 2955,
+      "social": 1182,
+      "referral": 591
+    },
+    "conversions_by_source": {
+      "organic": 128,
+      "direct": 121,
+      "paid": 78,
+      "social": 16,
+      "referral": 12
+    },
+    "sessions_by_device": {
+      "mobile": 6502,
+      "desktop": 4728,
+      "tablet": 591
+    },
+    "conversions_by_device": {
+      "mobile": 118,
+      "desktop": 190,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 993,
+      "begin_checkout": 479,
+      "add_payment": 392,
+      "purchase": 355
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201129",
+    "date_iso": "2020-11-29",
+    "day_of_week": "Sunday",
+    "sessions": 10166,
+    "conversions": 318,
+    "conversion_rate": 3.13,
+    "revenue": 14386.16,
+    "aov": 45.24,
+    "sessions_by_source": {
+      "organic": 3558,
+      "direct": 2541,
+      "paid": 2541,
+      "social": 1016,
+      "referral": 508
+    },
+    "conversions_by_source": {
+      "organic": 102,
+      "direct": 121,
+      "paid": 68,
+      "social": 15,
+      "referral": 12
+    },
+    "sessions_by_device": {
+      "mobile": 5591,
+      "desktop": 4066,
+      "tablet": 508
+    },
+    "conversions_by_device": {
+      "mobile": 93,
+      "desktop": 157,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 890,
+      "begin_checkout": 429,
+      "add_payment": 351,
+      "purchase": 318
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201130",
+    "date_iso": "2020-11-30",
+    "day_of_week": "Monday",
+    "sessions": 52000,
+    "conversions": 1662,
+    "conversion_rate": 3.2,
+    "revenue": 77378.51,
+    "aov": 46.56,
+    "sessions_by_source": {
+      "organic": 18200,
+      "direct": 13000,
+      "paid": 13000,
+      "social": 5200,
+      "referral": 2600
+    },
+    "conversions_by_source": {
+      "organic": 555,
+      "direct": 597,
+      "paid": 379,
+      "social": 73,
+      "referral": 58
+    },
+    "sessions_by_device": {
+      "mobile": 28600,
+      "desktop": 20800,
+      "tablet": 2600
+    },
+    "conversions_by_device": {
+      "mobile": 490,
+      "desktop": 871,
+      "tablet": 70
+    },
+    "funnel": {
+      "add_to_cart": 4653,
+      "begin_checkout": 2243,
+      "add_payment": 1839,
+      "purchase": 1662
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 74.1
+  },
+  {
+    "date": "20201201",
+    "date_iso": "2020-12-01",
+    "day_of_week": "Tuesday",
+    "sessions": 10756,
+    "conversions": 259,
+    "conversion_rate": 2.41,
+    "revenue": 14537.97,
+    "aov": 56.13,
+    "sessions_by_source": {
+      "organic": 3226,
+      "direct": 2151,
+      "paid": 2151,
+      "social": 2151,
+      "referral": 1075
+    },
+    "conversions_by_source": {
+      "organic": 92,
+      "direct": 91,
+      "paid": 43,
+      "social": 16,
+      "referral": 17
+    },
+    "sessions_by_device": {
+      "mobile": 6991,
+      "desktop": 3226,
+      "tablet": 537
+    },
+    "conversions_by_device": {
+      "mobile": 116,
+      "desktop": 107,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 725,
+      "begin_checkout": 349,
+      "add_payment": 251,
+      "purchase": 230
+    },
+    "cart_abandonment_rate": 51.9,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201202",
+    "date_iso": "2020-12-02",
+    "day_of_week": "Wednesday",
+    "sessions": 14594,
+    "conversions": 336,
+    "conversion_rate": 2.3,
+    "revenue": 17791.52,
+    "aov": 52.95,
+    "sessions_by_source": {
+      "organic": 4378,
+      "direct": 2918,
+      "paid": 2918,
+      "social": 2918,
+      "referral": 1459
+    },
+    "conversions_by_source": {
+      "organic": 110,
+      "direct": 106,
+      "paid": 69,
+      "social": 25,
+      "referral": 26
+    },
+    "sessions_by_device": {
+      "mobile": 9486,
+      "desktop": 4378,
+      "tablet": 729
+    },
+    "conversions_by_device": {
+      "mobile": 154,
+      "desktop": 158,
+      "tablet": 13
+    },
+    "funnel": {
+      "add_to_cart": 940,
+      "begin_checkout": 453,
+      "add_payment": 326,
+      "purchase": 299
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201203",
+    "date_iso": "2020-12-03",
+    "day_of_week": "Thursday",
+    "sessions": 12525,
+    "conversions": 309,
+    "conversion_rate": 2.47,
+    "revenue": 17096.77,
+    "aov": 55.33,
+    "sessions_by_source": {
+      "organic": 3757,
+      "direct": 2505,
+      "paid": 2505,
+      "social": 2505,
+      "referral": 1252
+    },
+    "conversions_by_source": {
+      "organic": 102,
+      "direct": 108,
+      "paid": 60,
+      "social": 18,
+      "referral": 21
+    },
+    "sessions_by_device": {
+      "mobile": 8141,
+      "desktop": 3757,
+      "tablet": 626
+    },
+    "conversions_by_device": {
+      "mobile": 128,
+      "desktop": 138,
+      "tablet": 12
+    },
+    "funnel": {
+      "add_to_cart": 865,
+      "begin_checkout": 417,
+      "add_payment": 300,
+      "purchase": 276
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.2
+  },
+  {
+    "date": "20201204",
+    "date_iso": "2020-12-04",
+    "day_of_week": "Friday",
+    "sessions": 13329,
+    "conversions": 338,
+    "conversion_rate": 2.54,
+    "revenue": 17993.93,
+    "aov": 53.24,
+    "sessions_by_source": {
+      "organic": 3998,
+      "direct": 2665,
+      "paid": 2665,
+      "social": 2665,
+      "referral": 1332
+    },
+    "conversions_by_source": {
+      "organic": 122,
+      "direct": 111,
+      "paid": 63,
+      "social": 20,
+      "referral": 22
+    },
+    "sessions_by_device": {
+      "mobile": 8663,
+      "desktop": 3998,
+      "tablet": 666
+    },
+    "conversions_by_device": {
+      "mobile": 140,
+      "desktop": 133,
+      "tablet": 13
+    },
+    "funnel": {
+      "add_to_cart": 946,
+      "begin_checkout": 456,
+      "add_payment": 328,
+      "purchase": 301
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201205",
+    "date_iso": "2020-12-05",
+    "day_of_week": "Saturday",
+    "sessions": 11786,
+    "conversions": 293,
+    "conversion_rate": 2.49,
+    "revenue": 16714.75,
+    "aov": 57.05,
+    "sessions_by_source": {
+      "organic": 3535,
+      "direct": 2357,
+      "paid": 2357,
+      "social": 2357,
+      "referral": 1178
+    },
+    "conversions_by_source": {
+      "organic": 95,
+      "direct": 102,
+      "paid": 54,
+      "social": 20,
+      "referral": 22
+    },
+    "sessions_by_device": {
+      "mobile": 7660,
+      "desktop": 3535,
+      "tablet": 589
+    },
+    "conversions_by_device": {
+      "mobile": 111,
+      "desktop": 133,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 820,
+      "begin_checkout": 395,
+      "add_payment": 284,
+      "purchase": 261
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201206",
+    "date_iso": "2020-12-06",
+    "day_of_week": "Sunday",
+    "sessions": 11516,
+    "conversions": 275,
+    "conversion_rate": 2.39,
+    "revenue": 14971.43,
+    "aov": 54.44,
+    "sessions_by_source": {
+      "organic": 3454,
+      "direct": 2303,
+      "paid": 2303,
+      "social": 2303,
+      "referral": 1151
+    },
+    "conversions_by_source": {
+      "organic": 96,
+      "direct": 86,
+      "paid": 54,
+      "social": 17,
+      "referral": 22
+    },
+    "sessions_by_device": {
+      "mobile": 7485,
+      "desktop": 3454,
+      "tablet": 575
+    },
+    "conversions_by_device": {
+      "mobile": 122,
+      "desktop": 116,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 770,
+      "begin_checkout": 371,
+      "add_payment": 267,
+      "purchase": 245
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201207",
+    "date_iso": "2020-12-07",
+    "day_of_week": "Monday",
+    "sessions": 12282,
+    "conversions": 309,
+    "conversion_rate": 2.52,
+    "revenue": 16341.27,
+    "aov": 52.88,
+    "sessions_by_source": {
+      "organic": 3684,
+      "direct": 2456,
+      "paid": 2456,
+      "social": 2456,
+      "referral": 1228
+    },
+    "conversions_by_source": {
+      "organic": 110,
+      "direct": 107,
+      "paid": 51,
+      "social": 20,
+      "referral": 21
+    },
+    "sessions_by_device": {
+      "mobile": 7983,
+      "desktop": 3684,
+      "tablet": 614
+    },
+    "conversions_by_device": {
+      "mobile": 133,
+      "desktop": 131,
+      "tablet": 13
+    },
+    "funnel": {
+      "add_to_cart": 865,
+      "begin_checkout": 417,
+      "add_payment": 300,
+      "purchase": 276
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.2
+  },
+  {
+    "date": "20201208",
+    "date_iso": "2020-12-08",
+    "day_of_week": "Tuesday",
+    "sessions": 12139,
+    "conversions": 289,
+    "conversion_rate": 2.38,
+    "revenue": 15913.16,
+    "aov": 55.06,
+    "sessions_by_source": {
+      "organic": 3641,
+      "direct": 2427,
+      "paid": 2427,
+      "social": 2427,
+      "referral": 1213
+    },
+    "conversions_by_source": {
+      "organic": 95,
+      "direct": 106,
+      "paid": 50,
+      "social": 17,
+      "referral": 21
+    },
+    "sessions_by_device": {
+      "mobile": 7890,
+      "desktop": 3641,
+      "tablet": 606
+    },
+    "conversions_by_device": {
+      "mobile": 125,
+      "desktop": 124,
+      "tablet": 12
+    },
+    "funnel": {
+      "add_to_cart": 809,
+      "begin_checkout": 390,
+      "add_payment": 280,
+      "purchase": 257
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201209",
+    "date_iso": "2020-12-09",
+    "day_of_week": "Wednesday",
+    "sessions": 13155,
+    "conversions": 312,
+    "conversion_rate": 2.37,
+    "revenue": 17566.76,
+    "aov": 56.3,
+    "sessions_by_source": {
+      "organic": 3946,
+      "direct": 2631,
+      "paid": 2631,
+      "social": 2631,
+      "referral": 1315
+    },
+    "conversions_by_source": {
+      "organic": 119,
+      "direct": 98,
+      "paid": 52,
+      "social": 20,
+      "referral": 23
+    },
+    "sessions_by_device": {
+      "mobile": 8550,
+      "desktop": 3946,
+      "tablet": 657
+    },
+    "conversions_by_device": {
+      "mobile": 138,
+      "desktop": 145,
+      "tablet": 14
+    },
+    "funnel": {
+      "add_to_cart": 873,
+      "begin_checkout": 421,
+      "add_payment": 303,
+      "purchase": 278
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201210",
+    "date_iso": "2020-12-10",
+    "day_of_week": "Thursday",
+    "sessions": 11614,
+    "conversions": 267,
+    "conversion_rate": 2.3,
+    "revenue": 14404.93,
+    "aov": 53.95,
+    "sessions_by_source": {
+      "organic": 3484,
+      "direct": 2322,
+      "paid": 2322,
+      "social": 2322,
+      "referral": 1161
+    },
+    "conversions_by_source": {
+      "organic": 94,
+      "direct": 84,
+      "paid": 52,
+      "social": 17,
+      "referral": 20
+    },
+    "sessions_by_device": {
+      "mobile": 7549,
+      "desktop": 3484,
+      "tablet": 580
+    },
+    "conversions_by_device": {
+      "mobile": 123,
+      "desktop": 129,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 747,
+      "begin_checkout": 360,
+      "add_payment": 259,
+      "purchase": 238
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201211",
+    "date_iso": "2020-12-11",
+    "day_of_week": "Friday",
+    "sessions": 13345,
+    "conversions": 321,
+    "conversion_rate": 2.41,
+    "revenue": 17777.01,
+    "aov": 55.38,
+    "sessions_by_source": {
+      "organic": 4003,
+      "direct": 2669,
+      "paid": 2669,
+      "social": 2669,
+      "referral": 1334
+    },
+    "conversions_by_source": {
+      "organic": 108,
+      "direct": 110,
+      "paid": 59,
+      "social": 20,
+      "referral": 24
+    },
+    "sessions_by_device": {
+      "mobile": 8674,
+      "desktop": 4003,
+      "tablet": 667
+    },
+    "conversions_by_device": {
+      "mobile": 129,
+      "desktop": 149,
+      "tablet": 12
+    },
+    "funnel": {
+      "add_to_cart": 898,
+      "begin_checkout": 433,
+      "add_payment": 311,
+      "purchase": 286
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201212",
+    "date_iso": "2020-12-12",
+    "day_of_week": "Saturday",
+    "sessions": 9663,
+    "conversions": 222,
+    "conversion_rate": 2.3,
+    "revenue": 11860.43,
+    "aov": 53.43,
+    "sessions_by_source": {
+      "organic": 2898,
+      "direct": 1932,
+      "paid": 1932,
+      "social": 1932,
+      "referral": 966
+    },
+    "conversions_by_source": {
+      "organic": 81,
+      "direct": 69,
+      "paid": 40,
+      "social": 15,
+      "referral": 17
+    },
+    "sessions_by_device": {
+      "mobile": 6280,
+      "desktop": 2898,
+      "tablet": 483
+    },
+    "conversions_by_device": {
+      "mobile": 98,
+      "desktop": 102,
+      "tablet": 9
+    },
+    "funnel": {
+      "add_to_cart": 621,
+      "begin_checkout": 299,
+      "add_payment": 215,
+      "purchase": 197
+    },
+    "cart_abandonment_rate": 51.9,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201213",
+    "date_iso": "2020-12-13",
+    "day_of_week": "Sunday",
+    "sessions": 9938,
+    "conversions": 252,
+    "conversion_rate": 2.54,
+    "revenue": 14486.47,
+    "aov": 57.49,
+    "sessions_by_source": {
+      "organic": 2981,
+      "direct": 1987,
+      "paid": 1987,
+      "social": 1987,
+      "referral": 993
+    },
+    "conversions_by_source": {
+      "organic": 88,
+      "direct": 86,
+      "paid": 45,
+      "social": 16,
+      "referral": 17
+    },
+    "sessions_by_device": {
+      "mobile": 6459,
+      "desktop": 2981,
+      "tablet": 496
+    },
+    "conversions_by_device": {
+      "mobile": 102,
+      "desktop": 108,
+      "tablet": 9
+    },
+    "funnel": {
+      "add_to_cart": 705,
+      "begin_checkout": 340,
+      "add_payment": 244,
+      "purchase": 224
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201214",
+    "date_iso": "2020-12-14",
+    "day_of_week": "Monday",
+    "sessions": 11924,
+    "conversions": 279,
+    "conversion_rate": 2.34,
+    "revenue": 15213.71,
+    "aov": 54.53,
+    "sessions_by_source": {
+      "organic": 3577,
+      "direct": 2384,
+      "paid": 2384,
+      "social": 2384,
+      "referral": 1192
+    },
+    "conversions_by_source": {
+      "organic": 103,
+      "direct": 90,
+      "paid": 49,
+      "social": 17,
+      "referral": 20
+    },
+    "sessions_by_device": {
+      "mobile": 7750,
+      "desktop": 3577,
+      "tablet": 596
+    },
+    "conversions_by_device": {
+      "mobile": 117,
+      "desktop": 136,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 781,
+      "begin_checkout": 376,
+      "add_payment": 270,
+      "purchase": 248
+    },
+    "cart_abandonment_rate": 51.9,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201215",
+    "date_iso": "2020-12-15",
+    "day_of_week": "Tuesday",
+    "sessions": 15159,
+    "conversions": 368,
+    "conversion_rate": 2.43,
+    "revenue": 21020.18,
+    "aov": 57.12,
+    "sessions_by_source": {
+      "organic": 4547,
+      "direct": 3031,
+      "paid": 3031,
+      "social": 3031,
+      "referral": 1515
+    },
+    "conversions_by_source": {
+      "organic": 129,
+      "direct": 126,
+      "paid": 65,
+      "social": 23,
+      "referral": 25
+    },
+    "sessions_by_device": {
+      "mobile": 9853,
+      "desktop": 4547,
+      "tablet": 757
+    },
+    "conversions_by_device": {
+      "mobile": 156,
+      "desktop": 174,
+      "tablet": 17
+    },
+    "funnel": {
+      "add_to_cart": 1030,
+      "begin_checkout": 496,
+      "add_payment": 357,
+      "purchase": 328
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201216",
+    "date_iso": "2020-12-16",
+    "day_of_week": "Wednesday",
+    "sessions": 13482,
+    "conversions": 326,
+    "conversion_rate": 2.42,
+    "revenue": 17866.61,
+    "aov": 54.81,
+    "sessions_by_source": {
+      "organic": 4044,
+      "direct": 2696,
+      "paid": 2696,
+      "social": 2696,
+      "referral": 1348
+    },
+    "conversions_by_source": {
+      "organic": 106,
+      "direct": 114,
+      "paid": 61,
+      "social": 21,
+      "referral": 24
+    },
+    "sessions_by_device": {
+      "mobile": 8763,
+      "desktop": 4044,
+      "tablet": 674
+    },
+    "conversions_by_device": {
+      "mobile": 144,
+      "desktop": 132,
+      "tablet": 12
+    },
+    "funnel": {
+      "add_to_cart": 912,
+      "begin_checkout": 440,
+      "add_payment": 316,
+      "purchase": 290
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201217",
+    "date_iso": "2020-12-17",
+    "day_of_week": "Thursday",
+    "sessions": 14351,
+    "conversions": 366,
+    "conversion_rate": 2.55,
+    "revenue": 20226.37,
+    "aov": 55.26,
+    "sessions_by_source": {
+      "organic": 4305,
+      "direct": 2870,
+      "paid": 2870,
+      "social": 2870,
+      "referral": 1435
+    },
+    "conversions_by_source": {
+      "organic": 132,
+      "direct": 116,
+      "paid": 68,
+      "social": 24,
+      "referral": 26
+    },
+    "sessions_by_device": {
+      "mobile": 9328,
+      "desktop": 4305,
+      "tablet": 717
+    },
+    "conversions_by_device": {
+      "mobile": 148,
+      "desktop": 153,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 1024,
+      "begin_checkout": 494,
+      "add_payment": 355,
+      "purchase": 326
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201218",
+    "date_iso": "2020-12-18",
+    "day_of_week": "Friday",
+    "sessions": 11303,
+    "conversions": 272,
+    "conversion_rate": 2.41,
+    "revenue": 14622.8,
+    "aov": 53.76,
+    "sessions_by_source": {
+      "organic": 3390,
+      "direct": 2260,
+      "paid": 2260,
+      "social": 2260,
+      "referral": 1130
+    },
+    "conversions_by_source": {
+      "organic": 99,
+      "direct": 89,
+      "paid": 47,
+      "social": 17,
+      "referral": 20
+    },
+    "sessions_by_device": {
+      "mobile": 7346,
+      "desktop": 3390,
+      "tablet": 565
+    },
+    "conversions_by_device": {
+      "mobile": 118,
+      "desktop": 120,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 761,
+      "begin_checkout": 367,
+      "add_payment": 264,
+      "purchase": 242
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201219",
+    "date_iso": "2020-12-19",
+    "day_of_week": "Saturday",
+    "sessions": 8317,
+    "conversions": 196,
+    "conversion_rate": 2.36,
+    "revenue": 10471.64,
+    "aov": 53.43,
+    "sessions_by_source": {
+      "organic": 2495,
+      "direct": 1663,
+      "paid": 1663,
+      "social": 1663,
+      "referral": 831
+    },
+    "conversions_by_source": {
+      "organic": 72,
+      "direct": 62,
+      "paid": 35,
+      "social": 14,
+      "referral": 13
+    },
+    "sessions_by_device": {
+      "mobile": 5406,
+      "desktop": 2495,
+      "tablet": 415
+    },
+    "conversions_by_device": {
+      "mobile": 76,
+      "desktop": 86,
+      "tablet": 7
+    },
+    "funnel": {
+      "add_to_cart": 548,
+      "begin_checkout": 264,
+      "add_payment": 190,
+      "purchase": 174
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201220",
+    "date_iso": "2020-12-20",
+    "day_of_week": "Sunday",
+    "sessions": 9699,
+    "conversions": 229,
+    "conversion_rate": 2.36,
+    "revenue": 13044.3,
+    "aov": 56.96,
+    "sessions_by_source": {
+      "organic": 2909,
+      "direct": 1939,
+      "paid": 1939,
+      "social": 1939,
+      "referral": 969
+    },
+    "conversions_by_source": {
+      "organic": 79,
+      "direct": 78,
+      "paid": 41,
+      "social": 14,
+      "referral": 17
+    },
+    "sessions_by_device": {
+      "mobile": 6304,
+      "desktop": 2909,
+      "tablet": 484
+    },
+    "conversions_by_device": {
+      "mobile": 103,
+      "desktop": 105,
+      "tablet": 10
+    },
+    "funnel": {
+      "add_to_cart": 641,
+      "begin_checkout": 309,
+      "add_payment": 222,
+      "purchase": 204
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201221",
+    "date_iso": "2020-12-21",
+    "day_of_week": "Monday",
+    "sessions": 14716,
+    "conversions": 340,
+    "conversion_rate": 2.31,
+    "revenue": 18786.27,
+    "aov": 55.25,
+    "sessions_by_source": {
+      "organic": 4414,
+      "direct": 2943,
+      "paid": 2943,
+      "social": 2943,
+      "referral": 1471
+    },
+    "conversions_by_source": {
+      "organic": 120,
+      "direct": 106,
+      "paid": 62,
+      "social": 24,
+      "referral": 28
+    },
+    "sessions_by_device": {
+      "mobile": 9565,
+      "desktop": 4414,
+      "tablet": 735
+    },
+    "conversions_by_device": {
+      "mobile": 158,
+      "desktop": 154,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 951,
+      "begin_checkout": 459,
+      "add_payment": 330,
+      "purchase": 303
+    },
+    "cart_abandonment_rate": 51.7,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201222",
+    "date_iso": "2020-12-22",
+    "day_of_week": "Tuesday",
+    "sessions": 14941,
+    "conversions": 365,
+    "conversion_rate": 2.44,
+    "revenue": 20758.57,
+    "aov": 56.87,
+    "sessions_by_source": {
+      "organic": 4482,
+      "direct": 2988,
+      "paid": 2988,
+      "social": 2988,
+      "referral": 1494
+    },
+    "conversions_by_source": {
+      "organic": 135,
+      "direct": 119,
+      "paid": 62,
+      "social": 23,
+      "referral": 26
+    },
+    "sessions_by_device": {
+      "mobile": 9711,
+      "desktop": 4482,
+      "tablet": 747
+    },
+    "conversions_by_device": {
+      "mobile": 153,
+      "desktop": 169,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 1021,
+      "begin_checkout": 492,
+      "add_payment": 354,
+      "purchase": 325
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201223",
+    "date_iso": "2020-12-23",
+    "day_of_week": "Wednesday",
+    "sessions": 11045,
+    "conversions": 278,
+    "conversion_rate": 2.52,
+    "revenue": 14803.36,
+    "aov": 53.25,
+    "sessions_by_source": {
+      "organic": 3313,
+      "direct": 2209,
+      "paid": 2209,
+      "social": 2209,
+      "referral": 1104
+    },
+    "conversions_by_source": {
+      "organic": 101,
+      "direct": 88,
+      "paid": 52,
+      "social": 17,
+      "referral": 20
+    },
+    "sessions_by_device": {
+      "mobile": 7179,
+      "desktop": 3313,
+      "tablet": 552
+    },
+    "conversions_by_device": {
+      "mobile": 100,
+      "desktop": 116,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 778,
+      "begin_checkout": 375,
+      "add_payment": 270,
+      "purchase": 248
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201224",
+    "date_iso": "2020-12-24",
+    "day_of_week": "Thursday",
+    "sessions": 12000,
+    "conversions": 280,
+    "conversion_rate": 2.33,
+    "revenue": 15915.76,
+    "aov": 56.84,
+    "sessions_by_source": {
+      "organic": 3600,
+      "direct": 2400,
+      "paid": 2400,
+      "social": 2400,
+      "referral": 1200
+    },
+    "conversions_by_source": {
+      "organic": 95,
+      "direct": 92,
+      "paid": 52,
+      "social": 18,
+      "referral": 23
+    },
+    "sessions_by_device": {
+      "mobile": 7800,
+      "desktop": 3600,
+      "tablet": 600
+    },
+    "conversions_by_device": {
+      "mobile": 113,
+      "desktop": 139,
+      "tablet": 11
+    },
+    "funnel": {
+      "add_to_cart": 784,
+      "begin_checkout": 378,
+      "add_payment": 272,
+      "purchase": 250
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201225",
+    "date_iso": "2020-12-25",
+    "day_of_week": "Friday",
+    "sessions": 8000,
+    "conversions": 191,
+    "conversion_rate": 2.39,
+    "revenue": 10012.35,
+    "aov": 52.42,
+    "sessions_by_source": {
+      "organic": 2400,
+      "direct": 1600,
+      "paid": 1600,
+      "social": 1600,
+      "referral": 800
+    },
+    "conversions_by_source": {
+      "organic": 66,
+      "direct": 67,
+      "paid": 32,
+      "social": 13,
+      "referral": 13
+    },
+    "sessions_by_device": {
+      "mobile": 5200,
+      "desktop": 2400,
+      "tablet": 400
+    },
+    "conversions_by_device": {
+      "mobile": 72,
+      "desktop": 93,
+      "tablet": 7
+    },
+    "funnel": {
+      "add_to_cart": 534,
+      "begin_checkout": 257,
+      "add_payment": 185,
+      "purchase": 170
+    },
+    "cart_abandonment_rate": 51.9,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201226",
+    "date_iso": "2020-12-26",
+    "day_of_week": "Saturday",
+    "sessions": 9012,
+    "conversions": 201,
+    "conversion_rate": 2.23,
+    "revenue": 11350.06,
+    "aov": 56.47,
+    "sessions_by_source": {
+      "organic": 2703,
+      "direct": 1802,
+      "paid": 1802,
+      "social": 1802,
+      "referral": 901
+    },
+    "conversions_by_source": {
+      "organic": 71,
+      "direct": 65,
+      "paid": 36,
+      "social": 13,
+      "referral": 16
+    },
+    "sessions_by_device": {
+      "mobile": 5857,
+      "desktop": 2703,
+      "tablet": 450
+    },
+    "conversions_by_device": {
+      "mobile": 90,
+      "desktop": 90,
+      "tablet": 9
+    },
+    "funnel": {
+      "add_to_cart": 562,
+      "begin_checkout": 271,
+      "add_payment": 195,
+      "purchase": 179
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  },
+  {
+    "date": "20201227",
+    "date_iso": "2020-12-27",
+    "day_of_week": "Sunday",
+    "sessions": 8687,
+    "conversions": 216,
+    "conversion_rate": 2.49,
+    "revenue": 11970.05,
+    "aov": 55.42,
+    "sessions_by_source": {
+      "organic": 2606,
+      "direct": 1737,
+      "paid": 1737,
+      "social": 1737,
+      "referral": 868
+    },
+    "conversions_by_source": {
+      "organic": 74,
+      "direct": 75,
+      "paid": 39,
+      "social": 14,
+      "referral": 14
+    },
+    "sessions_by_device": {
+      "mobile": 5646,
+      "desktop": 2606,
+      "tablet": 434
+    },
+    "conversions_by_device": {
+      "mobile": 82,
+      "desktop": 94,
+      "tablet": 9
+    },
+    "funnel": {
+      "add_to_cart": 604,
+      "begin_checkout": 291,
+      "add_payment": 209,
+      "purchase": 192
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201228",
+    "date_iso": "2020-12-28",
+    "day_of_week": "Monday",
+    "sessions": 13074,
+    "conversions": 313,
+    "conversion_rate": 2.39,
+    "revenue": 17387.86,
+    "aov": 55.55,
+    "sessions_by_source": {
+      "organic": 3922,
+      "direct": 2614,
+      "paid": 2614,
+      "social": 2614,
+      "referral": 1307
+    },
+    "conversions_by_source": {
+      "organic": 107,
+      "direct": 109,
+      "paid": 52,
+      "social": 21,
+      "referral": 24
+    },
+    "sessions_by_device": {
+      "mobile": 8498,
+      "desktop": 3922,
+      "tablet": 653
+    },
+    "conversions_by_device": {
+      "mobile": 119,
+      "desktop": 147,
+      "tablet": 14
+    },
+    "funnel": {
+      "add_to_cart": 876,
+      "begin_checkout": 422,
+      "add_payment": 303,
+      "purchase": 278
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201229",
+    "date_iso": "2020-12-29",
+    "day_of_week": "Tuesday",
+    "sessions": 10991,
+    "conversions": 266,
+    "conversion_rate": 2.42,
+    "revenue": 14513.05,
+    "aov": 54.56,
+    "sessions_by_source": {
+      "organic": 3297,
+      "direct": 2198,
+      "paid": 2198,
+      "social": 2198,
+      "referral": 1099
+    },
+    "conversions_by_source": {
+      "organic": 97,
+      "direct": 89,
+      "paid": 43,
+      "social": 17,
+      "referral": 20
+    },
+    "sessions_by_device": {
+      "mobile": 7144,
+      "desktop": 3297,
+      "tablet": 549
+    },
+    "conversions_by_device": {
+      "mobile": 99,
+      "desktop": 120,
+      "tablet": 10
+    },
+    "funnel": {
+      "add_to_cart": 744,
+      "begin_checkout": 359,
+      "add_payment": 258,
+      "purchase": 237
+    },
+    "cart_abandonment_rate": 51.7,
+    "checkout_completion_rate": 66.0
+  },
+  {
+    "date": "20201230",
+    "date_iso": "2020-12-30",
+    "day_of_week": "Wednesday",
+    "sessions": 14015,
+    "conversions": 342,
+    "conversion_rate": 2.44,
+    "revenue": 18377.52,
+    "aov": 53.74,
+    "sessions_by_source": {
+      "organic": 4204,
+      "direct": 2803,
+      "paid": 2803,
+      "social": 2803,
+      "referral": 1401
+    },
+    "conversions_by_source": {
+      "organic": 108,
+      "direct": 122,
+      "paid": 63,
+      "social": 23,
+      "referral": 26
+    },
+    "sessions_by_device": {
+      "mobile": 9109,
+      "desktop": 4204,
+      "tablet": 700
+    },
+    "conversions_by_device": {
+      "mobile": 136,
+      "desktop": 156,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 957,
+      "begin_checkout": 461,
+      "add_payment": 331,
+      "purchase": 304
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 65.9
+  },
+  {
+    "date": "20201231",
+    "date_iso": "2020-12-31",
+    "day_of_week": "Thursday",
+    "sessions": 15000,
+    "conversions": 369,
+    "conversion_rate": 2.46,
+    "revenue": 19456.13,
+    "aov": 52.73,
+    "sessions_by_source": {
+      "organic": 4500,
+      "direct": 3000,
+      "paid": 3000,
+      "social": 3000,
+      "referral": 1500
+    },
+    "conversions_by_source": {
+      "organic": 133,
+      "direct": 120,
+      "paid": 65,
+      "social": 23,
+      "referral": 28
+    },
+    "sessions_by_device": {
+      "mobile": 9750,
+      "desktop": 4500,
+      "tablet": 750
+    },
+    "conversions_by_device": {
+      "mobile": 141,
+      "desktop": 171,
+      "tablet": 16
+    },
+    "funnel": {
+      "add_to_cart": 1033,
+      "begin_checkout": 498,
+      "add_payment": 358,
+      "purchase": 329
+    },
+    "cart_abandonment_rate": 51.8,
+    "checkout_completion_rate": 66.1
+  }
+]
