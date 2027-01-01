@@ -24,14 +24,20 @@ nexlever-portfolio/
 │   ├── chart_*.png                   # 4 visualizations (pie, stacked bar, horizontal bar, boxplot)
 │   └── (Notion brand, Nov 18–24 2024, 8 platforms)
 │
-└── Quest 4: Website Monitoring Dashboard (200 XP)
-    ├── dashboard.html                # Live Chart.js dashboard (dark theme, responsive)
-    ├── dashboard_static.html         # Standalone version for screenshots
-    ├── monitoring_dashboard.pdf      # PDF export
-    ├── dashboard_data.json           # Simulated data (90d uptime, 30d PSI, 90d GSC)
-    ├── MONITORING_SETUP_GUIDE.md     # How to connect real APIs
-    ├── fetch_real_data.py            # Python script for real API fetching
-    └── .github/workflows/daily-monitoring.yml  # Automated daily collection
+├── Quest 4: Website Monitoring Dashboard (200 XP)
+│   ├── dashboard.html                # Live Chart.js dashboard (dark theme, responsive)
+│   ├── dashboard_static.html         # Standalone version for screenshots
+│   ├── monitoring_dashboard.pdf      # PDF export
+│   ├── dashboard_data.json           # Simulated data (90d uptime, 30d PSI, 90d GSC)
+│   ├── MONITORING_SETUP_GUIDE.md     # How to connect real APIs
+│   ├── fetch_real_data.py            # Python script for real API fetching
+│   └── .github/workflows/daily-monitoring.yml  # Automated daily collection
+│
+└── Quest 5: Alert Rules (200 XP)
+    ├── alert_rules.md                # 5 rules with triggers, code, false alarm analysis
+    ├── alert_rules.pdf               # PDF export
+    ├── alert_rules.xlsx              # Excel with rules, false alarms, implementations, checklist
+    └── alert_rules.html              # HTML version
 ```
 
 ## 🎯 Quest 1: Set Up Website Analytics
@@ -141,6 +147,39 @@ nexlever-portfolio/
 - ✅ Automation ready (GitHub Actions + Python fetcher)
 
 **Setup Guide:** `MONITORING_SETUP_GUIDE.md` covers real API integration for all three tools.
+
+---
+
+## 🎯 Quest 5: Alert Rules (Intermediate)
+
+**Status:** ✅ Complete  
+**Context:** Analytics Demo Site (https://zprotons.github.io/analytics-demo-site/)  
+
+### 5 Alert Rules
+
+| # | Alert Name | Metric / Source | Trigger | Severity | Tuned False Positive Rate |
+|---|---|---|---|---|---|
+| 1 | **Traffic Drop Alert** | GA4 Sessions (daily) | < 70% of 7-day avg (day-of-week baseline) | Warning → Critical | **~10%** |
+| 2 | **Performance Degradation** | PageSpeed Lab + CrUX Field | LCP > 3s (lab) / > 4s (field p75) | Warning → Critical | **~8%** |
+| 3 | **Uptime Incident** | UptimeRobot (6 locations) | 2+ locations fail OR response > 10s | Critical | **~1%** |
+| 4 | **Negative Sentiment Spike** | G2, Capterra, Twitter/X, LinkedIn, Reddit | 1-star review OR 3x negative volume OR viral negative | Critical → Warning | **~15%** |
+| 5 | **Conversion Drop** | GA4 Key Events (sign_up, contact, download) | CVR < 50% baseline AND traffic stable | Warning → Critical | **~12%** |
+
+### False Alarm Summary
+
+| Rule | Raw FP Rate | Tuned FP Rate | Key Tuning Levers |
+|---|---|---|---|
+| Traffic Drop | ~40% | ~10% | Day-of-week baseline, holiday calendar, engaged sessions |
+| Performance | ~30% | ~8% | Median-of-3 runs, 2 consecutive failures, per-template |
+| Uptime | ~5% | ~1% | Multi-location (2+), deploy suppression, IP whitelist |
+| Sentiment | ~50% | ~15% | LLM sentiment, support-request tag, comparative filter |
+| Conversion | ~35% | ~12% | Day-of-week CVR, bot filter, engaged sessions denominator |
+
+### Deliverables
+- `alert_rules.md` — Full documentation with SQL/Python/JSON implementations
+- `alert_rules.pdf` — Formatted PDF for submission
+- `alert_rules.xlsx` — 4 sheets: Rules, False Alarms, Code Snippets, Monthly Checklist
+- Implementation code for BigQuery, PageSpeed API, UptimeRobot webhooks, Social APIs
 
 ---
 
