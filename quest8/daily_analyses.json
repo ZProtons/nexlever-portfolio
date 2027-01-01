@@ -1,0 +1,390 @@
+{
+  "2026-12-26": {
+    "date": "2026-12-26",
+    "executive_summary": "**2026-12-26**: 8,223 sessions, 1.12% CR, $4,069 revenue | \ud83d\udd34 **HIGH RISK DAY** - Immediate attention required | 2 alert(s) triggered",
+    "traffic_analysis": "\u27a1\ufe0f **Traffic Stable**: Sessions -9.5% vs 7-day avg \u27a1\ufe0f **CR Stable**: Conversion rate +1.8% vs 7-day avg \u26a0\ufe0f **Low-CR Source**: Social at 0.61% CR",
+    "review_analysis": "\ud83d\udcdd **2 new review(s)**, avg rating: 3.5/5 (1\ud83d\udc4d 0\ud83d\ude10 1\ud83d\udc4e) \ud83c\udff7\ufe0f **Top topics**: pricing (1), seats (1), small-business (1) \ud83d\udea8 **1 critical review(s)**: G2: \"Pricing is predatory for small teams\"",
+    "social_analysis": "\ud83d\udcac **2 mention(s)** across 2 platform(s), 327 total engagement (0\ud83d\udc4d 1\ud83d\ude10 1\ud83d\udc4e) \ud83d\udccd **Top platform**: Twitter (1 mentions) \ud83d\udc4e **Negative themes**: performance (1), scaling (1), enterprise (1) \ud83c\udfe2 **1 enterprise mention(s)** - monitor closely",
+    "alert_summary": "\ud83d\udd34 **1 Critical**: 1 critical review(s) (1-2 stars) received | \ud83d\udfe0 **1 High**: 1 enterprise customer complaint(s)",
+    "key_insights": [
+      "\u27a1\ufe0f **Traffic Stable**: Sessions -9.5% vs 7-day avg",
+      "\u27a1\ufe0f **CR Stable**: Conversion rate +1.8% vs 7-day avg",
+      "\u26a0\ufe0f **Low-CR Source**: Social at 0.61% CR",
+      "\ud83d\udcdd **2 new review(s)**, avg rating: 3.5/5 (1\ud83d\udc4d 0\ud83d\ude10 1\ud83d\udc4e)",
+      "\ud83c\udff7\ufe0f **Top topics**: pricing (1), seats (1), small-business (1)",
+      "\ud83d\udea8 **1 critical review(s)**: G2: \"Pricing is predatory for small teams\"",
+      "\ud83d\udcac **2 mention(s)** across 2 platform(s), 327 total engagement (0\ud83d\udc4d 1\ud83d\ude10 1\ud83d\udc4e)",
+      "\ud83d\udccd **Top platform**: Twitter (1 mentions)",
+      "\ud83d\udc4e **Negative themes**: performance (1), scaling (1), enterprise (1)",
+      "\ud83c\udfe2 **1 enterprise mention(s)** - monitor closely",
+      "\ud83d\udd34 **1 Critical**: 1 critical review(s) (1-2 stars) received | \ud83d\udfe0 **1 High**: 1 enterprise customer complaint(s)"
+    ],
+    "action_items": [
+      {
+        "id": "act_2026-12-26_3",
+        "priority": "P1 - High",
+        "category": "Acquisition",
+        "title": "Optimize social channel (CR: 0.61%)",
+        "description": "Social converting at 0.61% vs site avg 1.12%. Review: landing pages, audience targeting, ad creative, bid strategy.",
+        "owner": "Marketing",
+        "due": "This week",
+        "status": "Pending",
+        "signal_ref": "low_cr_source"
+      },
+      {
+        "id": "act_2026-12-26_rev_0",
+        "priority": "P0 - Critical",
+        "category": "Support/Reputation",
+        "title": "Respond to critical G2 review: Pricing is predatory for small teams",
+        "description": "Rating: 2/5. Issues: pricing, seats, small-business. Author: Alex R., Founder. Public response + private outreach needed.",
+        "owner": "Support/Success",
+        "due": "Within 4 hours",
+        "status": "Pending",
+        "signal_ref": "review_rev_2026-12-26_1520"
+      },
+      {
+        "id": "act_2026-12-26_ent_0",
+        "priority": "P1 - High",
+        "category": "Enterprise Success",
+        "title": "Enterprise escalation: Twitter complaint from @frustrated_user",
+        "description": "Topics: performance, scaling, enterprise, wiki. Engagement: 259. Enterprise customer at risk. Assign CSM, schedule call, provide fix timeline.",
+        "owner": "Customer Success/Enterprise PM",
+        "due": "Today",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-26_3547"
+      },
+      {
+        "id": "act_2026-12-26_pos",
+        "priority": "P3 - Low",
+        "category": "Marketing",
+        "title": "Amplify 1 positive review(s) for social proof",
+        "description": "Top quotes: Game changer for team collaboration. Share on social, add to testimonials page, use in ads.",
+        "owner": "Marketing",
+        "due": "This week",
+        "status": "Pending",
+        "signal_ref": "positive_reviews"
+      }
+    ],
+    "risk_level": "High",
+    "priority": "Urgent"
+  },
+  "2026-12-27": {
+    "date": "2026-12-27",
+    "executive_summary": "**2026-12-27**: 7,363 sessions, 2.31% CR, $8,076 revenue | \ud83d\udd34 **HIGH RISK DAY** - Immediate attention required | 2 alert(s) triggered",
+    "traffic_analysis": "\u27a1\ufe0f **Traffic Stable**: Sessions -5.7% vs 7-day avg \u27a1\ufe0f **CR Stable**: Conversion rate -1.6% vs 7-day avg",
+    "review_analysis": "\ud83d\udcdd No new reviews today.",
+    "social_analysis": "\ud83d\udcac **4 mention(s)** across 2 platform(s), 579 total engagement (0\ud83d\udc4d 1\ud83d\ude10 3\ud83d\udc4e) \ud83d\udccd **Top platform**: LinkedIn (3 mentions) \ud83d\udd25 **1 viral mention(s)** (>300 engagement): Twitter (368 engagement) \ud83d\udc4e **Negative themes**: enterprise (3), SSO (2), Okta (2) \ud83c\udfe2 **3 enterprise mention(s)** - monitor closely",
+    "alert_summary": "\ud83d\udd34 **1 Critical**: 1 high-engagement negative mention(s) (>300 engagement) | \ud83d\udfe0 **1 High**: 3 enterprise customer complaint(s)",
+    "key_insights": [
+      "\u27a1\ufe0f **Traffic Stable**: Sessions -5.7% vs 7-day avg",
+      "\u27a1\ufe0f **CR Stable**: Conversion rate -1.6% vs 7-day avg",
+      "\ud83d\udcac **4 mention(s)** across 2 platform(s), 579 total engagement (0\ud83d\udc4d 1\ud83d\ude10 3\ud83d\udc4e)",
+      "\ud83d\udccd **Top platform**: LinkedIn (3 mentions)",
+      "\ud83d\udd25 **1 viral mention(s)** (>300 engagement): Twitter (368 engagement)",
+      "\ud83d\udc4e **Negative themes**: enterprise (3), SSO (2), Okta (2)",
+      "\ud83c\udfe2 **3 enterprise mention(s)** - monitor closely",
+      "\ud83d\udd34 **1 Critical**: 1 high-engagement negative mention(s) (>300 engagement) | \ud83d\udfe0 **1 High**: 3 enterprise customer complaint(s)"
+    ],
+    "action_items": [
+      {
+        "id": "act_2026-12-27_soc_0",
+        "priority": "P0 - Critical",
+        "category": "Crisis/Reputation",
+        "title": "Address viral negative Twitter mention (368 engagement)",
+        "description": "Author: @frustrated_user. Topics: performance, scaling, enterprise, wiki. Text: @NotionHQ page load time on our 5000+ block wiki is 12+ seconds. Team avoids opening it. Known scali... Requires: public acknowledgment, investigation, timeline for fix.",
+        "owner": "PR/Support/Engineering",
+        "due": "Within 2 hours",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-27_8428"
+      },
+      {
+        "id": "act_2026-12-27_ent_0",
+        "priority": "P1 - High",
+        "category": "Enterprise Success",
+        "title": "Enterprise escalation: Twitter complaint from @frustrated_user",
+        "description": "Topics: performance, scaling, enterprise, wiki. Engagement: 368. Enterprise customer at risk. Assign CSM, schedule call, provide fix timeline.",
+        "owner": "Customer Success/Enterprise PM",
+        "due": "Today",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-27_8428"
+      },
+      {
+        "id": "act_2026-12-27_ent_1",
+        "priority": "P1 - High",
+        "category": "Enterprise Success",
+        "title": "Enterprise escalation: LinkedIn complaint from IT Director",
+        "description": "Topics: SSO, Okta, enterprise, support. Engagement: 94. Enterprise customer at risk. Assign CSM, schedule call, provide fix timeline.",
+        "owner": "Customer Success/Enterprise PM",
+        "due": "Today",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-27_3664"
+      },
+      {
+        "id": "act_2026-12-27_ent_2",
+        "priority": "P1 - High",
+        "category": "Enterprise Success",
+        "title": "Enterprise escalation: LinkedIn complaint from IT Director",
+        "description": "Topics: SSO, Okta, enterprise, support. Engagement: 94. Enterprise customer at risk. Assign CSM, schedule call, provide fix timeline.",
+        "owner": "Customer Success/Enterprise PM",
+        "due": "Today",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-27_6820"
+      }
+    ],
+    "risk_level": "High",
+    "priority": "Urgent"
+  },
+  "2026-12-28": {
+    "date": "2026-12-28",
+    "executive_summary": "**2026-12-28**: 14,355 sessions, 2.56% CR, $19,143 revenue | \ud83d\udd34 **HIGH RISK DAY** - Immediate attention required | 3 alert(s) triggered",
+    "traffic_analysis": "\u27a1\ufe0f **Traffic Stable**: Sessions +0.8% vs 7-day avg \u27a1\ufe0f **CR Stable**: Conversion rate -1.5% vs 7-day avg",
+    "review_analysis": "\ud83d\udcdd **2 new review(s)**, avg rating: 2.5/5 (0\ud83d\udc4d 0\ud83d\ude10 2\ud83d\udc4e) \ud83c\udff7\ufe0f **Top topics**: offline (1), mobile (1), travel (1) \ud83d\udea8 **1 critical review(s)**: Capterra: \"No offline mode = dealbreaker\"",
+    "social_analysis": "\ud83d\udcac **6 mention(s)** across 3 platform(s), 762 total engagement (1\ud83d\udc4d 3\ud83d\ude10 2\ud83d\udc4e) \ud83d\udccd **Top platform**: Reddit (2 mentions) \ud83d\udd25 **1 viral mention(s)** (>300 engagement): Twitter (397 engagement) \ud83d\udc4e **Negative themes**: performance (1), scaling (1), enterprise (1) \ud83c\udfe2 **1 enterprise mention(s)** - monitor closely",
+    "alert_summary": "\ud83d\udd34 **2 Critical**: 1 critical review(s) (1-2 stars) received; 1 high-engagement negative mention(s) (>300 engagement) | \ud83d\udfe0 **1 High**: 1 enterprise customer complaint(s)",
+    "key_insights": [
+      "\u27a1\ufe0f **Traffic Stable**: Sessions +0.8% vs 7-day avg",
+      "\u27a1\ufe0f **CR Stable**: Conversion rate -1.5% vs 7-day avg",
+      "\ud83d\udcdd **2 new review(s)**, avg rating: 2.5/5 (0\ud83d\udc4d 0\ud83d\ude10 2\ud83d\udc4e)",
+      "\ud83c\udff7\ufe0f **Top topics**: offline (1), mobile (1), travel (1)",
+      "\ud83d\udea8 **1 critical review(s)**: Capterra: \"No offline mode = dealbreaker\"",
+      "\ud83d\udcac **6 mention(s)** across 3 platform(s), 762 total engagement (1\ud83d\udc4d 3\ud83d\ude10 2\ud83d\udc4e)",
+      "\ud83d\udccd **Top platform**: Reddit (2 mentions)",
+      "\ud83d\udd25 **1 viral mention(s)** (>300 engagement): Twitter (397 engagement)",
+      "\ud83d\udc4e **Negative themes**: performance (1), scaling (1), enterprise (1)",
+      "\ud83c\udfe2 **1 enterprise mention(s)** - monitor closely",
+      "\ud83d\udd34 **2 Critical**: 1 critical review(s) (1-2 stars) received; 1 high-engagement negative mention(s) (>300 engagement) | \ud83d\udfe0 **1 High**: 1 enterprise customer complaint(s)"
+    ],
+    "action_items": [
+      {
+        "id": "act_2026-12-28_rev_0",
+        "priority": "P0 - Critical",
+        "category": "Support/Reputation",
+        "title": "Respond to critical Capterra review: No offline mode = dealbreaker",
+        "description": "Rating: 2/5. Issues: offline, mobile, travel. Author: James W., Sales Director. Public response + private outreach needed.",
+        "owner": "Support/Success",
+        "due": "Within 4 hours",
+        "status": "Pending",
+        "signal_ref": "review_rev_2026-12-28_4598"
+      },
+      {
+        "id": "act_2026-12-28_soc_0",
+        "priority": "P0 - Critical",
+        "category": "Crisis/Reputation",
+        "title": "Address viral negative Twitter mention (397 engagement)",
+        "description": "Author: @frustrated_user. Topics: performance, scaling, enterprise, wiki. Text: @NotionHQ page load time on our 5000+ block wiki is 12+ seconds. Team avoids opening it. Known scali... Requires: public acknowledgment, investigation, timeline for fix.",
+        "owner": "PR/Support/Engineering",
+        "due": "Within 2 hours",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-28_8019"
+      },
+      {
+        "id": "act_2026-12-28_ent_0",
+        "priority": "P1 - High",
+        "category": "Enterprise Success",
+        "title": "Enterprise escalation: Twitter complaint from @frustrated_user",
+        "description": "Topics: performance, scaling, enterprise, wiki. Engagement: 397. Enterprise customer at risk. Assign CSM, schedule call, provide fix timeline.",
+        "owner": "Customer Success/Enterprise PM",
+        "due": "Today",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-28_8019"
+      }
+    ],
+    "risk_level": "High",
+    "priority": "Urgent"
+  },
+  "2026-12-29": {
+    "date": "2026-12-29",
+    "executive_summary": "**2026-12-29**: 11,166 sessions, 2.89% CR, $16,648 revenue | \ud83d\udd34 **HIGH RISK DAY** - Immediate attention required | 2 alert(s) triggered",
+    "traffic_analysis": "\u27a1\ufe0f **Traffic Stable**: Sessions -2.8% vs 7-day avg \u27a1\ufe0f **CR Stable**: Conversion rate -1.3% vs 7-day avg",
+    "review_analysis": "\ud83d\udcdd **2 new review(s)**, avg rating: 3.5/5 (1\ud83d\udc4d 0\ud83d\ude10 1\ud83d\udc4e) \ud83c\udff7\ufe0f **Top topics**: offline (1), mobile (1), travel (1) \ud83d\udea8 **1 critical review(s)**: Capterra: \"No offline mode = dealbreaker\"",
+    "social_analysis": "\ud83d\udcac **7 mention(s)** across 3 platform(s), 1,080 total engagement (3\ud83d\udc4d 2\ud83d\ude10 2\ud83d\udc4e) \ud83d\udccd **Top platform**: LinkedIn (4 mentions) \ud83d\udd25 **1 viral mention(s)** (>300 engagement): Twitter (443 engagement) \ud83d\udc4e **Negative themes**: SSO (1), Okta (1), enterprise (1) \ud83c\udfe2 **1 enterprise mention(s)** - monitor closely",
+    "alert_summary": "\ud83d\udd34 **1 Critical**: 1 critical review(s) (1-2 stars) received | \ud83d\udfe0 **1 High**: 1 enterprise customer complaint(s)",
+    "key_insights": [
+      "\u27a1\ufe0f **Traffic Stable**: Sessions -2.8% vs 7-day avg",
+      "\u27a1\ufe0f **CR Stable**: Conversion rate -1.3% vs 7-day avg",
+      "\ud83d\udcdd **2 new review(s)**, avg rating: 3.5/5 (1\ud83d\udc4d 0\ud83d\ude10 1\ud83d\udc4e)",
+      "\ud83c\udff7\ufe0f **Top topics**: offline (1), mobile (1), travel (1)",
+      "\ud83d\udea8 **1 critical review(s)**: Capterra: \"No offline mode = dealbreaker\"",
+      "\ud83d\udcac **7 mention(s)** across 3 platform(s), 1,080 total engagement (3\ud83d\udc4d 2\ud83d\ude10 2\ud83d\udc4e)",
+      "\ud83d\udccd **Top platform**: LinkedIn (4 mentions)",
+      "\ud83d\udd25 **1 viral mention(s)** (>300 engagement): Twitter (443 engagement)",
+      "\ud83d\udc4e **Negative themes**: SSO (1), Okta (1), enterprise (1)",
+      "\ud83c\udfe2 **1 enterprise mention(s)** - monitor closely",
+      "\ud83d\udd34 **1 Critical**: 1 critical review(s) (1-2 stars) received | \ud83d\udfe0 **1 High**: 1 enterprise customer complaint(s)"
+    ],
+    "action_items": [
+      {
+        "id": "act_2026-12-29_rev_0",
+        "priority": "P0 - Critical",
+        "category": "Support/Reputation",
+        "title": "Respond to critical Capterra review: No offline mode = dealbreaker",
+        "description": "Rating: 2/5. Issues: offline, mobile, travel. Author: James W., Sales Director. Public response + private outreach needed.",
+        "owner": "Support/Success",
+        "due": "Within 4 hours",
+        "status": "Pending",
+        "signal_ref": "review_rev_2026-12-29_1188"
+      },
+      {
+        "id": "act_2026-12-29_ent_0",
+        "priority": "P1 - High",
+        "category": "Enterprise Success",
+        "title": "Enterprise escalation: LinkedIn complaint from IT Director",
+        "description": "Topics: SSO, Okta, enterprise, support. Engagement: 65. Enterprise customer at risk. Assign CSM, schedule call, provide fix timeline.",
+        "owner": "Customer Success/Enterprise PM",
+        "due": "Today",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-29_3646"
+      },
+      {
+        "id": "act_2026-12-29_pos",
+        "priority": "P3 - Low",
+        "category": "Marketing",
+        "title": "Amplify 1 positive review(s) for social proof",
+        "description": "Top quotes: AI features are actually useful. Share on social, add to testimonials page, use in ads.",
+        "owner": "Marketing",
+        "due": "This week",
+        "status": "Pending",
+        "signal_ref": "positive_reviews"
+      }
+    ],
+    "risk_level": "High",
+    "priority": "Urgent"
+  },
+  "2026-12-30": {
+    "date": "2026-12-30",
+    "executive_summary": "**2026-12-30**: 12,907 sessions, 2.56% CR, $16,476 revenue | \ud83d\udd34 **HIGH RISK DAY** - Immediate attention required | 1 alert(s) triggered",
+    "traffic_analysis": "\ud83d\udfe1 **Traffic Decline**: Sessions -10.3% vs 7-day avg \ud83d\udfe2 **CR Growth**: Conversion rate +10.6% vs 7-day avg",
+    "review_analysis": "\ud83d\udcdd **1 new review(s)**, avg rating: 1.0/5 (0\ud83d\udc4d 0\ud83d\ude10 1\ud83d\udc4e) \ud83c\udff7\ufe0f **Top topics**: data-loss (1), support (1), critical (1) \ud83d\udea8 **1 critical review(s)**: Twitter: \"Data loss - entire workspace gone\"",
+    "social_analysis": "\ud83d\udcac **7 mention(s)** across 3 platform(s), 1,217 total engagement (3\ud83d\udc4d 2\ud83d\ude10 2\ud83d\udc4e) \ud83d\udccd **Top platform**: Reddit (3 mentions) \ud83d\udd25 **1 viral mention(s)** (>300 engagement): Twitter (320 engagement) \ud83d\udc4e **Negative themes**: offline (2), mobile (2), travel (2) \ud83d\udca1 **2 feature request(s)** from community",
+    "alert_summary": "\ud83d\udd34 **1 Critical**: 1 critical review(s) (1-2 stars) received",
+    "key_insights": [
+      "\ud83d\udfe1 **Traffic Decline**: Sessions -10.3% vs 7-day avg",
+      "\ud83d\udfe2 **CR Growth**: Conversion rate +10.6% vs 7-day avg",
+      "\ud83d\udcdd **1 new review(s)**, avg rating: 1.0/5 (0\ud83d\udc4d 0\ud83d\ude10 1\ud83d\udc4e)",
+      "\ud83c\udff7\ufe0f **Top topics**: data-loss (1), support (1), critical (1)",
+      "\ud83d\udea8 **1 critical review(s)**: Twitter: \"Data loss - entire workspace gone\"",
+      "\ud83d\udcac **7 mention(s)** across 3 platform(s), 1,217 total engagement (3\ud83d\udc4d 2\ud83d\ude10 2\ud83d\udc4e)",
+      "\ud83d\udccd **Top platform**: Reddit (3 mentions)",
+      "\ud83d\udd25 **1 viral mention(s)** (>300 engagement): Twitter (320 engagement)",
+      "\ud83d\udc4e **Negative themes**: offline (2), mobile (2), travel (2)",
+      "\ud83d\udca1 **2 feature request(s)** from community",
+      "\ud83d\udd34 **1 Critical**: 1 critical review(s) (1-2 stars) received"
+    ],
+    "action_items": [
+      {
+        "id": "act_2026-12-30_rev_0",
+        "priority": "P0 - Critical",
+        "category": "Support/Reputation",
+        "title": "Respond to critical Twitter review: Data loss - entire workspace gone",
+        "description": "Rating: 1/5. Issues: data-loss, support, critical. Author: @dev_mike. Public response + private outreach needed.",
+        "owner": "Support/Success",
+        "due": "Within 4 hours",
+        "status": "Pending",
+        "signal_ref": "review_rev_2026-12-30_3705"
+      },
+      {
+        "id": "act_2026-12-30_feat",
+        "priority": "P2 - Medium",
+        "category": "Product",
+        "title": "Log 2 community feature request(s) for roadmap review",
+        "description": "Requests: Still no offline mode in 2024? @NotionHQ I travel 3 weeks/month. Competitors hav. Add to product feedback board, tag for next planning cycle.",
+        "owner": "Product Management",
+        "due": "Next sprint planning",
+        "status": "Pending",
+        "signal_ref": "feature_requests"
+      }
+    ],
+    "risk_level": "High",
+    "priority": "Urgent"
+  },
+  "2026-12-31": {
+    "date": "2026-12-31",
+    "executive_summary": "**2026-12-31**: 12,033 sessions, 2.78% CR, $16,960 revenue | \ud83d\udd34 **HIGH RISK DAY** - Immediate attention required | 3 alert(s) triggered",
+    "traffic_analysis": "\u27a1\ufe0f **Traffic Stable**: Sessions +5.4% vs 7-day avg \u27a1\ufe0f **CR Stable**: Conversion rate +3.0% vs 7-day avg",
+    "review_analysis": "\ud83d\udcdd **1 new review(s)**, avg rating: 1.0/5 (0\ud83d\udc4d 0\ud83d\ude10 1\ud83d\udc4e) \ud83c\udff7\ufe0f **Top topics**: data-loss (1), support (1), critical (1) \ud83d\udea8 **1 critical review(s)**: Twitter: \"Data loss - entire workspace gone\"",
+    "social_analysis": "\ud83d\udcac **6 mention(s)** across 3 platform(s), 1,155 total engagement (1\ud83d\udc4d 4\ud83d\ude10 1\ud83d\udc4e) \ud83d\udccd **Top platform**: Reddit (3 mentions) \ud83d\udd25 **2 viral mention(s)** (>300 engagement): Reddit (462 engagement); Twitter (374 engagement) \ud83d\udc4e **Negative themes**: performance (1), scaling (1), enterprise (1) \ud83c\udfe2 **1 enterprise mention(s)** - monitor closely \ud83d\udca1 **2 feature request(s)** from community",
+    "alert_summary": "\ud83d\udd34 **2 Critical**: 1 critical review(s) (1-2 stars) received; 1 high-engagement negative mention(s) (>300 engagement) | \ud83d\udfe0 **1 High**: 1 enterprise customer complaint(s)",
+    "key_insights": [
+      "\u27a1\ufe0f **Traffic Stable**: Sessions +5.4% vs 7-day avg",
+      "\u27a1\ufe0f **CR Stable**: Conversion rate +3.0% vs 7-day avg",
+      "\ud83d\udcdd **1 new review(s)**, avg rating: 1.0/5 (0\ud83d\udc4d 0\ud83d\ude10 1\ud83d\udc4e)",
+      "\ud83c\udff7\ufe0f **Top topics**: data-loss (1), support (1), critical (1)",
+      "\ud83d\udea8 **1 critical review(s)**: Twitter: \"Data loss - entire workspace gone\"",
+      "\ud83d\udcac **6 mention(s)** across 3 platform(s), 1,155 total engagement (1\ud83d\udc4d 4\ud83d\ude10 1\ud83d\udc4e)",
+      "\ud83d\udccd **Top platform**: Reddit (3 mentions)",
+      "\ud83d\udd25 **2 viral mention(s)** (>300 engagement): Reddit (462 engagement); Twitter (374 engagement)",
+      "\ud83d\udc4e **Negative themes**: performance (1), scaling (1), enterprise (1)",
+      "\ud83c\udfe2 **1 enterprise mention(s)** - monitor closely",
+      "\ud83d\udca1 **2 feature request(s)** from community",
+      "\ud83d\udd34 **2 Critical**: 1 critical review(s) (1-2 stars) received; 1 high-engagement negative mention(s) (>300 engagement) | \ud83d\udfe0 **1 High**: 1 enterprise customer complaint(s)"
+    ],
+    "action_items": [
+      {
+        "id": "act_2026-12-31_rev_0",
+        "priority": "P0 - Critical",
+        "category": "Support/Reputation",
+        "title": "Respond to critical Twitter review: Data loss - entire workspace gone",
+        "description": "Rating: 1/5. Issues: data-loss, support, critical. Author: @dev_mike. Public response + private outreach needed.",
+        "owner": "Support/Success",
+        "due": "Within 4 hours",
+        "status": "Pending",
+        "signal_ref": "review_rev_2026-12-31_7669"
+      },
+      {
+        "id": "act_2026-12-31_soc_0",
+        "priority": "P0 - Critical",
+        "category": "Crisis/Reputation",
+        "title": "Address viral negative Twitter mention (374 engagement)",
+        "description": "Author: @frustrated_user. Topics: performance, scaling, enterprise, wiki. Text: @NotionHQ page load time on our 5000+ block wiki is 12+ seconds. Team avoids opening it. Known scali... Requires: public acknowledgment, investigation, timeline for fix.",
+        "owner": "PR/Support/Engineering",
+        "due": "Within 2 hours",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-31_8579"
+      },
+      {
+        "id": "act_2026-12-31_ent_0",
+        "priority": "P1 - High",
+        "category": "Enterprise Success",
+        "title": "Enterprise escalation: Twitter complaint from @frustrated_user",
+        "description": "Topics: performance, scaling, enterprise, wiki. Engagement: 374. Enterprise customer at risk. Assign CSM, schedule call, provide fix timeline.",
+        "owner": "Customer Success/Enterprise PM",
+        "due": "Today",
+        "status": "Pending",
+        "signal_ref": "mention_men_2026-12-31_8579"
+      },
+      {
+        "id": "act_2026-12-31_feat",
+        "priority": "P2 - Medium",
+        "category": "Product",
+        "title": "Log 2 community feature request(s) for roadmap review",
+        "description": "Requests: Feature request: Native presentation mode! Turn any page into a presentation wit, Would love WIP limits on kanban columns @NotionHQ. Currently using formula worka. Add to product feedback board, tag for next planning cycle.",
+        "owner": "Product Management",
+        "due": "Next sprint planning",
+        "status": "Pending",
+        "signal_ref": "feature_requests"
+      }
+    ],
+    "risk_level": "High",
+    "priority": "Urgent"
+  },
+  "2027-01-01": {
+    "date": "2027-01-01",
+    "executive_summary": "**2027-01-01**: 11,863 sessions, 2.82% CR, $14,341 revenue | \ud83d\udfe2 **Normal operations**",
+    "traffic_analysis": "\ud83d\udfe2 **Traffic Growth**: Sessions +12.0% vs 7-day avg \ud83d\udfe2 **CR Growth**: Conversion rate +18.8% vs 7-day avg",
+    "review_analysis": "\ud83d\udcdd **1 new review(s)**, avg rating: 4.0/5 (0\ud83d\udc4d 0\ud83d\ude10 0\ud83d\udc4e) \ud83c\udff7\ufe0f **Top topics**: mobile (1), performance (1), offline (1)",
+    "social_analysis": "\ud83d\udcac **10 mention(s)** across 3 platform(s), 897 total engagement (6\ud83d\udc4d 3\ud83d\ude10 1\ud83d\udc4e) \ud83d\udccd **Top platform**: Reddit (4 mentions) \ud83d\udc4e **Negative themes**: mobile (1), crash (1), data-loss (1)",
+    "alert_summary": "\u2705 No alerts triggered.",
+    "key_insights": [
+      "\ud83d\udfe2 **Traffic Growth**: Sessions +12.0% vs 7-day avg",
+      "\ud83d\udfe2 **CR Growth**: Conversion rate +18.8% vs 7-day avg",
+      "\ud83d\udcdd **1 new review(s)**, avg rating: 4.0/5 (0\ud83d\udc4d 0\ud83d\ude10 0\ud83d\udc4e)",
+      "\ud83c\udff7\ufe0f **Top topics**: mobile (1), performance (1), offline (1)",
+      "\ud83d\udcac **10 mention(s)** across 3 platform(s), 897 total engagement (6\ud83d\udc4d 3\ud83d\ude10 1\ud83d\udc4e)",
+      "\ud83d\udccd **Top platform**: Reddit (4 mentions)",
+      "\ud83d\udc4e **Negative themes**: mobile (1), crash (1), data-loss (1)"
+    ],
+    "action_items": [],
+    "risk_level": "Low",
+    "priority": "Routine"
+  }
+}

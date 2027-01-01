@@ -1,0 +1,1276 @@
+{
+  "2026-12-26": {
+    "date": "2026-12-26",
+    "generated_at": "2027-01-01T13:26:44.687886",
+    "site_traffic": {
+      "sessions": 8223,
+      "conversions": 92,
+      "conversion_rate": 1.12,
+      "revenue": 4069.4,
+      "sources": {
+        "organic": {
+          "sessions": 2631,
+          "conversions": 32
+        },
+        "direct": {
+          "sessions": 1973,
+          "conversions": 27
+        },
+        "paid": {
+          "sessions": 1809,
+          "conversions": 16
+        },
+        "social": {
+          "sessions": 1151,
+          "conversions": 7
+        },
+        "referral": {
+          "sessions": 657,
+          "conversions": 8
+        }
+      },
+      "devices": {
+        "desktop": {
+          "sessions": 3124,
+          "conversions": 47
+        },
+        "mobile": {
+          "sessions": 4522,
+          "conversions": 34
+        },
+        "tablet": {
+          "sessions": 575,
+          "conversions": 9
+        }
+      },
+      "anomaly": "cr_drop",
+      "vs_7day_avg": {
+        "sessions_pct": -9.5,
+        "conversions_pct": 7.2,
+        "cr_pct": 1.8
+      }
+    },
+    "new_reviews": [
+      {
+        "rating": 2,
+        "title": "Pricing is predatory for small teams",
+        "text": "Forced to pay for 5 seats minimum on Team plan when we only have 4 people. That's a 25% tax on small businesses.",
+        "source": "G2",
+        "author": "Alex R., Founder",
+        "sentiment": "negative",
+        "topics": [
+          "pricing",
+          "seats",
+          "small-business"
+        ],
+        "date": "2026-12-26",
+        "id": "rev_2026-12-26_1520"
+      },
+      {
+        "rating": 5,
+        "title": "Game changer for team collaboration",
+        "text": "Our team switched from Confluence and never looked back. The database views and linked databases save us hours every week.",
+        "source": "G2",
+        "author": "Sarah M., Operations Lead",
+        "sentiment": "positive",
+        "topics": [
+          "databases",
+          "collaboration",
+          "time-saving"
+        ],
+        "date": "2026-12-26",
+        "id": "rev_2026-12-26_2535"
+      }
+    ],
+    "social_mentions": [
+      {
+        "platform": "Twitter",
+        "author": "@frustrated_user",
+        "text": "@NotionHQ page load time on our 5000+ block wiki is 12+ seconds. Team avoids opening it. Known scaling issue - when's the fix? Paying Enterprise prices.",
+        "engagement": 259,
+        "sentiment": "negative",
+        "topics": [
+          "performance",
+          "scaling",
+          "enterprise",
+          "wiki"
+        ],
+        "date": "2026-12-26",
+        "id": "men_2026-12-26_3547",
+        "url": "https://twitter.com/example/men_2026-12-26_3547"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Marketing Manager",
+        "text": "Anyone have a good workflow for meeting notes \u2192 action items in tasks database? Tried templates but still manual steps.",
+        "engagement": 68,
+        "sentiment": "neutral",
+        "topics": [
+          "meeting-notes",
+          "tasks",
+          "workflow"
+        ],
+        "date": "2026-12-26",
+        "id": "men_2026-12-26_6514",
+        "url": "https://linkedin.com/example/men_2026-12-26_6514"
+      }
+    ],
+    "alerts_triggered": [
+      {
+        "rule": "Negative Review Alert",
+        "severity": "Critical",
+        "message": "1 critical review(s) (1-2 stars) received",
+        "metric": "reviews",
+        "value": 1
+      },
+      {
+        "rule": "Enterprise Complaint",
+        "severity": "High",
+        "message": "1 enterprise customer complaint(s)",
+        "metric": "social",
+        "value": 1
+      }
+    ]
+  },
+  "2026-12-27": {
+    "date": "2026-12-27",
+    "generated_at": "2027-01-01T13:26:44.687941",
+    "site_traffic": {
+      "sessions": 7363,
+      "conversions": 170,
+      "conversion_rate": 2.31,
+      "revenue": 8075.56,
+      "sources": {
+        "organic": {
+          "sessions": 2356,
+          "conversions": 59
+        },
+        "direct": {
+          "sessions": 1767,
+          "conversions": 51
+        },
+        "paid": {
+          "sessions": 1619,
+          "conversions": 30
+        },
+        "social": {
+          "sessions": 1030,
+          "conversions": 13
+        },
+        "referral": {
+          "sessions": 589,
+          "conversions": 15
+        }
+      },
+      "devices": {
+        "desktop": {
+          "sessions": 2797,
+          "conversions": 88
+        },
+        "mobile": {
+          "sessions": 4049,
+          "conversions": 64
+        },
+        "tablet": {
+          "sessions": 515,
+          "conversions": 17
+        }
+      },
+      "anomaly": null,
+      "vs_7day_avg": {
+        "sessions_pct": -5.7,
+        "conversions_pct": -13.7,
+        "cr_pct": -1.6
+      }
+    },
+    "new_reviews": [],
+    "social_mentions": [
+      {
+        "platform": "Twitter",
+        "author": "@frustrated_user",
+        "text": "@NotionHQ page load time on our 5000+ block wiki is 12+ seconds. Team avoids opening it. Known scaling issue - when's the fix? Paying Enterprise prices.",
+        "engagement": 368,
+        "sentiment": "negative",
+        "topics": [
+          "performance",
+          "scaling",
+          "enterprise",
+          "wiki"
+        ],
+        "date": "2026-12-27",
+        "id": "men_2026-12-27_8428",
+        "url": "https://twitter.com/example/men_2026-12-27_8428"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "IT Director",
+        "text": "SSO integration with Okta keeps breaking. 50+ employees locked out twice this month. Enterprise support response time is 4+ hours. Not acceptable.",
+        "engagement": 94,
+        "sentiment": "negative",
+        "topics": [
+          "SSO",
+          "Okta",
+          "enterprise",
+          "support"
+        ],
+        "date": "2026-12-27",
+        "id": "men_2026-12-27_3664",
+        "url": "https://linkedin.com/example/men_2026-12-27_3664"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "IT Director",
+        "text": "SSO integration with Okta keeps breaking. 50+ employees locked out twice this month. Enterprise support response time is 4+ hours. Not acceptable.",
+        "engagement": 94,
+        "sentiment": "negative",
+        "topics": [
+          "SSO",
+          "Okta",
+          "enterprise",
+          "support"
+        ],
+        "date": "2026-12-27",
+        "id": "men_2026-12-27_6820",
+        "url": "https://linkedin.com/example/men_2026-12-27_6820"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Marketing Manager",
+        "text": "Anyone have a good workflow for meeting notes \u2192 action items in tasks database? Tried templates but still manual steps.",
+        "engagement": 23,
+        "sentiment": "neutral",
+        "topics": [
+          "meeting-notes",
+          "tasks",
+          "workflow"
+        ],
+        "date": "2026-12-27",
+        "id": "men_2026-12-27_5374",
+        "url": "https://linkedin.com/example/men_2026-12-27_5374"
+      }
+    ],
+    "alerts_triggered": [
+      {
+        "rule": "Viral Negative Mention",
+        "severity": "Critical",
+        "message": "1 high-engagement negative mention(s) (>300 engagement)",
+        "metric": "social",
+        "value": 1
+      },
+      {
+        "rule": "Enterprise Complaint",
+        "severity": "High",
+        "message": "3 enterprise customer complaint(s)",
+        "metric": "social",
+        "value": 3
+      }
+    ]
+  },
+  "2026-12-28": {
+    "date": "2026-12-28",
+    "generated_at": "2027-01-01T13:26:44.687973",
+    "site_traffic": {
+      "sessions": 14355,
+      "conversions": 367,
+      "conversion_rate": 2.56,
+      "revenue": 19142.59,
+      "sources": {
+        "organic": {
+          "sessions": 4593,
+          "conversions": 128
+        },
+        "direct": {
+          "sessions": 3445,
+          "conversions": 110
+        },
+        "paid": {
+          "sessions": 3158,
+          "conversions": 66
+        },
+        "social": {
+          "sessions": 2009,
+          "conversions": 29
+        },
+        "referral": {
+          "sessions": 1148,
+          "conversions": 33
+        }
+      },
+      "devices": {
+        "desktop": {
+          "sessions": 5454,
+          "conversions": 190
+        },
+        "mobile": {
+          "sessions": 7895,
+          "conversions": 139
+        },
+        "tablet": {
+          "sessions": 1004,
+          "conversions": 36
+        }
+      },
+      "anomaly": null,
+      "vs_7day_avg": {
+        "sessions_pct": 0.8,
+        "conversions_pct": -7.7,
+        "cr_pct": -1.5
+      }
+    },
+    "new_reviews": [
+      {
+        "rating": 2,
+        "title": "No offline mode = dealbreaker",
+        "text": "Frequent flyer here. No native offline mode means I can't work on planes. Competitors have had this for years.",
+        "source": "Capterra",
+        "author": "James W., Sales Director",
+        "sentiment": "negative",
+        "topics": [
+          "offline",
+          "mobile",
+          "travel"
+        ],
+        "date": "2026-12-28",
+        "id": "rev_2026-12-28_4598"
+      },
+      {
+        "rating": 3,
+        "title": "Notifications are overwhelming",
+        "text": "Get notified for every tiny change. No granular controls - it's all or nothing. Had to turn off completely.",
+        "source": "Capterra",
+        "author": "Chris L., Developer",
+        "sentiment": "negative",
+        "topics": [
+          "notifications",
+          "settings",
+          "UX"
+        ],
+        "date": "2026-12-28",
+        "id": "rev_2026-12-28_1916"
+      }
+    ],
+    "social_mentions": [
+      {
+        "platform": "Reddit",
+        "author": "u/newbie_help",
+        "text": "How do I set up a recurring task database? The template doesn't support repeat dates properly. Any formula workarounds?",
+        "engagement": 22,
+        "sentiment": "neutral",
+        "topics": [
+          "recurring-tasks",
+          "formulas",
+          "help"
+        ],
+        "date": "2026-12-28",
+        "id": "men_2026-12-28_5040",
+        "url": "https://reddit.com/example/men_2026-12-28_5040"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@frustrated_user",
+        "text": "@NotionHQ page load time on our 5000+ block wiki is 12+ seconds. Team avoids opening it. Known scaling issue - when's the fix? Paying Enterprise prices.",
+        "engagement": 397,
+        "sentiment": "negative",
+        "topics": [
+          "performance",
+          "scaling",
+          "enterprise",
+          "wiki"
+        ],
+        "date": "2026-12-28",
+        "id": "men_2026-12-28_8019",
+        "url": "https://twitter.com/example/men_2026-12-28_8019"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@sync_issues",
+        "text": "Sync conflicts between desktop and mobile - edited same page offline on both, mobile won and lost 2 hours of desktop edits. No conflict resolution UI. @NotionHQ",
+        "engagement": 131,
+        "sentiment": "negative",
+        "topics": [
+          "sync",
+          "conflict",
+          "data-loss",
+          "mobile"
+        ],
+        "date": "2026-12-28",
+        "id": "men_2026-12-28_6930",
+        "url": "https://twitter.com/example/men_2026-12-28_6930"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/migrator",
+        "text": "Migrating 2000+ markdown files from Obsidian. Importer breaks internal links. Any better tools or workflows?",
+        "engagement": 82,
+        "sentiment": "neutral",
+        "topics": [
+          "migration",
+          "Obsidian",
+          "links"
+        ],
+        "date": "2026-12-28",
+        "id": "men_2026-12-28_3266",
+        "url": "https://reddit.com/example/men_2026-12-28_3266"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Product Manager",
+        "text": "Granular permissions for contractors - need to share workspace but only show 2 of 10 databases. Current permissions are all-or-nothing. Blocker for us.",
+        "engagement": 92,
+        "sentiment": "neutral",
+        "topics": [
+          "permissions",
+          "contractors",
+          "security",
+          "blocker"
+        ],
+        "date": "2026-12-28",
+        "id": "men_2026-12-28_2489",
+        "url": "https://linkedin.com/example/men_2026-12-28_2489"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Jane Cooper",
+        "text": "Our team migrated from Asana to Notion last month. The flexibility of databases + views has transformed how we manage campaigns. Highly recommend for marketing teams.",
+        "engagement": 38,
+        "sentiment": "positive",
+        "topics": [
+          "migration",
+          "marketing",
+          "databases"
+        ],
+        "date": "2026-12-28",
+        "id": "men_2026-12-28_2796",
+        "url": "https://linkedin.com/example/men_2026-12-28_2796"
+      }
+    ],
+    "alerts_triggered": [
+      {
+        "rule": "Negative Review Alert",
+        "severity": "Critical",
+        "message": "1 critical review(s) (1-2 stars) received",
+        "metric": "reviews",
+        "value": 1
+      },
+      {
+        "rule": "Viral Negative Mention",
+        "severity": "Critical",
+        "message": "1 high-engagement negative mention(s) (>300 engagement)",
+        "metric": "social",
+        "value": 1
+      },
+      {
+        "rule": "Enterprise Complaint",
+        "severity": "High",
+        "message": "1 enterprise customer complaint(s)",
+        "metric": "social",
+        "value": 1
+      }
+    ]
+  },
+  "2026-12-29": {
+    "date": "2026-12-29",
+    "generated_at": "2027-01-01T13:26:44.688003",
+    "site_traffic": {
+      "sessions": 11166,
+      "conversions": 323,
+      "conversion_rate": 2.89,
+      "revenue": 16648.24,
+      "sources": {
+        "organic": {
+          "sessions": 3573,
+          "conversions": 113
+        },
+        "direct": {
+          "sessions": 2679,
+          "conversions": 96
+        },
+        "paid": {
+          "sessions": 2456,
+          "conversions": 58
+        },
+        "social": {
+          "sessions": 1563,
+          "conversions": 25
+        },
+        "referral": {
+          "sessions": 893,
+          "conversions": 29
+        }
+      },
+      "devices": {
+        "desktop": {
+          "sessions": 4243,
+          "conversions": 167
+        },
+        "mobile": {
+          "sessions": 6141,
+          "conversions": 122
+        },
+        "tablet": {
+          "sessions": 781,
+          "conversions": 32
+        }
+      },
+      "anomaly": null,
+      "vs_7day_avg": {
+        "sessions_pct": -2.8,
+        "conversions_pct": 2.9,
+        "cr_pct": -1.3
+      }
+    },
+    "new_reviews": [
+      {
+        "rating": 2,
+        "title": "No offline mode = dealbreaker",
+        "text": "Frequent flyer here. No native offline mode means I can't work on planes. Competitors have had this for years.",
+        "source": "Capterra",
+        "author": "James W., Sales Director",
+        "sentiment": "negative",
+        "topics": [
+          "offline",
+          "mobile",
+          "travel"
+        ],
+        "date": "2026-12-29",
+        "id": "rev_2026-12-29_1188"
+      },
+      {
+        "rating": 5,
+        "title": "AI features are actually useful",
+        "text": "Was skeptical but the Summarize and Action Items buttons on meeting notes save me 30+ min/day. Good enough to edit rather than write from scratch.",
+        "source": "Capterra",
+        "author": "David K., Team Lead",
+        "sentiment": "positive",
+        "topics": [
+          "AI",
+          "meeting-notes",
+          "productivity"
+        ],
+        "date": "2026-12-29",
+        "id": "rev_2026-12-29_9797"
+      }
+    ],
+    "social_mentions": [
+      {
+        "platform": "LinkedIn",
+        "author": "Marketing Manager",
+        "text": "Anyone have a good workflow for meeting notes \u2192 action items in tasks database? Tried templates but still manual steps.",
+        "engagement": 35,
+        "sentiment": "neutral",
+        "topics": [
+          "meeting-notes",
+          "tasks",
+          "workflow"
+        ],
+        "date": "2026-12-29",
+        "id": "men_2026-12-29_3504",
+        "url": "https://linkedin.com/example/men_2026-12-29_3504"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "IT Director",
+        "text": "SSO integration with Okta keeps breaking. 50+ employees locked out twice this month. Enterprise support response time is 4+ hours. Not acceptable.",
+        "engagement": 65,
+        "sentiment": "negative",
+        "topics": [
+          "SSO",
+          "Okta",
+          "enterprise",
+          "support"
+        ],
+        "date": "2026-12-29",
+        "id": "men_2026-12-29_3646",
+        "url": "https://linkedin.com/example/men_2026-12-29_3646"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@prod_user",
+        "text": "Just discovered the new AI database autofill in @NotionHQ - it literally wrote my entire project spec from 3 bullet points. This is wild \ud83e\udd2f",
+        "engagement": 443,
+        "sentiment": "positive",
+        "topics": [
+          "AI",
+          "database",
+          "autofill"
+        ],
+        "date": "2026-12-29",
+        "id": "men_2026-12-29_6310",
+        "url": "https://twitter.com/example/men_2026-12-29_6310"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Product Manager",
+        "text": "Granular permissions for contractors - need to share workspace but only show 2 of 10 databases. Current permissions are all-or-nothing. Blocker for us.",
+        "engagement": 154,
+        "sentiment": "neutral",
+        "topics": [
+          "permissions",
+          "contractors",
+          "security",
+          "blocker"
+        ],
+        "date": "2026-12-29",
+        "id": "men_2026-12-29_1319",
+        "url": "https://linkedin.com/example/men_2026-12-29_1319"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@startup_cto",
+        "text": "Notion's new teamspaces feature is exactly what we needed for org-wide knowledge management. Clean separation, shared permissions. Well done @NotionHQ",
+        "engagement": 97,
+        "sentiment": "positive",
+        "topics": [
+          "teamspaces",
+          "permissions",
+          "knowledge-management"
+        ],
+        "date": "2026-12-29",
+        "id": "men_2026-12-29_6947",
+        "url": "https://twitter.com/example/men_2026-12-29_6947"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/angry_mobile",
+        "text": "Mobile app crashed 3 times today while editing a table. iOS 18.1, latest version. Lost data each time. This is unacceptable for a paid tool.",
+        "engagement": 92,
+        "sentiment": "negative",
+        "topics": [
+          "mobile",
+          "crash",
+          "data-loss",
+          "iOS"
+        ],
+        "date": "2026-12-29",
+        "id": "men_2026-12-29_4923",
+        "url": "https://reddit.com/example/men_2026-12-29_4923"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Jane Cooper",
+        "text": "Our team migrated from Asana to Notion last month. The flexibility of databases + views has transformed how we manage campaigns. Highly recommend for marketing teams.",
+        "engagement": 194,
+        "sentiment": "positive",
+        "topics": [
+          "migration",
+          "marketing",
+          "databases"
+        ],
+        "date": "2026-12-29",
+        "id": "men_2026-12-29_4946",
+        "url": "https://linkedin.com/example/men_2026-12-29_4946"
+      }
+    ],
+    "alerts_triggered": [
+      {
+        "rule": "Negative Review Alert",
+        "severity": "Critical",
+        "message": "1 critical review(s) (1-2 stars) received",
+        "metric": "reviews",
+        "value": 1
+      },
+      {
+        "rule": "Enterprise Complaint",
+        "severity": "High",
+        "message": "1 enterprise customer complaint(s)",
+        "metric": "social",
+        "value": 1
+      }
+    ]
+  },
+  "2026-12-30": {
+    "date": "2026-12-30",
+    "generated_at": "2027-01-01T13:26:44.688031",
+    "site_traffic": {
+      "sessions": 12907,
+      "conversions": 331,
+      "conversion_rate": 2.56,
+      "revenue": 16475.81,
+      "sources": {
+        "organic": {
+          "sessions": 4130,
+          "conversions": 115
+        },
+        "direct": {
+          "sessions": 3097,
+          "conversions": 99
+        },
+        "paid": {
+          "sessions": 2839,
+          "conversions": 59
+        },
+        "social": {
+          "sessions": 1806,
+          "conversions": 26
+        },
+        "referral": {
+          "sessions": 1032,
+          "conversions": 29
+        }
+      },
+      "devices": {
+        "desktop": {
+          "sessions": 4904,
+          "conversions": 172
+        },
+        "mobile": {
+          "sessions": 7098,
+          "conversions": 125
+        },
+        "tablet": {
+          "sessions": 903,
+          "conversions": 33
+        }
+      },
+      "anomaly": null,
+      "vs_7day_avg": {
+        "sessions_pct": -10.3,
+        "conversions_pct": 7.8,
+        "cr_pct": 10.6
+      }
+    },
+    "new_reviews": [
+      {
+        "rating": 1,
+        "title": "Data loss - entire workspace gone",
+        "text": "Logged in and my entire workspace is empty. 3 years of notes, projects, client work - ALL GONE. Support hasn't responded in 6 hours.",
+        "source": "Twitter",
+        "author": "@dev_mike",
+        "sentiment": "negative",
+        "topics": [
+          "data-loss",
+          "support",
+          "critical"
+        ],
+        "date": "2026-12-30",
+        "id": "rev_2026-12-30_3705"
+      }
+    ],
+    "social_mentions": [
+      {
+        "platform": "Reddit",
+        "author": "u/migrator",
+        "text": "Migrating 2000+ markdown files from Obsidian. Importer breaks internal links. Any better tools or workflows?",
+        "engagement": 61,
+        "sentiment": "neutral",
+        "topics": [
+          "migration",
+          "Obsidian",
+          "links"
+        ],
+        "date": "2026-12-30",
+        "id": "men_2026-12-30_2049",
+        "url": "https://reddit.com/example/men_2026-12-30_2049"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@offline_please",
+        "text": "Still no offline mode in 2024? @NotionHQ I travel 3 weeks/month. Competitors have had this for years. This is the only thing keeping me from full commitment.",
+        "engagement": 231,
+        "sentiment": "negative",
+        "topics": [
+          "offline",
+          "mobile",
+          "travel",
+          "feature-request"
+        ],
+        "date": "2026-12-30",
+        "id": "men_2026-12-30_1344",
+        "url": "https://twitter.com/example/men_2026-12-30_1344"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/migrator",
+        "text": "Migrating 2000+ markdown files from Obsidian. Importer breaks internal links. Any better tools or workflows?",
+        "engagement": 61,
+        "sentiment": "neutral",
+        "topics": [
+          "migration",
+          "Obsidian",
+          "links"
+        ],
+        "date": "2026-12-30",
+        "id": "men_2026-12-30_4608",
+        "url": "https://reddit.com/example/men_2026-12-30_4608"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@prod_user",
+        "text": "Just discovered the new AI database autofill in @NotionHQ - it literally wrote my entire project spec from 3 bullet points. This is wild \ud83e\udd2f",
+        "engagement": 320,
+        "sentiment": "positive",
+        "topics": [
+          "AI",
+          "database",
+          "autofill"
+        ],
+        "date": "2026-12-30",
+        "id": "men_2026-12-30_2163",
+        "url": "https://twitter.com/example/men_2026-12-30_2163"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Jane Cooper",
+        "text": "Our team migrated from Asana to Notion last month. The flexibility of databases + views has transformed how we manage campaigns. Highly recommend for marketing teams.",
+        "engagement": 185,
+        "sentiment": "positive",
+        "topics": [
+          "migration",
+          "marketing",
+          "databases"
+        ],
+        "date": "2026-12-30",
+        "id": "men_2026-12-30_4750",
+        "url": "https://linkedin.com/example/men_2026-12-30_4750"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/notion_fan",
+        "text": "The new button property type is a game changer for workflow automation. Finally can trigger webhooks directly from a page!",
+        "engagement": 128,
+        "sentiment": "positive",
+        "topics": [
+          "automation",
+          "buttons",
+          "webhooks"
+        ],
+        "date": "2026-12-30",
+        "id": "men_2026-12-30_1514",
+        "url": "https://reddit.com/example/men_2026-12-30_1514"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@offline_please",
+        "text": "Still no offline mode in 2024? @NotionHQ I travel 3 weeks/month. Competitors have had this for years. This is the only thing keeping me from full commitment.",
+        "engagement": 231,
+        "sentiment": "negative",
+        "topics": [
+          "offline",
+          "mobile",
+          "travel",
+          "feature-request"
+        ],
+        "date": "2026-12-30",
+        "id": "men_2026-12-30_2160",
+        "url": "https://twitter.com/example/men_2026-12-30_2160"
+      }
+    ],
+    "alerts_triggered": [
+      {
+        "rule": "Negative Review Alert",
+        "severity": "Critical",
+        "message": "1 critical review(s) (1-2 stars) received",
+        "metric": "reviews",
+        "value": 1
+      }
+    ]
+  },
+  "2026-12-31": {
+    "date": "2026-12-31",
+    "generated_at": "2027-01-01T13:26:44.688063",
+    "site_traffic": {
+      "sessions": 12033,
+      "conversions": 335,
+      "conversion_rate": 2.78,
+      "revenue": 16960.29,
+      "sources": {
+        "organic": {
+          "sessions": 3850,
+          "conversions": 117
+        },
+        "direct": {
+          "sessions": 2887,
+          "conversions": 100
+        },
+        "paid": {
+          "sessions": 2647,
+          "conversions": 60
+        },
+        "social": {
+          "sessions": 1684,
+          "conversions": 26
+        },
+        "referral": {
+          "sessions": 962,
+          "conversions": 30
+        }
+      },
+      "devices": {
+        "desktop": {
+          "sessions": 4572,
+          "conversions": 174
+        },
+        "mobile": {
+          "sessions": 6618,
+          "conversions": 127
+        },
+        "tablet": {
+          "sessions": 842,
+          "conversions": 33
+        }
+      },
+      "anomaly": null,
+      "vs_7day_avg": {
+        "sessions_pct": 5.4,
+        "conversions_pct": 11.5,
+        "cr_pct": 3.0
+      }
+    },
+    "new_reviews": [
+      {
+        "rating": 1,
+        "title": "Data loss - entire workspace gone",
+        "text": "Logged in and my entire workspace is empty. 3 years of notes, projects, client work - ALL GONE. Support hasn't responded in 6 hours.",
+        "source": "Twitter",
+        "author": "@dev_mike",
+        "sentiment": "negative",
+        "topics": [
+          "data-loss",
+          "support",
+          "critical"
+        ],
+        "date": "2026-12-31",
+        "id": "rev_2026-12-31_7669"
+      }
+    ],
+    "social_mentions": [
+      {
+        "platform": "Reddit",
+        "author": "u/migrator",
+        "text": "Migrating 2000+ markdown files from Obsidian. Importer breaks internal links. Any better tools or workflows?",
+        "engagement": 16,
+        "sentiment": "neutral",
+        "topics": [
+          "migration",
+          "Obsidian",
+          "links"
+        ],
+        "date": "2026-12-31",
+        "id": "men_2026-12-31_4139",
+        "url": "https://reddit.com/example/men_2026-12-31_4139"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Marketing Manager",
+        "text": "Anyone have a good workflow for meeting notes \u2192 action items in tasks database? Tried templates but still manual steps.",
+        "engagement": 74,
+        "sentiment": "neutral",
+        "topics": [
+          "meeting-notes",
+          "tasks",
+          "workflow"
+        ],
+        "date": "2026-12-31",
+        "id": "men_2026-12-31_9786",
+        "url": "https://linkedin.com/example/men_2026-12-31_9786"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@kanban_fan",
+        "text": "Would love WIP limits on kanban columns @NotionHQ. Currently using formula workaround but it's clunky. Standard in every other kanban tool.",
+        "engagement": 213,
+        "sentiment": "neutral",
+        "topics": [
+          "kanban",
+          "WIP-limits",
+          "feature-request"
+        ],
+        "date": "2026-12-31",
+        "id": "men_2026-12-31_3296",
+        "url": "https://twitter.com/example/men_2026-12-31_3296"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/feature_ideas",
+        "text": "Feature request: Native presentation mode! Turn any page into a presentation with one click. Currently exporting to PDF then presenting.",
+        "engagement": 462,
+        "sentiment": "positive",
+        "topics": [
+          "presentation-mode",
+          "feature-request"
+        ],
+        "date": "2026-12-31",
+        "id": "men_2026-12-31_4006",
+        "url": "https://reddit.com/example/men_2026-12-31_4006"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@frustrated_user",
+        "text": "@NotionHQ page load time on our 5000+ block wiki is 12+ seconds. Team avoids opening it. Known scaling issue - when's the fix? Paying Enterprise prices.",
+        "engagement": 374,
+        "sentiment": "negative",
+        "topics": [
+          "performance",
+          "scaling",
+          "enterprise",
+          "wiki"
+        ],
+        "date": "2026-12-31",
+        "id": "men_2026-12-31_8579",
+        "url": "https://twitter.com/example/men_2026-12-31_8579"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/migrator",
+        "text": "Migrating 2000+ markdown files from Obsidian. Importer breaks internal links. Any better tools or workflows?",
+        "engagement": 16,
+        "sentiment": "neutral",
+        "topics": [
+          "migration",
+          "Obsidian",
+          "links"
+        ],
+        "date": "2026-12-31",
+        "id": "men_2026-12-31_2235",
+        "url": "https://reddit.com/example/men_2026-12-31_2235"
+      }
+    ],
+    "alerts_triggered": [
+      {
+        "rule": "Negative Review Alert",
+        "severity": "Critical",
+        "message": "1 critical review(s) (1-2 stars) received",
+        "metric": "reviews",
+        "value": 1
+      },
+      {
+        "rule": "Viral Negative Mention",
+        "severity": "Critical",
+        "message": "1 high-engagement negative mention(s) (>300 engagement)",
+        "metric": "social",
+        "value": 1
+      },
+      {
+        "rule": "Enterprise Complaint",
+        "severity": "High",
+        "message": "1 enterprise customer complaint(s)",
+        "metric": "social",
+        "value": 1
+      }
+    ]
+  },
+  "2027-01-01": {
+    "date": "2027-01-01",
+    "generated_at": "2027-01-01T13:26:44.688084",
+    "site_traffic": {
+      "sessions": 11863,
+      "conversions": 335,
+      "conversion_rate": 2.82,
+      "revenue": 14341.15,
+      "sources": {
+        "organic": {
+          "sessions": 3796,
+          "conversions": 117
+        },
+        "direct": {
+          "sessions": 2847,
+          "conversions": 100
+        },
+        "paid": {
+          "sessions": 2609,
+          "conversions": 60
+        },
+        "social": {
+          "sessions": 1660,
+          "conversions": 26
+        },
+        "referral": {
+          "sessions": 949,
+          "conversions": 30
+        }
+      },
+      "devices": {
+        "desktop": {
+          "sessions": 4507,
+          "conversions": 174
+        },
+        "mobile": {
+          "sessions": 6524,
+          "conversions": 127
+        },
+        "tablet": {
+          "sessions": 830,
+          "conversions": 33
+        }
+      },
+      "anomaly": null,
+      "vs_7day_avg": {
+        "sessions_pct": 12.0,
+        "conversions_pct": 10.1,
+        "cr_pct": 18.8
+      }
+    },
+    "new_reviews": [
+      {
+        "rating": 4,
+        "title": "Great product, mobile needs work",
+        "text": "Desktop experience is fantastic. Mobile app is slow, crashes on large pages, and offline mode doesn't exist.",
+        "source": "G2",
+        "author": "Lisa R., Consultant",
+        "sentiment": "mixed",
+        "topics": [
+          "mobile",
+          "performance",
+          "offline"
+        ],
+        "date": "2027-01-01",
+        "id": "rev_2027-01-01_7658"
+      }
+    ],
+    "social_mentions": [
+      {
+        "platform": "Reddit",
+        "author": "u/angry_mobile",
+        "text": "Mobile app crashed 3 times today while editing a table. iOS 18.1, latest version. Lost data each time. This is unacceptable for a paid tool.",
+        "engagement": 141,
+        "sentiment": "negative",
+        "topics": [
+          "mobile",
+          "crash",
+          "data-loss",
+          "iOS"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_4566",
+        "url": "https://reddit.com/example/men_2027-01-01_4566"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Jane Cooper",
+        "text": "Our team migrated from Asana to Notion last month. The flexibility of databases + views has transformed how we manage campaigns. Highly recommend for marketing teams.",
+        "engagement": 84,
+        "sentiment": "positive",
+        "topics": [
+          "migration",
+          "marketing",
+          "databases"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_9883",
+        "url": "https://linkedin.com/example/men_2027-01-01_9883"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Jane Cooper",
+        "text": "Our team migrated from Asana to Notion last month. The flexibility of databases + views has transformed how we manage campaigns. Highly recommend for marketing teams.",
+        "engagement": 84,
+        "sentiment": "positive",
+        "topics": [
+          "migration",
+          "marketing",
+          "databases"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_6138",
+        "url": "https://linkedin.com/example/men_2027-01-01_6138"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Jane Cooper",
+        "text": "Our team migrated from Asana to Notion last month. The flexibility of databases + views has transformed how we manage campaigns. Highly recommend for marketing teams.",
+        "engagement": 84,
+        "sentiment": "positive",
+        "topics": [
+          "migration",
+          "marketing",
+          "databases"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_1821",
+        "url": "https://linkedin.com/example/men_2027-01-01_1821"
+      },
+      {
+        "platform": "LinkedIn",
+        "author": "Product Manager",
+        "text": "Granular permissions for contractors - need to share workspace but only show 2 of 10 databases. Current permissions are all-or-nothing. Blocker for us.",
+        "engagement": 73,
+        "sentiment": "neutral",
+        "topics": [
+          "permissions",
+          "contractors",
+          "security",
+          "blocker"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_9238",
+        "url": "https://linkedin.com/example/men_2027-01-01_9238"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@data_dave",
+        "text": "Formula help - getting NaN on dateBetween(end, start, 'days'). Both properties have values. What am I missing? @NotionHQ",
+        "engagement": 58,
+        "sentiment": "neutral",
+        "topics": [
+          "formulas",
+          "dates",
+          "bug"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_1931",
+        "url": "https://twitter.com/example/men_2027-01-01_1931"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/notion_fan",
+        "text": "The new button property type is a game changer for workflow automation. Finally can trigger webhooks directly from a page!",
+        "engagement": 122,
+        "sentiment": "positive",
+        "topics": [
+          "automation",
+          "buttons",
+          "webhooks"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_4044",
+        "url": "https://reddit.com/example/men_2027-01-01_4044"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/notion_fan",
+        "text": "The new button property type is a game changer for workflow automation. Finally can trigger webhooks directly from a page!",
+        "engagement": 122,
+        "sentiment": "positive",
+        "topics": [
+          "automation",
+          "buttons",
+          "webhooks"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_2113",
+        "url": "https://reddit.com/example/men_2027-01-01_2113"
+      },
+      {
+        "platform": "Reddit",
+        "author": "u/migrator",
+        "text": "Migrating 2000+ markdown files from Obsidian. Importer breaks internal links. Any better tools or workflows?",
+        "engagement": 59,
+        "sentiment": "neutral",
+        "topics": [
+          "migration",
+          "Obsidian",
+          "links"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_7615",
+        "url": "https://reddit.com/example/men_2027-01-01_7615"
+      },
+      {
+        "platform": "Twitter",
+        "author": "@startup_cto",
+        "text": "Notion's new teamspaces feature is exactly what we needed for org-wide knowledge management. Clean separation, shared permissions. Well done @NotionHQ",
+        "engagement": 70,
+        "sentiment": "positive",
+        "topics": [
+          "teamspaces",
+          "permissions",
+          "knowledge-management"
+        ],
+        "date": "2027-01-01",
+        "id": "men_2027-01-01_5033",
+        "url": "https://twitter.com/example/men_2027-01-01_5033"
+      }
+    ],
+    "alerts_triggered": []
+  }
+}

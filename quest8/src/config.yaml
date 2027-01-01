@@ -1,0 +1,228 @@
+# AI Monitoring Assistant Configuration
+# Copy to config.local.yaml and fill in your API keys
+
+# ============================================================
+# BRAND CONFIGURATION
+# ============================================================
+brand:
+  name: "Analytics Demo Site"
+  domain: "zprotons.github.io"
+  url: "https://zprotons.github.io/analytics-demo-site/"
+  ga4_property_id: "G-N1844WPLMG"
+  bigquery_project: "your-gcp-project"
+  bigquery_dataset: "analytics_XXXXXX"
+
+# ============================================================
+# DATA SOURCES
+# ============================================================
+sources:
+  # Google Analytics 4 via BigQuery
+  ga4:
+    enabled: true
+    type: "bigquery"
+    lookback_days: 1
+    metrics:
+      - sessions
+      - conversions
+      - conversion_rate
+      - revenue
+      - bounce_rate
+      - avg_session_duration
+    dimensions:
+      - date
+      - source
+      - medium
+      - device_category
+      - country
+    anomaly_thresholds:
+      sessions_drop_pct: 30
+      conversion_drop_pct: 25
+      revenue_drop_pct: 25
+
+  # UptimeRobot
+  uptimerobot:
+    enabled: true
+    type: "api"
+    api_key_env: "UPTIMEROBOT_API_KEY"
+    monitor_names:
+      - "Analytics Demo Site"
+    alert_on: ["down", "slow"]
+
+  # PageSpeed Insights
+  pagespeed:
+    enabled: true
+    type: "api"
+    api_key_env: "PAGESPEED_API_KEY"
+    strategies: ["mobile", "desktop"]
+    thresholds:
+      performance_drop: 10
+      lcp_increase_ms: 500
+
+  # Google Search Console
+  search_console:
+    enabled: true
+    type: "api"
+    credentials_env: "GSC_CREDENTIALS_FILE"
+    site_url: "https://zprotons.github.io/analytics-demo-site/"
+    lookback_days: 7
+    thresholds:
+      clicks_drop_pct: 30
+      impressions_drop_pct: 25
+      position_increase: 5
+
+  # Review Platforms
+  reviews:
+    enabled: true
+    platforms:
+      g2:
+        enabled: true
+        type: "rss"
+        url: "https://www.g2.com/products/your-product/reviews.rss"
+      capterra:
+        enabled: true
+        type: "rss"
+        url: "https://www.capterra.com/p/your-product/reviews.rss"
+      trustpilot:
+        enabled: false
+        type: "api"
+        api_key_env: "TRUSTPILOT_API_KEY"
+    alert_on:
+      - rating: 1
+      - rating: 2
+      - keywords: ["bug", "crash", "data loss", "security", "billing", "refund"]
+
+  # Social Media
+  social:
+    enabled: true
+    platforms:
+      twitter:
+        enabled: true
+        type: "api"
+        bearer_token_env: "TWITTER_BEARER_TOKEN"
+        queries:
+          - "@yourbrand"
+          - "#yourbrand"
+          - "yourbrand.com"
+        lookback_hours: 24
+      linkedin:
+        enabled: false
+        type: "api"
+        access_token_env: "LINKEDIN_ACCESS_TOKEN"
+      reddit:
+        enabled: true
+        type: "api"
+        client_id_env: "REDDIT_CLIENT_ID"
+        client_secret_env: "REDDIT_CLIENT_SECRET"
+        subreddits:
+          - "yourbrand"
+          - "productivity"
+        keywords: ["yourbrand", "notion alternative"]
+    sentiment_threshold: -0.3
+    volume_spike_threshold: 3
+
+# ============================================================
+# AI SUMMARIZATION
+# ============================================================
+ai:
+  provider: "openai"  # or "anthropic", "local"
+  model: "gpt-4o-mini"
+  api_key_env: "OPENAI_API_KEY"
+  temperature: 0.3
+  max_tokens: 2000
+
+  prompts:
+    daily_summary: |
+      You are a senior growth analyst. Summarize the daily monitoring data for {brand_name}.
+
+      DATA:
+      {data_json}
+
+      Provide a concise executive summary (3-5 bullets) covering:
+      1. Overall health status (🟢 Healthy / 🟡 Warning / 🔴 Critical)
+      2. Key metric changes vs. baseline
+      3. Top 3 anomalies or concerns
+      4. Notable positive signals
+      5. One-sentence bottom line
+
+      Format as JSON:
+      {
+        "status": "healthy|warning|critical",
+        "summary_bullets": [...],
+        "key_changes": [...],
+        "anomalies": [...],
+        "positives": [...],
+        "bottom_line": "..."
+      }
+
+    action_generation: |
+      Based on the daily summary and anomalies, generate specific, actionable items for a human to review.
+
+      SUMMARY:
+      {summary_json}
+
+      ANOMALIES:
+      {anomalies_json}
+
+      Generate 3-5 actions in priority order. Each action must have:
+      - priority: "critical" | "high" | "medium" | "low"
+      - category: "traffic" | "conversion" | "technical" | "reputation" | "content"
+      - title: One-line action title
+      - description: 2-3 sentences with context and recommended steps
+      - owner_suggestion: Suggested role (e.g., "Marketing Lead", "DevOps", "Support")
+      - estimated_effort: "5min" | "30min" | "2hrs" | "1day"
+      - data_evidence: Specific metric/quote supporting this action
+
+      Format as JSON array.
+
+# ============================================================
+# NOTIFICATIONS
+# ============================================================
+notifications:
+  slack:
+    enabled: false
+    webhook_url_env: "SLACK_WEBHOOK_URL"
+    channel: "#monitoring"
+    mention_on_critical: true
+
+  email:
+    enabled: true
+    smtp_host: "smtp.gmail.com"
+    smtp_port: 587
+    username_env: "EMAIL_USERNAME"
+    password_env: "EMAIL_PASSWORD"
+    from: "monitoring@yourdomain.com"
+    to:
+      - "analyst@yourdomain.com"
+    send_on: ["warning", "critical"]
+
+  github:
+    enabled: true
+    type: "issue"
+    repo: "ZProtons/nexlever-portfolio"
+    token_env: "GITHUB_TOKEN"
+    labels: ["monitoring", "daily"]
+    create_on: ["warning", "critical"]
+
+  dashboard:
+    enabled: true
+    type: "static_html"
+    output_path: "dashboard/index.html"
+    history_days: 30
+
+# ============================================================
+# SCHEDULE
+# ============================================================
+schedule:
+  timezone: "UTC"
+  daily_run: "06:00"  # After midnight data is complete
+  lookback_hours: 26  # Slight overlap to catch late events
+
+# ============================================================
+# BASELINES (auto-updated weekly)
+# ============================================================
+baselines:
+  auto_update: true
+  update_day: "monday"
+  update_time: "03:00"
+  window_days: 28
+  min_samples: 20
