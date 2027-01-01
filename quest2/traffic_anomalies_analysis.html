@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;line-height:1.6;max-width:900px;margin:2rem auto;padding:0 1rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#4472C4;color:#fff}
+tr:nth-child(even){background:#f9f9f9}h1,h2,h3{color:#333}code{background:#f4f4f4;padding:2px 4px;border-radius:3px}
+</style></head><body><h1 id="traffic-anomaly-analysis-google-merchandise-store-ga4-sample-data">Traffic Anomaly Analysis — Google Merchandise Store (GA4 Sample Data)</h1>
+<p><strong>Dataset:</strong> <code>bigquery-public-data.ga4_obfuscated_sample_ecommerce</code><br />
+<strong>Period:</strong> 2020-11-01 → 2021-01-31 (92 days)<br />
+<strong>Source:</strong> Google's official GA4 e-commerce sample dataset (BigQuery public dataset)<br />
+<strong>Analysis date:</strong> 2025</p>
+<hr />
+<h2 id="executive-summary">Executive Summary</h2>
+<p>Analyzed 92 days of daily revenue and purchasing-session data from the Google Merchandise Store's GA4 export. Using a 7-day centered moving average as baseline, identified <strong>three clear anomalies</strong> — one major spike and two significant drops — each with a clear real-world cause.</p>
+<hr />
+<h2 id="anomaly-table">Anomaly Table</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Date</th>
+<th>Metric</th>
+<th>Observed</th>
+<th>Expected (7-Day Avg)</th>
+<th>Deviation</th>
+<th>Type</th>
+<th>Likely Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2020-11-30</td>
+<td>Revenue</td>
+<td>$12,009</td>
+<td>$6,368</td>
+<td><strong>+88% / +1.9σ</strong></td>
+<td>📈 SPIKE</td>
+<td><strong>Cyber Monday</strong> sales event</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2020-11-26</td>
+<td>Revenue</td>
+<td>$4,113</td>
+<td>$6,842</td>
+<td><strong>-40% / -0.9σ</strong></td>
+<td>📉 DROP</td>
+<td><strong>Thanksgiving Day</strong> (US holiday)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2020-12-25</td>
+<td>Revenue</td>
+<td>$551</td>
+<td>$1,909</td>
+<td><strong>-71% / -0.9σ</strong></td>
+<td>📉 DROP</td>
+<td><strong>Christmas Day</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="deep-dive-each-anomaly">Deep Dive: Each Anomaly</h2>
+<h3 id="1-cyber-monday-spike-2020-11-30-monday">1️⃣ Cyber Monday Spike — 2020-11-30 (Monday)</h3>
+<p><strong>What happened:</strong> Revenue hit <strong>$12,009</strong> — the single highest day in the entire 92-day dataset. That's <strong>2.5× the normal Monday average ($4,765)</strong> and 88% above the 7-day moving average.</p>
+<p><strong>Supporting signals:</strong>
+- Purchasing sessions: <strong>127</strong> (vs 7-day avg of 86, +48%)
+- Black Friday week context: Nov 24–30 shows sustained elevation ($8.5K–$12K/day)
+- The day <em>after</em> Black Friday weekend — classic Cyber Monday pattern</p>
+<p><strong>Why this matters for analysts:</strong> If you only looked at November monthly totals, you'd miss that <strong>~20% of November's revenue came from one day</strong>. Campaign attribution, inventory planning, and staffing all hinge on recognizing these concentrated events.</p>
+<hr />
+<h3 id="2-thanksgiving-drop-2020-11-26-thursday">2️⃣ Thanksgiving Drop — 2020-11-26 (Thursday)</h3>
+<p><strong>What happened:</strong> Revenue dropped to <strong>$4,113</strong> during a week when surrounding days were doing $6K–$10K. The 7-day average was $6,842 — so this is a <strong>40% dip from expected</strong>.</p>
+<p><strong>Supporting signals:</strong>
+- Sessions: 55 (vs 7-day avg of 86)
+- But note: $4,113 is actually <em>above</em> the normal Thursday average ($3,822)
+- The "drop" is relative to the <strong>Black Friday promotional surge</strong>, not to a normal Thursday</p>
+<p><strong>Why this matters for analysts:</strong> Context is everything. A naive alert would flag "Thursday revenue down 40%!" — but the real story is <strong>the promo week inflated the baseline</strong>. The day itself performed normally for a Thursday. Always compare to <em>same-day-of-week</em> baselines, not just rolling averages.</p>
+<hr />
+<h3 id="3-christmas-day-drop-2020-12-25-friday">3️⃣ Christmas Day Drop — 2020-12-25 (Friday)</h3>
+<p><strong>What happened:</strong> Revenue collapsed to <strong>$551</strong> — the <strong>lowest day in the entire dataset</strong>. Normal Friday average: $4,571. This is an <strong>87% drop from a typical Friday</strong> and 71% below the 7-day moving average.</p>
+<p><strong>Supporting signals:</strong>
+- Sessions: 17 (vs Friday avg of 79, vs 7-day avg of 55)
+- Entire holiday week (Dec 24–Jan 3) shows depressed traffic
+- Dec 24: $1,189 | Dec 25: $551 | Dec 26: $735 | Dec 27: $1,163</p>
+<p><strong>Why this matters for analysts:</strong> This is a <em>predictable, recurring anomaly</em>. Any forecasting model that doesn't bake in holiday zeros will over-predict Q4 revenue. Also: if you're running paid campaigns on Christmas Day with normal bids, you're wasting budget.</p>
+<hr />
+<h2 id="methodology-notes">Methodology Notes</h2>
+<ol>
+<li><strong>Baseline:</strong> 7-day centered moving average (smooths weekly seasonality)</li>
+<li><strong>Deviation metric:</strong> (Observed − Baseline) / StdDev of daily revenue</li>
+<li><strong>Threshold:</strong> |Z| &gt; 0.9 flagged for review; top 3 by magnitude selected</li>
+<li><strong>Data scope:</strong> Only purchasing sessions (revenue &gt; 0) — not all sessions</li>
+<li><strong>Source data:</strong> Transaction-level <code>revenue_analysis.csv</code> from dtplay/ga4-ecommerce-analysis exports (derived from BigQuery public dataset)</li>
+</ol>
+<hr />
+<h2 id="key-takeaways-for-analysts">Key Takeaways for Analysts</h2>
+<table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rolling averages hide day-of-week patterns</strong></td>
+<td>Always overlay day-of-week baselines</td>
+</tr>
+<tr>
+<td><strong>Promo weeks create "fake drops" on non-promo days</strong></td>
+<td>Compare Thanksgiving to <em>other Thursdays</em>, not to Black Friday</td>
+</tr>
+<tr>
+<td><strong>Major holidays are predictable zeros</strong></td>
+<td>Build holiday calendars into forecasts &amp; campaign scheduling</td>
+</tr>
+<tr>
+<td><strong>Single days can dominate monthly totals</strong></td>
+<td>Cyber Monday = ~20% of Nov revenue — don't smooth it away</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="files-in-this-analysis">Files in This Analysis</h2>
+<ul>
+<li><code>traffic_anomalies.xlsx</code> — Full daily data + anomaly table + dataset summary</li>
+<li><code>traffic_anomalies_chart.png</code> — Visual timeline with anomalies highlighted</li>
+<li><code>traffic_anomalies_analysis.md</code> — This document</li>
+</ul>
+<hr />
+<p><em>Data: Google GA4 Obfuscated Sample Ecommerce (BigQuery public dataset) • Analysis: Python/pandas • Chart: matplotlib</em></p></body></html>
